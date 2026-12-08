@@ -8,6 +8,8 @@ import spaRouterScript from "../../components/scripts/spa.inline"
 import popoverScript from "../../components/scripts/popover.inline"
 // @ts-ignore
 import conceptRoamScript from "../../components/scripts/conceptRoam.inline"
+// @ts-ignore
+import calloutScript from "../../components/scripts/callout.inline"
 import baseStyles from "../../styles/base.scss"
 import customStyles from "../../styles/custom.scss"
 import popoverStyle from "../../components/styles/popover.scss"
@@ -85,6 +87,7 @@ async function joinScripts(scripts: string[]): Promise<string> {
 
 function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentResources) {
   const cfg = ctx.cfg.configuration
+  componentResources.beforeDOMLoaded.unshift(calloutScript)
 
   // popovers
   if (cfg.enablePopovers) {
