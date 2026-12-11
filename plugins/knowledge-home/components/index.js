@@ -1,4 +1,5 @@
 import { h } from "preact"
+import { renderAssessmentTopicPage, assessmentCss } from "./assessment.js"
 import { methodsFlowPool } from "./methods-flow-pools.js"
 import { renderEvidenceTopicPage, evidenceScript, evidenceCss } from "./evidence.js"
 
@@ -2127,6 +2128,15 @@ function KnowledgeHome(userOpts = {}) {
 
       if (currentRouteKey === "evidence") {
         return renderEvidenceTopicPage({ pages, displayClass })
+      }
+
+      if (currentRouteKey === "higher-order-assessment") {
+        const index = pageIndexFor(pages)
+        return renderAssessmentTopicPage({
+          topicConfig,
+          displayClass,
+          findPage: (title) => pageByTitle(index, title),
+        })
       }
 
       const topic = buildTopicIndex(pages, topicConfig)
@@ -9837,6 +9847,8 @@ body[data-slug="index"] .center > article.popover-hint + hr {
 `
 
   Component.css += evidenceCss
+
+  Component.css += assessmentCss
 
   return Component
 }
