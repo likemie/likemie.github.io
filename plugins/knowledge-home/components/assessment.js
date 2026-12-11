@@ -2,6 +2,7 @@ import { h } from "preact"
 
 const sections = [
   { id: "assessment-constructs", title: "能力构念", question: "高阶能力包含哪些构念？" },
+  { id: "assessment-frameworks", title: "素养框架", question: "各框架列出哪些能力？" },
   { id: "assessment-teaching", title: "教学与证据", question: "教学如何培养这些能力？" },
   { id: "assessment-tools", title: "测评工具", question: "不同任务能提供什么证据？" },
 ]
@@ -28,6 +29,95 @@ const pathways = [
       ["PISA Creative Thinking", "PISA 创造性思维"],
     ],
   },
+  {
+    title: "协作",
+    term: "Collaboration",
+    summary: "在跨学科团队中分工，协调成员的不同判断，共同解决问题。",
+    pages: [
+      ["Cooperative Learning", "合作学习"],
+      ["Problem Solving", "问题解决"],
+    ],
+  },
+  {
+    title: "沟通",
+    term: "Communication",
+    summary: "使用多种表达形式，向不同受众清楚地传达复杂观点及其理由。",
+    pages: [["Argument_Zelinka_2022_SCD_subjectivity", "Zelinka (2022) · 技能话语与沟通"]],
+  },
+]
+
+const skillsDiscourse = ["21st Century Skills and Competencies Discourse", "21 世纪技能与素养话语"]
+
+const frameworks = [
+  {
+    title: "P21 框架",
+    date: "2009",
+    skills: ["基础学科核心", "4C 学习与创新技能", "信息、媒体与技术技能", "生活与职业技能"],
+  },
+  {
+    title: "世界经济论坛技能框架",
+    date: "2016",
+    skills: [
+      ["Foundational Literacy and Numeracy", "基础素养（读写、数理、信息通信技术与财商）"],
+      "能力（4C）",
+      "性格品质（如好奇心与韧性）",
+    ],
+  },
+  {
+    title: "经合组织学习罗盘 2030",
+    date: "2019",
+    skills: ["核心基础素养", "学生能动性", "变革性胜任力（创造新价值、调和张力与承担责任）"],
+  },
+  {
+    title: "欧洲资格框架",
+    date: "2008 / 2017",
+    page: ["European Qualifications Framework", "欧洲资格框架"],
+    skills: ["知识", "技能", "自主与责任", "6–8 级涉及批判分析与前沿创新"],
+  },
+  {
+    title: "英国皇家学会交叉素养蓝图",
+    date: "2026",
+    page: ["Argument_RoyalSociety_2026_ScienceForSociety_Ch01", "英国皇家学会交叉素养蓝图"],
+    skills: [
+      ["Scientific Literacy", "科学素养（评估证据）"],
+      ["Data Literacy", "数据素养（理解风险与概率）"],
+      ["AI Literacy", "人工智能素养"],
+      "气候生态素养",
+    ],
+  },
+  {
+    title: "白宫科技政策办公室制造公地与手艺素养",
+    date: "2026",
+    page: ["Argument_Kratsios_2026_OSTP", "白宫科技政策办公室制造公地与手艺素养"],
+    skills: [
+      ["Problem Solving", "现场排障"],
+      ["Process Knowledge", "默会过程知识"],
+      "车间动手手艺",
+      ["Man-Computer Symbiosis", "人机协同验证"],
+    ],
+  },
+]
+
+const relatedSkills = [
+  {
+    title: "跨国测评",
+    skills: ["协作问题解决", ["PISA Creative Thinking", "创造性思维"]],
+  },
+  {
+    title: "社会与公民素养",
+    skills: [["Global Citizenship", "全球公民素养"], "环境伦理", "文化同理心", "社会正义"],
+  },
+  {
+    title: "其他框架与政策",
+    skills: [
+      "enGauge 框架（2003）",
+      "21 世纪技能评估与教学项目（ATCS）",
+      "美国国家研究委员会（NRC）报告（2012）",
+      "欧盟八大关键素养",
+      ["Lisbon Strategy", "里斯本战略"],
+      ["Melbourne Declaration", "墨尔本宣言"],
+    ],
+  },
 ]
 
 const teaching = [
@@ -45,6 +135,15 @@ const teaching = [
     pages: [
       ["Creativity Training", "创造力训练"],
       ["Argument_Runco_2026_CRJ", "Runco et al. (2026) · 创造力研究的二阶元分析"],
+    ],
+  },
+  {
+    title: "合作学习与高阶能力",
+    summary: "阅读合作学习的二阶元分析，查看拼图法等教学活动如何用于培养高阶技能。",
+    pages: [
+      ["Cooperative Learning", "合作学习"],
+      ["Jigsaw", "拼图法"],
+      ["Argument_Gungor_2026_CP", "Güngör et al. (2026) · 合作学习二阶元分析"],
     ],
   },
 ]
@@ -95,6 +194,19 @@ export function renderAssessmentTopicPage({ topicConfig, displayClass, findPage 
       entries.map((entry) => link(entry, "assessment-reading-link")),
     )
 
+  const skillList = (skills) =>
+    h(
+      "ul",
+      { class: "assessment-skills" },
+      skills.map((skill) =>
+        h(
+          "li",
+          { key: typeof skill === "string" ? skill : skill[1] },
+          typeof skill === "string" ? skill : (link(skill, "assessment-skill-link") ?? skill[1]),
+        ),
+      ),
+    )
+
   const section = (index, description, content) => {
     const { id, title } = sections[index]
     return h(
@@ -126,7 +238,7 @@ export function renderAssessmentTopicPage({ topicConfig, displayClass, findPage 
         { class: "assessment-intro" },
         h("p", { class: "assessment-kicker", lang: "en" }, "Higher-order Thinking & Assessment"),
         h("h1", null, topicConfig.title),
-        h("p", null, "围绕批判性思维与创造力，查阅构念定义、教学研究和测评工具。"),
+        h("p", null, "从 4C 核心能力读起，比较 21 世纪素养框架，查阅培养研究与测评工具。"),
       ),
       h(
         "nav",
@@ -144,7 +256,7 @@ export function renderAssessmentTopicPage({ topicConfig, displayClass, findPage 
     ),
     section(
       0,
-      "从高阶思维技能出发，分别查看两种能力的定义与测评。",
+      "4C 涵盖批判性思维与创造力，也关注协作与沟通。",
       h(
         "div",
         null,
@@ -167,6 +279,35 @@ export function renderAssessmentTopicPage({ topicConfig, displayClass, findPage 
     ),
     section(
       1,
+      "对照六套框架中的素养分类及其具体能力。",
+      h(
+        "div",
+        null,
+        link(skillsDiscourse, "assessment-overview"),
+        h(
+          "div",
+          { class: "assessment-pathways" },
+          frameworks.map(({ title, date, page, skills }) =>
+            h(
+              "article",
+              { class: "assessment-pathway assessment-framework", key: title },
+              h("p", { class: "assessment-kicker" }, date),
+              h("h3", null, (page && link(page, "assessment-skill-link")) || title),
+              skillList(skills),
+            ),
+          ),
+        ),
+        h(
+          "div",
+          { class: "assessment-related-skills" },
+          relatedSkills.map(({ title, skills }) =>
+            h("div", { key: title }, h("h3", null, title), skillList(skills)),
+          ),
+        ),
+      ),
+    ),
+    section(
+      2,
       "把教学设计与已有的研究综合对照阅读。",
       h(
         "div",
@@ -182,7 +323,7 @@ export function renderAssessmentTopicPage({ topicConfig, displayClass, findPage 
       ),
     ),
     section(
-      2,
+      3,
       "按作答形式和可观察的表现比较工具。",
       h(
         "div",
@@ -198,6 +339,11 @@ export function renderAssessmentTopicPage({ topicConfig, displayClass, findPage 
               h("p", null, evidence),
             ),
           ),
+        list([
+          ["Authentic Assessment", "真实性评价"],
+          ["TESTA Project", "TESTA 全课程整合评价"],
+          ["Argument_Bouckaert_2023_OECD", "Bouckaert (2023) · 高等教育核心素养评价"],
+        ]),
       ),
     ),
   )
@@ -330,6 +476,29 @@ export const assessmentCss = `
   margin-block: .35rem .55rem;
   font-size: clamp(1.35rem, 2.3vw, 1.8rem);
 }
+.assessment-framework .assessment-skills {
+  display: grid;
+  gap: .35rem;
+  margin: .4rem 0 0;
+  padding-inline-start: 1.2rem;
+}
+.assessment-skills li { color: var(--darkgray); line-height: 1.55; }
+.knowledge-assessment-page .assessment-skill-link { color: var(--assessment-accent); }
+.knowledge-assessment-page .assessment-skill-link:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.assessment-related-skills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border-block: 1px solid var(--assessment-line);
+}
+.assessment-related-skills .assessment-skills { margin: .45rem 0 0; padding-inline-start: 1.2rem; }
+.assessment-tools > .assessment-reading { margin-top: 1rem; }
+
 .assessment-pathway .assessment-summary { margin-bottom: 1rem; }
 .assessment-pathway .assessment-reading { margin-top: auto; }
 .assessment-reading { display: grid; }
@@ -371,6 +540,7 @@ export const assessmentCss = `
 @media (max-width: 650px) {
   .knowledge-assessment-page .assessment-hero,
   .assessment-pathways,
+  .assessment-related-skills,
   .assessment-teaching-row,
   .assessment-tool { grid-template-columns: 1fr; }
   .assessment-tool { gap: .15rem; }

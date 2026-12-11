@@ -337,7 +337,7 @@ function exploreTopicConfigs() {
       key: "higher-order-assessment",
       eyebrow: "Higher-order Capabilities",
       title: "高阶能力及其测评",
-      body: "以批判性思维与创造力为核心，把能力构念、教学培养、测评框架和具体工具放在一起比较。",
+      body: "从 4C 核心能力读起，比较 21 世纪素养框架，查阅培养研究与测评工具。",
       questions: [
         "高阶能力由哪些构念组成？",
         "教学能否稳定促进这些能力？",
