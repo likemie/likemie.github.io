@@ -211,6 +211,8 @@ export const assessmentCss = `
   --assessment-wash: color-mix(in srgb, var(--light) 89%, var(--assessment-accent));
   --assessment-radius: .85rem;
   gap: clamp(2.5rem, 5vw, 4.25rem);
+  width: 100%;
+  margin-inline: auto;
 }
 
 :root[saved-theme="dark"] .knowledge-assessment-page {
@@ -261,7 +263,7 @@ export const assessmentCss = `
   line-height: 1.15;
 }
 .knowledge-assessment-page .assessment-intro > p:last-child {
-  max-width: 32ch;
+  max-width: 22em;
   color: var(--darkgray);
   font-size: 1rem;
   line-height: 1.7;
