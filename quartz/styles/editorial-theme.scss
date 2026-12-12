@@ -22,10 +22,10 @@
   --ed-primary-ring: rgba(163, 71, 43, 0.18);
   --ed-gold: #af751b;
 
-  --ed-ink: #2b241e;
-  --ed-body: #3a322b;
-  --ed-muted: #6a5f54;
-  --ed-muted-soft: #8a7d70;
+  --ed-ink: #1c1612;
+  --ed-body: #261f19;
+  --ed-muted: #52463c;
+  --ed-muted-soft: #6c5f53;
 
   --ed-hairline: #e5d9c8;
   --ed-hairline-soft: #efe6d8;
@@ -677,10 +677,28 @@ body[data-slug="index"] .knowledge-home-grid {
   border-left: 1px solid var(--ed-hairline);
 }
 
+.ed-hero-glyph .ed-trail-head {
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ed-hero-glyph .ed-trail-head-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ed-hero-glyph .ed-trail-next {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .ed-glyph-badge {
   display: inline-flex;
   align-items: center;
-  padding: 1px 7px;
+  padding: 2px 8px;
   border-radius: 5px;
   background: var(--ed-primary-soft);
   border: 1px solid var(--ed-primary-border);
@@ -689,6 +707,8 @@ body[data-slug="index"] .knowledge-home-grid {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
+  white-space: nowrap;
+  line-height: 1.35;
 }
 
 .ed-glyph-stage {
@@ -781,17 +801,17 @@ body[data-slug="index"] .knowledge-home-grid {
 
 .ed-glyph-tag {
   position: absolute;
-  padding: 2px 8px;
+  padding: 2px 7px;
   border-radius: var(--ed-radius-pill);
   background: var(--ed-surface);
   border: 1px solid var(--ed-hairline);
   color: var(--ed-ink);
   font-family: var(--headerFont);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.35;
   white-space: nowrap;
-  max-width: 148px;
+  max-width: 118px;
   overflow: hidden;
   text-overflow: ellipsis;
   box-shadow: 0 2px 8px rgba(43, 36, 30, 0.06);
@@ -1784,61 +1804,30 @@ body[data-slug="index"] .knowledge-home-ai-essay-human-copy p {
   }
 }
 
-/* ── Bases Index Pages: Zhangyue-Style Interactive Filter Bar ──── */
+/* ── Bases Index Pages: Single-Row Filter Bar & Crisp Editorial Cards ──── */
 
-body[data-slug^="bases/"] .bases-view-tabs {
-  display: inline-flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  gap: 3px !important;
-  padding: 4px !important;
-  margin-bottom: 14px !important;
-  background: var(--ed-canvas) !important;
-  border: 1px solid var(--ed-hairline) !important;
-  border-radius: 10px !important;
-  box-shadow: inset 0 1px 2px rgba(43, 36, 30, 0.05) !important;
-}
-
-body[data-slug^="bases/"] .bases-view-tabs button {
-  height: 30px !important;
-  padding: 0 12px !important;
-  border: 0 !important;
-  border-radius: 7px !important;
-  background: transparent !important;
-  color: var(--ed-muted) !important;
-  font-family: var(--bodyFont) !important;
-  font-size: 12.5px !important;
-  font-weight: 500 !important;
-  box-shadow: none !important;
-  transform: none !important;
-}
-
-body[data-slug^="bases/"] .bases-view-tabs button[hidden] {
+body[data-slug^="bases/"] .bases-view-tabs,
+body[data-slug^="bases/"] .center > article > p,
+body[data-slug^="bases/"] .center > article > .markdown-preview-view > p,
+body[data-slug^="bases/"] .content-meta {
   display: none !important;
-}
-
-body[data-slug^="bases/"] .bases-view-tabs button:hover {
-  background: rgba(255, 253, 248, 0.78) !important;
-  color: var(--ed-ink) !important;
-}
-
-body[data-slug^="bases/"] .bases-view-tabs button.is-active,
-body[data-slug^="bases/"] .bases-view-tabs button[aria-selected="true"] {
-  background: var(--ed-dark) !important;
-  color: var(--ed-on-dark) !important;
-  font-weight: 600 !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 6px rgba(43, 36, 30, 0.2) !important;
 }
 
 .ed-bases-toolbar {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px;
-  margin-bottom: 16px;
-  background: var(--ed-surface-soft);
-  border: 1px solid var(--ed-hairline);
-  border-radius: 11px;
+  gap: 0;
+  padding: 9px 12px;
+  margin-bottom: 18px;
+  background: #fbf7f0;
+  border: 1px solid #d6c6b1;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(43, 36, 30, 0.045);
+}
+
+:root[saved-theme="dark"] .ed-bases-toolbar {
+  background: #231e19;
+  border-color: #3d342c;
 }
 
 .ed-bases-row {
@@ -1846,6 +1835,269 @@ body[data-slug^="bases/"] .bases-view-tabs button[aria-selected="true"] {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+
+/* Bases Index Cards: deeper contrast + structured footer */
+body[data-slug^="bases/"] .bases-cards {
+  gap: 1.05rem;
+}
+
+body[data-slug^="bases/"] .bases-card {
+  background: #f3e8d7 !important;
+  border: 1px solid #c9b498 !important;
+  border-radius: 11px !important;
+  box-shadow: 0 3px 12px rgba(43, 36, 30, 0.085) !important;
+  display: flex;
+  flex-direction: column;
+}
+
+body[data-slug^="bases/"] .bases-card:hover,
+body[data-slug^="bases/"] .bases-card:focus-within {
+  background: #f7efe2 !important;
+  border-color: #a3472b !important;
+  box-shadow: 0 12px 26px rgba(43, 36, 30, 0.14) !important;
+  transform: translateY(-3px);
+}
+
+body[data-slug^="bases/"] .bases-card::before {
+  display: none;
+}
+
+body[data-slug^="bases/"] .bases-card::after {
+  color: #9b5234 !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  opacity: 0.9 !important;
+  right: 1.15rem !important;
+  top: 1.25rem !important;
+}
+
+body[data-slug^="bases/"] .bases-card-image.bases-card-color {
+  flex: 0 0 5px !important;
+  min-height: 5px !important;
+  filter: saturate(1.5) brightness(0.76) contrast(1.12);
+}
+
+body[data-slug^="bases/"] .bases-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.7rem;
+  padding: 1.05rem 1.2rem 1.05rem;
+}
+
+body[data-slug^="bases/"] .bases-card-title {
+  color: #1f1914 !important;
+  font-size: clamp(1.06rem, 1.2vw, 1.22rem) !important;
+  line-height: 1.32 !important;
+  padding: 0 2.4rem 0 0 !important;
+}
+
+body[data-slug^="bases/"] .bases-card-title:hover,
+body[data-slug^="bases/"] .bases-card-title:focus-visible {
+  color: #a3472b !important;
+}
+
+body[data-slug^="bases/"] .bases-card-meta {
+  display: grid !important;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-template-rows: minmax(4.6rem, 1fr) auto !important;
+  align-content: stretch !important;
+  gap: 0.45rem 0.55rem !important;
+}
+
+body[data-slug^="bases/"] .bases-card-row[data-column="summary"] {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e3d5c3 !important;
+  border-radius: 0 !important;
+  padding: 0 0 0.75rem !important;
+  margin-bottom: 0.1rem;
+  color: #3a3028 !important;
+  font-size: 0.87rem !important;
+  line-height: 1.64 !important;
+}
+
+body[data-slug^="bases/"] .bases-card-row[data-column="summary"] .bases-card-value {
+  color: #3a3028 !important;
+}
+
+body[data-slug^="bases/"] .bases-card-row {
+  align-items: center !important;
+  background: #fcf8f1 !important;
+  border: 1px solid #d5c2a8 !important;
+  border-radius: 6px !important;
+  padding: 0.34rem 0.6rem !important;
+  gap: 0.5rem !important;
+  font-size: 0.78rem !important;
+}
+
+/* Single long taxonomy / author fields span full width cleanly (no mid-word wrap, no orphan row) */
+body[data-slug^="bases/"] .bases-card-row[data-column="domain"],
+body[data-slug^="bases/"] .bases-card-row[data-column="theory_field"],
+body[data-slug^="bases/"] .bases-card-row[data-column="method_family"],
+body[data-slug^="bases/"] .bases-card-row[data-column="authors"],
+body[data-slug^="bases/"] .bases-card-row[data-column="developers"] {
+  grid-column: 1 / -1 !important;
+  background: #fcf8f1 !important;
+  border-color: #cfb99d !important;
+}
+
+body[data-slug^="bases/"] .bases-card-row[data-column="domain"] .bases-card-value,
+body[data-slug^="bases/"] .bases-card-row[data-column="theory_field"] .bases-card-value,
+body[data-slug^="bases/"] .bases-card-row[data-column="method_family"] .bases-card-value {
+  color: #231c16 !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+}
+
+/* Bottom metric pair: 亮度 + 连接 sit side-by-side in crisp 50/50 split */
+body[data-slug^="bases/"] .bases-card-row[data-column$="related_stars"] {
+  background: #fcf8f1 !important;
+  border-color: #d5c2a8 !important;
+}
+
+body[data-slug^="bases/"] .bases-card-row[data-column$="related_stars"] .bases-card-value {
+  font-size: 0.68rem !important;
+  letter-spacing: -0.14em !important;
+  padding-right: 0.14em;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+/* Hide redundant 连接 count cell on cards (亮度 already visualizes connectivity; JS still reads it for sorting) */
+body[data-slug^="bases/"] .bases-card-row[data-column$="related_count"] {
+  display: none !important;
+}
+
+/* Concepts / Theories / Methods: single crisp bottom row (领域 | 亮度) */
+body[data-slug="bases/concepts"] .bases-card-meta,
+body[data-slug="bases/theories"] .bases-card-meta,
+body[data-slug="bases/methods"] .bases-card-meta {
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1.18fr) !important;
+}
+
+body[data-slug="bases/concepts"] .bases-card-row[data-column="domain"],
+body[data-slug="bases/theories"] .bases-card-row[data-column="theory_field"],
+body[data-slug="bases/methods"] .bases-card-row[data-column="method_family"] {
+  grid-column: auto !important;
+}
+
+/* Arguments card: 作者 full-width + 年份 | 亮度 clean 50/50 bottom row */
+body[data-slug="bases/arguments"] .bases-card-meta {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+body[data-slug="bases/arguments"] .bases-card-row[data-column="authors"] {
+  align-items: flex-start !important;
+}
+
+body[data-slug="bases/arguments"] .bases-card-row[data-column="authors"] .bases-card-value {
+  flex: 1 1 auto;
+  text-align: left;
+}
+
+body[data-slug="bases/arguments"] .bases-card-row[data-column="authors"] .bases-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.18rem 0.25rem;
+}
+
+body[data-slug="bases/arguments"] .bases-card-row[data-column="year"] .bases-card-value {
+  color: #2b241e !important;
+  font-family: var(--codeFont) !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  text-align: right;
+}
+
+/* Instruments card: developers full-width, then paired type+year, then 亮度 */
+body[data-slug="bases/instruments"] .bases-card-row[data-column="summary"] { order: 1; }
+body[data-slug="bases/instruments"] .bases-card-row[data-column="developers"] { order: 2; }
+body[data-slug="bases/instruments"] .bases-card-row[data-column="instrument_type"] { order: 3; }
+body[data-slug="bases/instruments"] .bases-card-row[data-column="original_year"] { order: 4; }
+body[data-slug="bases/instruments"] .bases-card-row[data-column="instrument_related_stars"],
+body[data-slug="bases/facts"] .bases-card-row[data-column="fact_related_stars"],
+body[data-slug="bases/persons"] .bases-card-row[data-column="person_related_stars"] {
+  order: 5;
+  grid-column: 1 / -1 !important;
+}
+
+.ed-bases-select[hidden] {
+  display: none !important;
+}
+
+.ed-bases-journal {
+  max-width: 240px;
+  text-overflow: ellipsis;
+}
+
+body[data-slug^="bases/"] .bases-card-label {
+  color: #6b5c4d !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+}
+
+/* Dark mode overrides for bases cards */
+:root[saved-theme="dark"] body[data-slug^="bases/"] .bases-card {
+  background: #231e19 !important;
+  border-color: #3f362d !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28) !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="bases/"] .bases-card:hover {
+  border-color: #8f563c !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="bases/"] .bases-card-title {
+  color: #f3eadc !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="bases/"] .bases-card-row[data-column="summary"],
+:root[saved-theme="dark"] body[data-slug^="bases/"] .bases-card-row[data-column="summary"] .bases-card-value {
+  color: #cfc3b4 !important;
+  border-bottom-color: #3a3128 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="bases/"] .bases-card-row {
+  background: #2c2620 !important;
+  border-color: #3f362d !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="bases/"] .bases-card-row[data-column="domain"],
+:root[saved-theme="dark"] body[data-slug^="bases/"] .bases-card-row[data-column="theory_field"],
+:root[saved-theme="dark"] body[data-slug^="bases/"] .bases-card-row[data-column="method_family"] {
+  background: #332c24 !important;
+  border-color: #4a3f34 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="bases/"] .bases-card-row[data-column="domain"] .bases-card-value,
+:root[saved-theme="dark"] body[data-slug^="bases/"] .bases-card-row[data-column="theory_field"] .bases-card-value,
+:root[saved-theme="dark"] body[data-slug^="bases/"] .bases-card-row[data-column="method_family"] .bases-card-value {
+  color: #efe5d8 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="bases/"] .bases-card-row[data-column$="related_count"] {
+  background: #3a2a21 !important;
+  border-color: #6b4331 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="bases/"] .bases-card-row[data-column$="related_count"] .bases-card-value {
+  color: #e4926c !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="bases/"] .bases-card-label {
+  color: #a49585 !important;
 }
 
 .ed-bases-tags {
@@ -4825,9 +5077,18 @@ body[data-slug^="explore/"] .ev-flow-steps button {
 body[data-slug^="explore/"] .ev-flow-steps button span {
   width: 18px !important;
   height: 18px !important;
-  font-size: 10px !important;
+  font-size: 10.5px !important;
   margin: 0 !important;
   flex-shrink: 0 !important;
+  white-space: nowrap !important;
+  width: auto !important;
+  min-width: 24px !important;
+  height: 20px !important;
+  padding: 0 5px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
 }
 
 body[data-slug^="explore/"] .ev-flow-steps button strong {
@@ -5027,14 +5288,29 @@ body[data-slug^="explore/"] .ev-case nav a,
 body[data-slug^="explore/"] .ev-oecd-readings a:not(.ev-counter) {
   display: inline-flex !important;
   align-items: center !important;
-  padding: 2px 8px !important;
-  border-radius: var(--ed-radius-pill) !important;
+  gap: 5px !important;
+  padding: 3px 9px !important;
+  border-radius: 7px !important;
   background: var(--ed-surface) !important;
   border: 1px solid #c9b49b !important;
-  font-size: 11px !important;
+  font-size: 11.5px !important;
   font-weight: 600 !important;
+  line-height: 1.38 !important;
   color: var(--ev-ink) !important;
   text-decoration: none !important;
+}
+
+body[data-slug^="explore/"] .ev-case nav a::before {
+  content: none !important;
+  display: none !important;
+}
+
+body[data-slug^="explore/"] .ev-case nav a::after {
+  content: "↗";
+  font-size: 10px;
+  color: var(--ev-accent);
+  opacity: 0.72;
+  flex-shrink: 0;
 }
 
 body[data-slug^="explore/"] .ev-case nav a:hover,
@@ -5045,10 +5321,10 @@ body[data-slug^="explore/"] .ev-oecd-readings a:not(.ev-counter):hover {
 
 body[data-slug^="explore/"] .ev-institution-draw {
   display: grid !important;
-  grid-template-columns: minmax(240px, 0.34fr) minmax(0, 1fr) !important;
-  gap: 12px !important;
-  align-items: center !important;
-  padding: 10px 14px !important;
+  grid-template-columns: minmax(195px, 0.24fr) minmax(0, 1fr) !important;
+  gap: 14px !important;
+  align-items: stretch !important;
+  padding: 12px 14px !important;
   min-height: 0 !important;
   background: var(--ev-card-deep) !important;
   border: 1px solid #cbb79d !important;
@@ -5059,7 +5335,8 @@ body[data-slug^="explore/"] .ev-institution-intro {
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-start !important;
-  gap: 5px !important;
+  justify-content: center !important;
+  gap: 6px !important;
 }
 
 body[data-slug^="explore/"] .ev-institution-intro h3 {
@@ -5072,33 +5349,40 @@ body[data-slug^="explore/"] .ev-institution-intro h3 {
 body[data-slug^="explore/"] .ev-institution-intro p {
   margin: 0 !important;
   font-size: 12px !important;
-  line-height: 1.45 !important;
+  line-height: 1.48 !important;
   color: var(--ev-body) !important;
 }
 
 body[data-slug^="explore/"] .ev-institution-pool {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px !important;
   min-height: 0 !important;
   height: auto !important;
 }
 
+body[data-slug^="explore/"] .ev-institution-pool article[hidden] {
+  display: none !important;
+}
+
 body[data-slug^="explore/"] .ev-institution-pool article {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) auto !important;
-  grid-template-rows: auto auto auto !important;
-  align-items: center !important;
-  gap: 2px 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 4px !important;
   min-height: 0 !important;
-  height: auto !important;
-  padding: 10px 14px !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  padding: 11px 13px !important;
   background: var(--ed-surface) !important;
   border: 1px solid var(--ev-border) !important;
   border-radius: 8px !important;
 }
 
 body[data-slug^="explore/"] .ev-institution-pool article > .ev-action {
-  grid-column: 2 / 3 !important;
-  grid-row: 1 / 4 !important;
-  align-self: center !important;
+  margin-top: auto !important;
+  padding-top: 6px !important;
+  align-self: flex-start !important;
 }
 
 body[data-slug^="explore/"] .ev-institution-meta {
@@ -5463,17 +5747,26 @@ body[data-slug^="explore/"] .ev-draw-meta {
 body[data-slug^="explore/"] .ev-latest-list {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
   gap: 8px 16px !important;
   margin: 0 !important;
   padding: 0 !important;
   list-style: none !important;
 }
 
+body[data-slug^="explore/"] .ev-latest-list > li {
+  display: flex !important;
+  min-width: 0 !important;
+}
+
 body[data-slug^="explore/"] .ev-latest-list > li a {
   display: flex !important;
-  align-items: baseline !important;
+  align-items: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
   gap: 12px !important;
-  padding: 8px 12px !important;
+  padding: 9px 13px !important;
   background: var(--ev-card-bg) !important;
   border: 1px solid var(--ev-border) !important;
   border-radius: 8px !important;
@@ -5497,7 +5790,12 @@ body[data-slug^="explore/"] .ev-latest-list > li time {
 body[data-slug^="explore/"] .ev-latest-list > li strong {
   font-size: 13px !important;
   font-weight: 600 !important;
+  line-height: 1.45 !important;
   color: var(--ev-ink) !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
 }
 
 @media (max-width: 1180px) {

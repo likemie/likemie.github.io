@@ -2535,18 +2535,19 @@ export function renderEvidenceTopicPage({ pages, displayClass }) {
         h(
           "div",
           { class: "ev-institution-intro" },
-          h("h3", null, "认识一家证据机构"),
-          h("p", null, "从证据机构、实践网络及知识服务中抽取一条，了解其工作与制度背景。"),
+          h("h3", null, "认识证据机构"),
+          h("p", null, "从证据机构、实践网络及知识服务中随机抽取三条，了解其工作与制度背景。"),
           h(
             "button",
             { type: "button", class: "ev-shuffle", "data-evidence-refresh": "institutions" },
-            "换一家 ↻",
+            "换一批 ↻",
           ),
         ),
         h(
           "div",
           {
             "data-evidence-pool": "institutions",
+            "data-evidence-limit": 3,
             class: "ev-institution-pool",
             "aria-live": "polite",
             "aria-atomic": "true",
@@ -2556,7 +2557,7 @@ export function renderEvidenceTopicPage({ pages, displayClass }) {
             .map(([title, label, country, role, note], index) =>
               h(
                 "article",
-                { "data-evidence-item": true, hidden: index > 0 },
+                { "data-evidence-item": true, hidden: index >= 3 },
                 h("p", { class: "ev-institution-meta" }, `${country} · ${role}`),
                 h("h3", null, link(title, label)),
                 h("p", { lang: "en" }, title),

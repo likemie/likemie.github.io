@@ -89,17 +89,6 @@ export default function EditorialNav() {
             { class: "ed-nav-actions" },
             h(
               "a",
-              { href: "/explore", class: "ed-nav-link" },
-              h(
-                "svg",
-                { class: "ed-btn-icon", width: "14", height: "14", viewBox: "0 0 20 20", fill: "none", "aria-hidden": "true" },
-                h("circle", { cx: "10", cy: "10", r: "7.5", stroke: "currentColor", "stroke-width": "1.5" }),
-                h("path", { d: "M13.2 6.8L11.4 11.4L6.8 13.2L8.6 8.6L13.2 6.8Z", stroke: "currentColor", "stroke-width": "1.4", "stroke-linejoin": "round" }),
-              ),
-              "探索漫游",
-            ),
-            h(
-              "a",
               { href: "/wiki/research-map", class: "ed-nav-link" },
               h(
                 "svg",
@@ -218,22 +207,27 @@ export default function EditorialNav() {
 
   Component.afterDOMLoaded = `
     function bindEditorialNavActions() {
-      document.querySelectorAll("[data-ed-action]").forEach((btn) => {
-        if (btn.dataset.edBound === "1") return;
-        btn.dataset.edBound = "1";
-        btn.addEventListener("click", () => {
-          const action = btn.dataset.edAction;
-          if (action === "search") {
-            const target = document.querySelector(".search > .search-button");
-            if (target) target.click();
-          } else if (action === "darkmode") {
-            const target = document.querySelector(".darkmode");
-            if (target) target.click();
-          } else if (action === "readermode") {
-            const target = document.querySelector(".readermode");
-            if (target) target.click();
-          }
-        });
+      if (window.__edNavActionsBound) return;
+      window.__edNavActionsBound = true;
+      document.addEventListener("click", (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest("[data-ed-action]") : null;
+        if (!btn) return;
+        const action = btn.dataset.edAction;
+        if (action === "search") {
+          const target = document.querySelector(".search > .search-button");
+          if (target) target.click();
+        } else if (action === "darkmode") {
+          const cur = document.documentElement.getAttribute("saved-theme") === "dark" ? "dark" : "light";
+          const next = cur === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("saved-theme", next);
+          try {
+            localStorage.setItem("theme", next);
+          } catch (_) {}
+          document.dispatchEvent(new CustomEvent("themechange", { detail: { theme: next } }));
+        } else if (action === "readermode") {
+          const target = document.querySelector(".readermode");
+          if (target) target.click();
+        }
       });
     }
 
@@ -500,6 +494,15 @@ export default function EditorialNav() {
         { name: "📖 展开的书", pts: [[16, 24, "top"], [50, 34, "top"], [84, 24, "top"], [84, 76, "bottom"], [50, 86, "bottom"], [16, 76, "bottom"]], edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [1, 4]] },
         { name: "∞ 无限", pts: [[16, 50, "left"], [34, 20, "top"], [50, 50, "top"], [66, 80, "bottom"], [84, 50, "right"], [66, 20, "top"], [34, 80, "bottom"]], edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 2], [2, 6], [6, 0]] },
         { name: "⚡ 灵感闪电", pts: [[60, 14, "top"], [26, 52, "left"], [58, 52, "right"], [38, 86, "bottom"]], edges: [[0, 1], [1, 2], [2, 3]] },
+        { name: "1 数字一", pts: [[38, 28, "left"], [52, 16, "top"], [52, 50, "right"], [52, 84, "bottom"], [34, 84, "bottom"], [70, 84, "bottom"]], edges: [[0, 1], [1, 2], [2, 3], [4, 3], [3, 5]] },
+        { name: "2 数字二", pts: [[28, 18, "top"], [72, 18, "top"], [72, 48, "right"], [28, 52, "left"], [28, 84, "bottom"], [72, 84, "bottom"]], edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]] },
+        { name: "3 数字三", pts: [[28, 18, "top"], [72, 18, "top"], [72, 50, "right"], [38, 50, "left"], [72, 84, "bottom"], [28, 84, "bottom"]], edges: [[0, 1], [1, 2], [2, 3], [2, 4], [4, 5]] },
+        { name: "4 数字四", pts: [[62, 16, "top"], [28, 56, "left"], [62, 56, "right"], [76, 56, "bottom"], [62, 86, "bottom"]], edges: [[0, 1], [1, 2], [2, 3], [0, 2], [2, 4]] },
+        { name: "5 数字五", pts: [[72, 18, "top"], [28, 18, "top"], [28, 48, "left"], [72, 48, "right"], [72, 84, "bottom"], [28, 84, "bottom"]], edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]] },
+        { name: "6 数字六", pts: [[72, 18, "top"], [28, 18, "top"], [28, 50, "left"], [28, 84, "bottom"], [72, 84, "bottom"], [72, 50, "right"]], edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 2]] },
+        { name: "7 数字七", pts: [[26, 18, "top"], [74, 18, "top"], [52, 52, "right"], [34, 84, "bottom"]], edges: [[0, 1], [1, 2], [2, 3]] },
+        { name: "8 数字八", pts: [[30, 18, "top"], [70, 18, "top"], [30, 50, "left"], [70, 50, "right"], [30, 84, "bottom"], [70, 84, "bottom"]], edges: [[0, 1], [0, 2], [1, 3], [2, 3], [2, 4], [3, 5], [4, 5]] },
+        { name: "9 数字九", pts: [[28, 18, "top"], [72, 18, "top"], [72, 50, "right"], [28, 50, "left"], [72, 84, "bottom"], [28, 84, "bottom"]], edges: [[0, 1], [1, 2], [2, 3], [3, 0], [2, 4], [4, 5]] },
       ];
 
       document.querySelectorAll(".ed-hero-glyph").forEach((box) => {
@@ -567,9 +570,10 @@ export default function EditorialNav() {
 
           shape.pts.forEach(([x, y, pos], idx) => {
             const note = notes[idx] || pool[idx % pool.length];
+            const safePos = (pos === "left" && x <= 32) ? "top" : (pos === "right" && x >= 68) ? "top" : pos;
             const link = document.createElement("a");
             link.href = note.h;
-            link.className = "ed-glyph-node internal pos-" + pos + " type-" + note.k;
+            link.className = "ed-glyph-node internal pos-" + safePos + " type-" + note.k;
             link.style.left = x + "%";
             link.style.top = y + "%";
             link.title = note.l + " · " + note.t;
@@ -628,7 +632,7 @@ export default function EditorialNav() {
 
     function initBasesFilterBar() {
       const BUCKET_LABELS = {
-        // Countries & regions (facts)
+        // Countries & regions (facts & persons)
         china: "中国", us: "美国", usa: "美国", uk: "英国", denmark: "丹麦",
         finland: "芬兰", australia: "澳大利亚", "new-zealand": "新西兰", newzealand: "新西兰",
         global: "全球", eu: "欧盟", europe: "欧洲", japan: "日本", germany: "德国",
@@ -643,6 +647,14 @@ export default function EditorialNav() {
         chile: "智利", argentina: "阿根廷", indonesia: "印尼", malaysia: "马来西亚",
         philippines: "菲律宾", pakistan: "巴基斯坦", vietnam: "越南", thailand: "泰国",
         israel: "以色列", "south-africa": "南非", multi: "跨国比较",
+        bolivia: "玻利维亚", brunei: "文莱", bulgaria: "保加利亚", cambodia: "柬埔寨",
+        cyprus: "塞浦路斯", czech: "捷克", ecuador: "厄瓜多尔", eswatini: "斯威士兰",
+        ghana: "加纳", haiti: "海地", myanmar: "缅甸", paraguay: "巴拉圭",
+        peru: "秘鲁", schools: "学派", turkey: "土耳其", uae: "阿联酋",
+        ukraine: "乌克兰", venezuela: "委内瑞拉", "united states": "美国",
+        // Fact kinds
+        document: "文献档案", event: "事件", infrastructure: "基础设施",
+        institution: "制度机构", organization: "组织", policy: "政策", program: "项目",
         // Domains (concepts / theories)
         "research-methodology": "研究方法", "comparative-education": "比较教育",
         "curriculum": "课程", "instruction-pedagogy": "教学法",
@@ -656,17 +668,26 @@ export default function EditorialNav() {
         "chinese-philosophy": "中国哲学", "science-policy": "科学政策",
         "science-communication": "科学传播", "ethics-of-technology": "技术伦理",
         "university-industry-collaboration": "产学研合作",
+        "argumentation-and-logic": "论证与逻辑", "learning-cognition": "学习与认知",
         // Arguments
         books: "专著", "journal-articles": "期刊论文", "reports-policy-documents": "政策报告",
         // Methods
-        quantitative: "定量方法", qualitative: "质性方法", "mixed-methods": "混合方法",
+        quantitative: "定量方法", qualitative: "质性方法", mixed: "混合方法", "mixed-methods": "混合方法",
         "review-synthesis": "系统综述", "design-causal": "因果设计",
-        // Instruments
-        questionnaires: "问卷", scales: "量表", rubrics: "量规", tests: "测验", observation: "观察工具",
+        // Instruments (unified Chinese, plural & singular)
+        questionnaires: "问卷", questionnaire: "问卷",
+        scales: "量表", scale: "量表",
+        rubrics: "量规", rubric: "量规",
+        tests: "测验", test: "测验",
+        observation: "观察工具", "observation-tools": "观察工具", "observation-tool": "观察工具",
+        checklists: "核查表", checklist: "核查表",
+        inventories: "测查清单", inventory: "测查清单",
+        "interview-tools": "访谈工具", "interview-tool": "访谈工具",
       };
 
       const PAGE_DIM = {
         "bases/facts": { prefix: "wiki/facts/", label: "国家 / 地区", all: "全部国家 / 地区" },
+        "bases/persons": { prefix: "wiki/persons/", label: "国家 / 地区", all: "全部国家 / 地区" },
         "bases/concepts": { prefix: "wiki/concepts/", label: "知识领域", all: "全部知识领域" },
         "bases/theories": { prefix: "wiki/theories/", label: "理论领域", all: "全部理论领域" },
         "bases/arguments": { prefix: "wiki/arguments/", label: "文献类型", all: "全部文献类型" },
@@ -730,8 +751,45 @@ export default function EditorialNav() {
           return parts.length >= 2 ? parts[0] : "";
         }
 
-        // 2. Collect semantic dimension buckets (e.g. countries on facts, domains on concepts)
+        function journalForEl(el) {
+          if (pageSlug !== "bases/arguments") return "";
+          const slug = slugForEl(el);
+          const lower = slug.toLowerCase();
+          const prefix = "wiki/arguments/journal-articles/";
+          if (!lower.startsWith(prefix)) return "";
+          const rest = slug.slice(prefix.length);
+          const parts = rest.split("/");
+          return parts.length >= 2 ? parts[0].replace(/-/g, " ") : "";
+        }
+
+        function yearForEl(el) {
+          const cell = el.querySelector(
+            '.bases-card-row[data-column="year"] .bases-card-value, ' +
+            '.bases-card-row[data-column="original_year"] .bases-card-value, ' +
+            'td[data-column="year"], td[data-column="original_year"]'
+          );
+          if (!cell) return "";
+          const m = (cell.textContent || "").match(/(19|20)\\d{2}/);
+          return m ? m[0] : "";
+        }
+
+        // Localize English taxonomy slugs inside card metadata cells to unified Chinese
+        const TAXONOMY_COLS = '[data-column="domain"], [data-column="theory_field"], [data-column="method_family"], [data-column="fact_region"], [data-column="fact_kind"], [data-column="person_region"], [data-column="instrument_type"]';
+        page.querySelectorAll(".bases-card-row").forEach((row) => {
+          if (!row.matches(TAXONOMY_COLS)) return;
+          const valEl = row.querySelector(".bases-card-value .bases-text, .bases-card-value");
+          if (!valEl) return;
+          const raw = (valEl.textContent || "").trim();
+          const zh = BUCKET_LABELS[raw.toLowerCase()];
+          if (zh && zh !== raw) {
+            valEl.textContent = zh;
+          }
+        });
+
+        // 2. Collect semantic dimension buckets, journals (for arguments), and years
         const bucketCounts = new Map();
+        const journalCounts = new Map();
+        const yearCounts = new Map();
         const seenSlugs = new Set();
         page.querySelectorAll(".bases-card, tbody tr:not(.bases-table-group-header)").forEach((el) => {
           const s = slugForEl(el).toLowerCase();
@@ -739,10 +797,16 @@ export default function EditorialNav() {
           seenSlugs.add(s);
           const b = bucketForEl(el);
           if (b) bucketCounts.set(b, (bucketCounts.get(b) || 0) + 1);
+          const j = journalForEl(el);
+          if (j) journalCounts.set(j, (journalCounts.get(j) || 0) + 1);
+          const y = yearForEl(el);
+          if (y) yearCounts.set(y, (yearCounts.get(y) || 0) + 1);
         });
         const buckets = [...bucketCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+        const journals = [...journalCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+        const years = [...yearCounts.entries()].sort((a, b) => Number(b[0]) - Number(a[0]));
 
-        // 3. Build Zhangyue-style command filter bar (Tier 1: search + semantic select + sort, Tier 2: quick dimension pills + tags)
+        // 3. Build single-row editorial command filter bar (search + bucket + cascading journal + year + sort + count + reset)
         const bar = document.createElement("div");
         bar.className = "ed-bases-toolbar";
         bar.innerHTML = [
@@ -755,41 +819,46 @@ export default function EditorialNav() {
           '    <input type="search" class="ed-bases-search" placeholder="筛选当前索引的标题 / 摘要 / 分类 / 标签…" aria-label="筛选当前索引">',
           '  </div>',
           buckets.length ? '<select class="ed-bases-select ed-bases-bucket" aria-label="' + dimCfg.label + '"><option value="">' + dimCfg.all + '</option></select>' : '',
+          journals.length ? '<select class="ed-bases-select ed-bases-journal" aria-label="选择期刊" hidden><option value="">全部期刊</option></select>' : '',
+          years.length ? '<select class="ed-bases-select ed-bases-year" aria-label="选择年份"><option value="">全部年份</option></select>' : '',
           '  <select class="ed-bases-select ed-bases-sort" aria-label="排序方式">',
           '    <option value="default">默认排序</option>',
           '    <option value="links">连接数优先</option>',
+          years.length ? '    <option value="year-desc">年份最新</option>' : '',
           '    <option value="az">标题 A–Z</option>',
           '    <option value="za">标题 Z–A</option>',
           '  </select>',
           '  <span class="ed-bases-count" role="status"></span>',
           '  <button type="button" class="ed-bases-reset">重置</button>',
           '</div>',
-          buckets.length ? '<div class="ed-bases-tags ed-bases-buckets"><span class="ed-strip-label">' + dimCfg.label + '</span><div class="ed-bases-bucket-list"></div></div>' : '',
-          '<div class="ed-bases-tags ed-bases-tag-row" hidden>',
-          '  <span class="ed-strip-label">常用标签</span>',
-          '  <div class="ed-bases-tag-list"></div>',
-          '</div>',
         ].join("");
 
         const bucketSel = bar.querySelector(".ed-bases-bucket");
-        const bucketListEl = bar.querySelector(".ed-bases-bucket-list");
+        const journalSel = bar.querySelector(".ed-bases-journal");
+        const yearSel = bar.querySelector(".ed-bases-year");
         let activeBucket = "";
+        let activeJournal = "";
+        let activeYear = "";
 
         function syncBucketUI() {
           if (bucketSel) {
             bucketSel.value = activeBucket;
             bucketSel.dataset.active = String(Boolean(activeBucket));
           }
-          if (bucketListEl) {
-            bucketListEl.querySelectorAll(".ed-bases-tag-pill").forEach((b) => {
-              const on = b.dataset.bucket === activeBucket;
-              b.classList.toggle("active", on);
-              b.setAttribute("aria-pressed", String(on));
-            });
+          if (journalSel) {
+            const showJournal = activeBucket === "journal-articles";
+            journalSel.hidden = !showJournal;
+            if (!showJournal) activeJournal = "";
+            journalSel.value = activeJournal;
+            journalSel.dataset.active = String(Boolean(activeJournal));
+          }
+          if (yearSel) {
+            yearSel.value = activeYear;
+            yearSel.dataset.active = String(Boolean(activeYear));
           }
         }
 
-        if (bucketSel && bucketListEl) {
+        if (bucketSel) {
           buckets.forEach(([key, count]) => {
             const name = labelBucket(key);
             const opt = document.createElement("option");
@@ -797,22 +866,36 @@ export default function EditorialNav() {
             opt.textContent = name + " (" + count + ")";
             bucketSel.appendChild(opt);
           });
-          buckets.slice(0, 14).forEach(([key, count]) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "ed-bases-tag-pill";
-            btn.dataset.bucket = key;
-            btn.setAttribute("aria-pressed", "false");
-            btn.innerHTML = labelBucket(key) + " <em>" + count + "</em>";
-            btn.addEventListener("click", () => {
-              activeBucket = activeBucket === key ? "" : key;
-              syncBucketUI();
-              applyBasesFilter();
-            });
-            bucketListEl.appendChild(btn);
-          });
           bucketSel.addEventListener("change", () => {
             activeBucket = bucketSel.value;
+            syncBucketUI();
+            applyBasesFilter();
+          });
+        }
+
+        if (journalSel) {
+          journals.forEach(([name, count]) => {
+            const opt = document.createElement("option");
+            opt.value = name.toLowerCase();
+            opt.textContent = name + " (" + count + ")";
+            journalSel.appendChild(opt);
+          });
+          journalSel.addEventListener("change", () => {
+            activeJournal = journalSel.value;
+            syncBucketUI();
+            applyBasesFilter();
+          });
+        }
+
+        if (yearSel) {
+          years.forEach(([yr, count]) => {
+            const opt = document.createElement("option");
+            opt.value = yr;
+            opt.textContent = yr + " (" + count + ")";
+            yearSel.appendChild(opt);
+          });
+          yearSel.addEventListener("change", () => {
+            activeYear = yearSel.value;
             syncBucketUI();
             applyBasesFilter();
           });
@@ -822,8 +905,8 @@ export default function EditorialNav() {
         const sortSel = bar.querySelector(".ed-bases-sort");
         const countEl = bar.querySelector(".ed-bases-count");
         const resetBtn = bar.querySelector(".ed-bases-reset");
-        const tagsRow = bar.querySelector(".ed-bases-tag-row");
-        const tagListEl = bar.querySelector(".ed-bases-tag-list");
+        const tagsRow = null;
+        const tagListEl = null;
 
         container.parentNode.insertBefore(bar, container);
 
@@ -843,13 +926,15 @@ export default function EditorialNav() {
           const entry = entryForEl(el);
           const tags = Array.isArray(entry && entry.tags) ? entry.tags.map((t) => String(t)) : [];
           const bucket = bucketForEl(el);
-          const text = ((el.textContent || "") + " " + labelBucket(bucket) + " " + bucket + " " + tags.join(" ")).toLowerCase();
-          const linkCell = el.querySelector('td[data-column="related_count"]');
-          const numMatch = linkCell ? linkCell.textContent.match(/\d+/) : null;
+          const journal = journalForEl(el).toLowerCase();
+          const year = yearForEl(el);
+          const text = ((el.textContent || "") + " " + labelBucket(bucket) + " " + bucket + " " + journal + " " + year + " " + tags.join(" ")).toLowerCase();
+          const linkCell = el.querySelector('.bases-card-row[data-column$="related_count"] .bases-card-value, td[data-column$="related_count"]');
+          const numMatch = linkCell ? linkCell.textContent.match(/\\d+/) : null;
           const links = numMatch
             ? parseInt(numMatch[0], 10)
             : (Array.isArray(entry && entry.links) ? entry.links.length : 0);
-          return { title, text, tags, bucket, links };
+          return { title, text, tags, bucket, journal, year: year ? Number(year) : 0, yearStr: year, links };
         }
 
         function buildQuickTags() {
@@ -871,6 +956,7 @@ export default function EditorialNav() {
             .filter(([, c]) => c >= 2)
             .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
             .slice(0, 10);
+          if (!tagsRow || !tagListEl) return;
           if (!top.length) {
             tagsRow.hidden = true;
             return;
@@ -919,11 +1005,13 @@ export default function EditorialNav() {
 
           let visible = 0;
           items.forEach((el) => {
-            const { text, tags, bucket } = itemMeta(el);
+            const { text, tags, bucket, journal, yearStr } = itemMeta(el);
             const okQ = !q || text.includes(q);
             const okB = !activeBucket || bucket === activeBucket;
+            const okJ = !activeJournal || journal === activeJournal;
+            const okY = !activeYear || yearStr === activeYear;
             const okT = !activeTag || tags.some((t) => t.replace(/^#/, "") === activeTag);
-            const show = okQ && okB && okT;
+            const show = okQ && okB && okJ && okY && okT;
             el.hidden = !show;
             if (show) visible += 1;
           });
@@ -939,6 +1027,7 @@ export default function EditorialNav() {
                 if (sortMode === "az") return ma.title.localeCompare(mb.title, "zh-CN");
                 if (sortMode === "za") return mb.title.localeCompare(ma.title, "zh-CN");
                 if (sortMode === "links") return mb.links - ma.links || ma.title.localeCompare(mb.title, "zh-CN");
+                if (sortMode === "year-desc") return mb.year - ma.year || mb.links - ma.links || ma.title.localeCompare(mb.title, "zh-CN");
                 return 0;
               });
               sorted.forEach((el) => parent.appendChild(el));
@@ -952,33 +1041,39 @@ export default function EditorialNav() {
           }
         }
 
-        searchInput.addEventListener("input", applyBasesFilter);
+        searchInput.addEventListener("input", () => {
+          applyBasesFilter();
+          if (!indexData && searchInput.value.trim()) {
+            loadContentIndex().then((data) => {
+              indexData = data || {};
+              applyBasesFilter();
+            });
+          }
+        });
         sortSel.addEventListener("change", applyBasesFilter);
         resetBtn.addEventListener("click", () => {
           searchInput.value = "";
           activeBucket = "";
+          activeJournal = "";
+          activeYear = "";
           syncBucketUI();
           sortSel.value = "default";
           activeTag = "";
-          tagListEl.querySelectorAll(".ed-bases-tag-pill").forEach((b) => {
-            b.classList.remove("active");
-            b.setAttribute("aria-pressed", "false");
-          });
+          if (tagListEl) {
+            tagListEl.querySelectorAll(".ed-bases-tag-pill").forEach((b) => {
+              b.classList.remove("active");
+              b.setAttribute("aria-pressed", "false");
+            });
+          }
           applyBasesFilter();
         });
         tabBtns.forEach((btn) => {
           btn.addEventListener("click", () => setTimeout(() => {
-            buildQuickTags();
             applyBasesFilter();
           }, 0));
         });
 
         applyBasesFilter();
-        loadContentIndex().then((data) => {
-          indexData = data || {};
-          buildQuickTags();
-          applyBasesFilter();
-        });
       });
     }
 

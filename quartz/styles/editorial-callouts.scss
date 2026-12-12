@@ -5,14 +5,51 @@
    ═══════════════════════════════════════════════════════════════ */
 
 :root {
-  --warm-terracotta: 163, 71, 43;   /* #a3472b — Primary claims, lens, theses */
-  --warm-ochre: 175, 117, 27;       /* #af751b — Warrants, warnings, synthesis */
-  --warm-rust: 158, 62, 54;         /* #9e3e36 — Critiques, limits, failures */
-  --warm-sage: 78, 122, 86;         /* #4e7a56 — Features, strengths, paths */
-  --warm-verdigris: 56, 116, 112;   /* #387470 — Abstracts, methods, data */
-  --warm-slate: 74, 102, 128;       /* #4a6680 — Info, policy, maps, tables */
-  --warm-plum: 118, 76, 114;        /* #764c72 — Definitions, formulas, debates */
-  --warm-umber: 116, 98, 82;        /* #746252 — Citations, quotes, contrast */
+  --warm-terracotta: 154, 63, 36;   /* #9a3f24 — Primary claims, lens, theses */
+  --warm-ochre: 158, 102, 20;       /* #9e6614 — Warrants, warnings, synthesis */
+  --warm-rust: 148, 54, 46;         /* #94362e — Critiques, limits, failures */
+  --warm-sage: 64, 106, 72;         /* #406a48 — Features, strengths, paths */
+  --warm-verdigris: 42, 98, 92;     /* #2a625c — Abstracts, methods, data */
+  --warm-slate: 92, 78, 66;         /* #5c4e42 — Warm pewter-umber (replaces icy pale blue) */
+  --warm-plum: 108, 66, 104;        /* #6c4268 — Definitions, formulas, debates */
+  --warm-umber: 104, 86, 70;        /* #685646 — Citations, quotes, contrast */
+}
+
+/* Force warm parchment Light Mode for citation-card (SOURCE), case, and warrant
+   so 8x .callout dark-charcoal Obsidian rules do not turn them dark in light mode. */
+:root:not([saved-theme="dark"]) body .callout.callout.callout.callout.callout.callout.callout.callout.callout:is(
+  [data-callout="citation-card"],
+  [data-callout="case"],
+  [data-callout="warrant"]
+) {
+  --ac-paper: #f6efe4 !important;
+  --ac-hair: #d7c7b2 !important;
+  --ac-edge: #9e8a73 !important;
+  --background-modifier-border: #d7c7b2 !important;
+  --text-normal: #261f19 !important;
+  --text-muted: #52463c !important;
+  --text-accent: #8f371d !important;
+  --fdc-accent: #8a563b !important;
+  --fdc-ink: #8f371d !important;
+  --ccl-accent: #8a563b !important;
+  --ccl-ink: #8f371d !important;
+  --wr-accent: #8a563b !important;
+  --wr-ink: #8f371d !important;
+  --wr-steel: #6e5c4c !important;
+  --callout-color: 138, 86, 59 !important;
+  background-color: #f6efe4 !important;
+  color: #261f19 !important;
+}
+
+/* Deepen light-mode callout body ink & eliminate washed-out icy pale-blue fills */
+:root:not([saved-theme="dark"]) article .callout[data-callout] {
+  --ac-ink-mix: 82%;
+  --ac-muted: #52463c;
+}
+
+:root:not([saved-theme="dark"]) article .callout[data-callout] > .callout-content,
+:root:not([saved-theme="dark"]) article .callout[data-callout] > .callout-content :is(p, li) {
+  color: #261f19;
 }
 
 :root[saved-theme="dark"] {
