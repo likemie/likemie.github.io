@@ -615,9 +615,13 @@ export default function EditorialNav() {
 
     function loadContentIndex() {
       if (!window.__edContentIndexPromise) {
-        window.__edContentIndexPromise = fetch("/static/contentIndex.json", { credentials: "same-origin" })
-          .then((r) => (r.ok ? r.json() : {}))
-          .catch(() => ({}));
+        if (typeof fetchData !== "undefined" && fetchData && typeof fetchData.then === "function") {
+          window.__edContentIndexPromise = Promise.resolve(fetchData).catch(() => ({}));
+        } else {
+          window.__edContentIndexPromise = fetch("/static/contentIndex.json", { credentials: "same-origin" })
+            .then((r) => (r.ok ? r.json() : {}))
+            .catch(() => ({}));
+        }
       }
       return window.__edContentIndexPromise;
     }

@@ -72,7 +72,7 @@ export function pageResources(
   })
 
   const contentIndexPath = joinSegments(baseDir, "static/contentIndex.json")
-  const contentIndexScript = `const fetchData = fetch("${contentIndexPath}").then(data => data.json())`
+  const contentIndexScript = `const fetchData = (() => { let p; const load = () => (p ??= fetch("${contentIndexPath}").then(data => data.json())); return { then(r, j) { return load().then(r, j); }, catch(j) { return load().catch(j); }, finally(f) { return load().finally(f); } }; })();`
 
   const resources: StaticResources = {
     css: [

@@ -278,6 +278,133 @@ document.documentElement.setAttribute("saved-theme", currentTheme);`,
                   children: [{ type: "listItem", spread: false, children: [titleNode] }],
                 } : titleNode);`,
   })),
+  // Lazy-load GeoGebra's external deployggb.js only on pages that actually contain a GeoGebra embed.
+  ...[
+    ".quartz/plugins/quartz-geogebra-embed/index.js",
+    ".quartz/plugins/quartz-geogebra-embed/dist/index.js",
+  ].flatMap((file) => [
+    {
+      file,
+      find: `  var defaults = \${JSON.stringify(defaults)};
+
+  function waitForGGBApplet(timeoutMs) {`,
+      replace: `  var defaults = \${JSON.stringify(defaults)};
+  var deployScriptUrl = \${JSON.stringify(options.deployScriptUrl)};
+
+  function ensureDeployScript() {
+    if (typeof window.GGBApplet === "function" || window.__quartzGeogebraScriptInjected) return;
+    window.__quartzGeogebraScriptInjected = true;
+    var s = document.createElement("script");
+    s.src = deployScriptUrl;
+    s.async = true;
+    document.head.appendChild(s);
+  }
+
+  function waitForGGBApplet(timeoutMs) {`,
+    },
+    {
+      file,
+      find: `  function run() {
+    waitForGGBApplet(15000)`,
+      replace: `  function run() {
+    if (!document.querySelector(".geogebra-embed--local[data-ggb-filename]")) return;
+    ensureDeployScript();
+    waitForGGBApplet(15000)`,
+    },
+    {
+      file,
+      find: `        js: [
+          {
+            loadTime: "afterDOMReady",
+            contentType: "external",
+            spaPreserve: true,
+            src: options.deployScriptUrl,
+          },
+          {
+            loadTime: "afterDOMReady",
+            contentType: "inline",
+            spaPreserve: true,
+            script: buildClientScript(options),
+          },
+        ],`,
+      replace: `        js: [
+          {
+            loadTime: "afterDOMReady",
+            contentType: "inline",
+            spaPreserve: true,
+            script: buildClientScript(options),
+          },
+        ],`,
+    },
+  ]),
+  // Slim contentIndex.json by capping per-note content to a 400-char snippet (keeps title/tags/links intact).
+  {
+    file: ".quartz/plugins/content-index/src/emitter.ts",
+    find: `      Array.from(linkIndex).map(([slug, content]) => {
+        delete content.description;
+        delete content.date;
+        return [slug, content];
+      }),`,
+    replace: `      Array.from(linkIndex).map(([slug, content]) => {
+        delete content.description;
+        delete content.date;
+        if (typeof content.content === "string") {
+          content.content = content.content.replace(/\\s+/g, " ").trim().slice(0, 400);
+        }
+        return [slug, content];
+      }),`,
+  },
+  {
+    file: ".quartz/plugins/content-index/dist/index.js",
+    find: `      Array.from(linkIndex).map(([slug2, content2]) => {
+        delete content2.description;
+        delete content2.date;
+        return [slug2, content2];
+      })`,
+    replace: `      Array.from(linkIndex).map(([slug2, content2]) => {
+        delete content2.description;
+        delete content2.date;
+        if (typeof content2.content === "string") {
+          content2.content = content2.content.replace(/\\s+/g, " ").trim().slice(0, 400);
+        }
+        return [slug2, content2];
+      })`,
+  },
+  // Lazy-initialize Search index only when user opens search or types, instead of on every page load.
+  ...[
+    ".quartz/plugins/search/dist/index.js",
+    ".quartz/plugins/search/dist/components/index.js",
+  ].flatMap((file) => [
+    {
+      file,
+      find: `var Rt=!1;async function Ti(){Rt||(Z=await bi(),await ki(),Rt=!0)}`,
+      replace: `var Rt=!1,TiP=null;async function Ti(){if(Rt)return;if(!TiP)TiP=(async()=>{Z=await bi(),await ki(),Rt=!0})().catch(e=>{TiP=null;throw e});return TiP}`,
+    },
+    {
+      file,
+      find: `async function Mn(){Ai(),await Ti(),await wi(),Li()}`,
+      replace: `async function Mn(){Ai(),await wi(),Li()}`,
+    },
+    {
+      file,
+      find: `W=_=>{Me=_,u&&(u.style.zIndex="9999"),n.classList.add("active"),r.setAttribute("aria-expanded","true"),i.focus()}`,
+      replace: `W=_=>{void Ti(),Me=_,u&&(u.style.zIndex="9999"),n.classList.add("active"),r.setAttribute("aria-expanded","true"),i.focus()}`,
+    },
+    {
+      file,
+      find: `nt=async _=>{let A=_.target.value;`,
+      replace: `nt=async _=>{Rt||await Ti();let A=_.target.value;`,
+    },
+  ]),
+  // Lazy-render local Graph only when its container is visible and scrolled near the viewport.
+  ...[
+    ".quartz/plugins/graph/dist/index.js",
+    ".quartz/plugins/graph/dist/components/index.js",
+  ].map((file) => ({
+    file,
+    find: `function Y(){f();var _=++t,w=u();c(w);for(var A=document.querySelectorAll(".graph-container"),g=0;g<A.length;g++)(function(K){D(K,w,_).then(function(S){_===t&&d.push(S)}).catch(function(S){console.error("[Graph] Local render error:",S)})})(A[g])}`,
+    replace: `function Y(){f();var _=++t,w=u();c(w);for(var A=document.querySelectorAll(".graph-container"),g=0;g<A.length;g++)(function(K){if(K.offsetParent===null)return;var m=function(){_===t&&D(K,w,_).then(function(S){_===t&&d.push(S)}).catch(function(S){console.error("[Graph] Local render error:",S)})};if("IntersectionObserver"in window){var o=new IntersectionObserver(function(es){for(var j=0;j<es.length;j++)if(es[j].isIntersecting){o.disconnect(),m();break}},{rootMargin:"200px 0px"});o.observe(K),d.push(function(){o.disconnect()})}else m()})(A[g])}`,
+  })),
 ]
 
 function resolvePatchFile(patch) {
