@@ -9691,6 +9691,8 @@ body[data-slug="index"] .center > article.popover-hint + hr {
 
   Component.css += assessmentCss + researchMapCss
 
+  Component.css += assessmentCss
+
   return Component
 }
 

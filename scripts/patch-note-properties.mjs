@@ -6,6 +6,20 @@ const mermaidPlugin = ".quartz/plugins/obsidian-flavored-markdown"
 const mermaidScript = `${mermaidPlugin}/src/scripts/mermaid.inline.ts`
 
 const patches = [
+  ...[
+    [`${mermaidPlugin}/src/transformer.ts`, "calloutScript"],
+    [`${mermaidPlugin}/dist/index.js`, "callout_inline_default"],
+  ].map(([file, script]) => ({
+    file,
+    find: `      if (opts.callouts) {
+        js.push({
+          script: ${script},
+          loadTime: "afterDOMReady",
+          contentType: "inline"${file.endsWith(".ts") ? "," : ""}
+        });
+      }`,
+    replace: `      // Quartz's prescript handles callout clicks before navigation starts.`,
+  })),
   {
     file: mermaidScript,
     find: `let mermaidImport = undefined;`,
