@@ -1,6 +1,8 @@
 import assert from "node:assert/strict"
 import test from "node:test"
+import { render } from "preact-render-to-string"
 import { comparativeTopicData } from "./index.js"
+import { renderComparativePanorama, comparativePanoramaScript } from "./comparative-panorama.js"
 
 const page = (title, slug, links = []) => ({ frontmatter: { title }, slug, links })
 
@@ -27,4 +29,27 @@ test("comparative discovery keeps every candidate rather than an eight-entry win
   const rebuilt = comparativeTopicData([...concepts, ...related, unrelated, added], "2026-10-23")
   assert(rebuilt.random.find((g) => g.key === "context").pages.includes(added))
   assert.equal(rebuilt.random.find((g) => g.key === "context").count, 2)
+})
+
+test("comparative overview panorama renders 4 zones, 34 nodes, 5 filters, and valid script", () => {
+  const entries = [
+    page("Comparative Educations", "wiki/concepts/comparative-education/comparative-educations"),
+    page("Methodological Transnationalism", "wiki/concepts/comparative-education/methodological-transnationalism"),
+    page("Transfer Translation Transformation", "wiki/concepts/comparative-education/ttt"),
+    page("Global Education Governing Complex", "wiki/concepts/comparative-education/gegc"),
+  ]
+  const html = render(
+    renderComparativePanorama(
+      (p) => `/${p.slug}`,
+      (title) => entries.find((e) => e.frontmatter.title === title),
+    ),
+  )
+  assert.equal((html.match(/data-comp-stage="true"/g) ?? []).length, 1)
+  assert.equal((html.match(/data-comp-layer=/g) ?? []).length, 5)
+  assert.equal((html.match(/data-comp-node=/g) ?? []).length, 34)
+  assert.equal((html.match(/data-comp-link=/g) ?? []).length, 4)
+  assert(html.includes('data-no-popover="true"'))
+  assert(html.includes('data-comp-inspector="true"'))
+  assert(!html.includes('href="/undefined"'))
+  assert.doesNotThrow(() => new Function(comparativePanoramaScript))
 })

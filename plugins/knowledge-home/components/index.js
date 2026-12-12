@@ -1,5 +1,10 @@
 import { h } from "preact"
+import { curriculumTopic, renderCurriculumPage, curriculumCss } from "./curriculum.js"
+import { renderAssessmentTopicPage, assessmentScript, assessmentCss } from "./assessment.js"
+import { renderResearchMapPage, researchMapScript, researchMapCss } from "./research-map.js"
 import { methodsFlowPool } from "./methods-flow-pools.js"
+import { renderMethodsPanorama, methodsPanoramaScript, methodsPanoramaCss } from "./methods-panorama.js"
+import { renderComparativePanorama, comparativePanoramaScript, comparativePanoramaCss } from "./comparative-panorama.js"
 import { renderEvidenceTopicPage, evidenceScript, evidenceCss } from "./evidence.js"
 
 const defaultOptions = {
@@ -306,37 +311,12 @@ function exploreTopicConfigs() {
         "wiki/concepts/political-economy-geopolitics/",
       ],
     },
-    {
-      key: "curriculum",
-      eyebrow: "Curriculum & Teaching",
-      title: "课程与教学",
-      body: "连接课程知识、教学设计、课堂实践与改革案例，既看课程为何如此组织，也看它如何真正发生。",
-      questions: [
-        "什么知识值得进入课程？",
-        "课程目标如何变成教学活动？",
-        "改革文本为何会在课堂中变形？",
-      ],
-      anchors: [
-        "Didaktik",
-        "Powerful Knowledge",
-        "Constructive Alignment",
-        "Teaching and Learning Activities",
-        "China Basic Education Curriculum Reform",
-      ],
-      prefixes: [
-        "wiki/concepts/curriculum/",
-        "wiki/concepts/instruction-pedagogy/",
-        "wiki/theories/curriculum/",
-        "wiki/theories/instruction-pedagogy/",
-        "wiki/facts/china/",
-        "wiki/facts/finland/",
-      ],
-    },
+    curriculumTopic,
     {
       key: "higher-order-assessment",
       eyebrow: "Higher-order Capabilities",
       title: "高阶能力及其测评",
-      body: "以批判性思维与创造力为核心，把能力构念、教学培养、测评框架和具体工具放在一起比较。",
+      body: "从 4C 核心能力读起，比较 21 世纪素养框架，查阅培养研究与测评工具。",
       questions: [
         "高阶能力由哪些构念组成？",
         "教学能否稳定促进这些能力？",
@@ -388,6 +368,7 @@ const topicBuckets = [
 function buildTopicIndex(pages, config) {
   const index = pageIndexFor(pages)
   const anchors = config.anchors.map((title) => pageByTitle(index, title)).filter(Boolean)
+  if (config === curriculumTopic) return { anchors, buckets: [], count: anchors.length }
   const scores = new Map()
 
   const addCandidate = (page, score) => {
@@ -1109,6 +1090,7 @@ function renderMethodStageReading(item, label) {
 
 function renderMethodsTopicPage({ pages, topicConfig, todayKey, displayClass }) {
   const topic = methodsTopicData(pages, todayKey)
+  const index = pageIndexFor(pages)
 
   return h(
     "section",
@@ -1133,6 +1115,7 @@ function renderMethodsTopicPage({ pages, topicConfig, todayKey, displayClass }) 
         h("p", { class: "knowledge-explore-kicker" }, "Research Methods"),
         h("h1", null, "教育研究方法"),
         h("p", null, topicConfig.body),
+        h("a", { class: "method-map-entry", href: "#methods-panorama" }, "查看研究全景 ↓"),
       ),
       h(
         "div",
@@ -1199,7 +1182,7 @@ function renderMethodsTopicPage({ pages, topicConfig, todayKey, displayClass }) 
     ),
     h(
       "section",
-      { class: "knowledge-methods-roadmap" },
+      { class: "knowledge-methods-roadmap", id: "methods-panorama" },
       h(
         "div",
         { class: "knowledge-methods-roadmap-head" },
@@ -1207,7 +1190,7 @@ function renderMethodsTopicPage({ pages, topicConfig, todayKey, displayClass }) 
         h(
           "p",
           null,
-          "按阅读顺序组织研究决策，设计、取样与分析需往返调整。",
+          "沿图查看研究设计与证据之间的关系。设计、取样与分析可随研究推进调整。",
           topic.fixed
             .slice(1)
             .map((item) =>
@@ -1215,110 +1198,13 @@ function renderMethodsTopicPage({ pages, topicConfig, todayKey, displayClass }) 
             ),
         ),
       ),
-      h(
-        "div",
-        { class: "knowledge-methods-spine-console" },
-        h(
-          "div",
-          { class: "knowledge-methods-spine-status" },
-          h("span", null, "Decision Loop"),
-          h("strong", { "data-method-stage-readout": "" }, "01 · 选题与收窄"),
-          h("small", null, "点击节点定位；悬停卡片观察路径响应"),
-        ),
-        h(
-          "nav",
-          { class: "knowledge-methods-spine-rail", "aria-label": "研究阶段快速导航" },
-          h("i", { class: "knowledge-methods-spine-tracer", "aria-hidden": "true" }),
-          topic.stages.map((stage, index) =>
-            h(
-              "button",
-              {
-                type: "button",
-                class: index === 0 ? "is-active" : undefined,
-                "data-method-stage-target": String(index),
-                "aria-controls": `knowledge-method-stage-${index + 1}`,
-                "aria-label": `${String(index + 1).padStart(2, "0")} ${stage.title}`,
-              },
-              h("span", null, String(index + 1).padStart(2, "0")),
-              h("small", null, stage.title),
-            ),
-          ),
-        ),
-      ),
-      h(
-        "ol",
-        { class: "knowledge-methods-stages" },
-        topic.stages.map((stage, index) =>
-          h(
-            "li",
-            {
-              id: `knowledge-method-stage-${index + 1}`,
-              class: [
-                stage.branches ? "has-branches" : "",
-                stage.kind ? `stage-${stage.kind}` : "",
-                index === 0 ? "is-active" : "",
-              ]
-                .filter(Boolean)
-                .join(" "),
-              "data-method-stage": String(index),
-              style: `--stage-delay:${index * 55}ms`,
-            },
-            h(
-              "div",
-              { class: "knowledge-methods-stage-number" },
-              h("span", null, String(index + 1).padStart(2, "0")),
-              index < topic.stages.length - 1 && h("i", { "aria-hidden": "true" }),
-            ),
-            h(
-              "div",
-              { class: "knowledge-methods-stage-body" },
-              h(
-                "div",
-                { class: "knowledge-methods-stage-title" },
-                h("h3", null, stage.title),
-                stage.conditional && h("em", null, "条件步骤"),
-              ),
-              h("p", null, stage.note),
-              !stage.branches && renderMethodStageReading(stage, stage.title),
-              stage.branches &&
-                h(
-                  "div",
-                  { class: "knowledge-methods-paths" },
-                  stage.branches.map((branch) =>
-                    h(
-                      "section",
-                      { class: "knowledge-methods-path" },
-                      h(
-                        "h4",
-                        null,
-                        branch.page
-                          ? h(
-                              "a",
-                              { href: hrefFor(branch.page), class: "internal" },
-                              branch.label,
-                              " ↗",
-                            )
-                          : branch.label,
-                      ),
-                      h("p", null, branch.note),
-                      h(
-                        "div",
-                        { class: "method-path-reading" },
-                        renderMethodStageReading(branch, branch.label),
-                      ),
-                    ),
-                  ),
-                ),
-            ),
-          ),
-        ),
-      ),
-      h(
-        "aside",
-        { class: "knowledge-methods-ethics" },
-        h("span", null, "贯穿全过程"),
-        h("strong", null, "研究伦理与研究者反思"),
-        renderMethodStageReading(topic.ethics, "研究伦理与研究者反思"),
+      renderMethodsPanorama(
+        topic,
+        hrefFor,
+        (title) =>
+          index.byTitle.get(title)?.find((page) => /^wiki\/(concepts|methods)\/[^/]+\/[^/]+$/.test(page.slug))
+          ?? pageByTitle(index, title, "wiki/"),
+        renderMethodStageReading,
       ),
     ),
     h(
@@ -1445,6 +1331,7 @@ function renderMethodsTopicPage({ pages, topicConfig, todayKey, displayClass }) 
 }
 
 function renderComparativeTopicPage({ pages, topicConfig, todayKey, displayClass }) {
+  const index = pageIndexFor(pages)
   const topic = comparativeTopicData(pages, todayKey)
   const handbook = topic.handbook
 
@@ -1574,25 +1461,7 @@ function renderComparativeTopicPage({ pages, topicConfig, todayKey, displayClass
             h("div", null, h("span", null, "01 · DISCIPLINE"), h("h3", null, "比较教育学概述")),
             h("p", null, "沿学科史、分析范式、教育转移和政治地理，建立比较教育的基本坐标。"),
           ),
-          h(
-            "div",
-            { class: "knowledge-comparative-overview-list" },
-            topic.overview.map((item, index) =>
-              h(
-                "div",
-                { class: `knowledge-comparative-overview-row row-${index + 1}` },
-                h("span", null, String(index + 1).padStart(2, "0")),
-                h("section", null, h("strong", null, item.label), h("p", null, item.note)),
-                h(
-                  "nav",
-                  null,
-                  item.links.map((page) =>
-                    h("a", { href: hrefFor(page), class: "internal" }, titleFor(page)),
-                  ),
-                ),
-              ),
-            ),
-          ),
+          renderComparativePanorama(hrefFor, (title) => pageByTitle(index, title, "wiki/")),
           h(
             "div",
             { class: "knowledge-comparative-field-footer" },
@@ -1984,9 +1853,18 @@ function KnowledgeHome(userOpts = {}) {
 
   const Component = ({ cfg, fileData, allFiles, displayClass }) => {
     const currentRouteKey = exploreRouteKey(fileData.slug)
-    if (fileData.slug !== "index" && !isExploreSlug(fileData.slug) && !currentRouteKey) return null
+    const isResearchMap = fileData.slug === "wiki/research-map"
+    if (fileData.slug !== "index" && !isExploreSlug(fileData.slug) && !currentRouteKey && !isResearchMap) return null
 
     const pages = allFiles.filter(isListedContent)
+    if (isResearchMap) {
+      const index = pageIndexFor(pages)
+      return renderResearchMapPage({
+        pages,
+        displayClass,
+        findPage: (title) => pageByTitle(index, title),
+      })
+    }
     const datedPages = pages
       .filter((page) => (page.slug ?? "").startsWith("wiki/"))
       .sort(byDateThenLinks)
@@ -2125,8 +2003,27 @@ function KnowledgeHome(userOpts = {}) {
         return renderComparativeTopicPage({ pages, topicConfig, todayKey, displayClass })
       }
 
+      if (currentRouteKey === "curriculum") {
+        const index = pageIndexFor(pages)
+        return renderCurriculumPage({
+          displayClass,
+          findPage: (title) => pageByTitle(index, title, "wiki/"),
+          hrefFor,
+        })
+      }
+
       if (currentRouteKey === "evidence") {
         return renderEvidenceTopicPage({ pages, displayClass })
+      }
+
+      if (currentRouteKey === "higher-order-assessment") {
+        const index = pageIndexFor(pages)
+        return renderAssessmentTopicPage({
+          pages,
+          topicConfig,
+          displayClass,
+          findPage: (title) => pageByTitle(index, title),
+        })
       }
 
       const topic = buildTopicIndex(pages, topicConfig)
@@ -2268,6 +2165,78 @@ function KnowledgeHome(userOpts = {}) {
             h("em", null, "打开条目 ↗"),
           ),
         ),
+        (() => {
+          const typeOf = (page) => {
+            const s = String(page?.slug || "")
+            if (s.startsWith("wiki/concepts/")) return { key: "concepts", label: "概念" }
+            if (s.startsWith("wiki/arguments/")) return { key: "arguments", label: "论证" }
+            if (s.startsWith("wiki/theories/")) return { key: "theories", label: "理论" }
+            if (s.startsWith("wiki/methods/")) return { key: "methods", label: "方法" }
+            if (s.startsWith("wiki/persons/")) return { key: "persons", label: "人物" }
+            if (s.startsWith("wiki/facts/")) return { key: "facts", label: "事实" }
+            if (s.startsWith("wiki/instruments/")) return { key: "instruments", label: "量表" }
+            return { key: "other", label: sectionFor(page) || "条目" }
+          }
+          const pool = [...pages]
+            .filter((p) => {
+              const s = String(p?.slug || "")
+              return (
+                s.startsWith("wiki/concepts/") ||
+                s.startsWith("wiki/arguments/") ||
+                s.startsWith("wiki/theories/") ||
+                s.startsWith("wiki/methods/") ||
+                s.startsWith("wiki/persons/") ||
+                s.startsWith("wiki/facts/")
+              )
+            })
+            .sort((a, b) => linksFor(b) - linksFor(a))
+            .slice(0, 60)
+            .map((p) => {
+              const meta = typeOf(p)
+              return {
+                t: titleFor(p),
+                h: hrefFor(p),
+                k: meta.key,
+                l: meta.label,
+                n: linksFor(p),
+              }
+            })
+          if (pool.length < 3) return null
+          return h(
+            "div",
+            {
+              class: "ed-hero-glyph",
+              "aria-label": "几何词条星图",
+              "data-glyph-pool": JSON.stringify(pool),
+            },
+            h(
+              "div",
+              { class: "ed-trail-head" },
+              h(
+                "div",
+                { class: "ed-trail-head-copy" },
+                h("span", { class: "ed-trail-kicker" }, "GLYPH ATLAS · 几何星图"),
+                h("small", { class: "ed-glyph-badge", "data-glyph-label": "1" }, "SHAPE · N"),
+              ),
+              h(
+                "button",
+                {
+                  type: "button",
+                  class: "ed-trail-next",
+                  "data-glyph-next": "1",
+                  title: "随机切换几何形状与词条",
+                },
+                "换一个形状 ↻",
+              ),
+            ),
+            h("div", { class: "ed-glyph-stage", "data-glyph-stage": "1" }),
+            h(
+              "div",
+              { class: "ed-glyph-caption", "data-glyph-caption": "1" },
+              "每个断点都是一个真实条目 · 悬停亮起连线 · 点击直达",
+            ),
+          )
+        })(),
         h(
           "div",
           { class: "knowledge-home-hero-aside", "aria-label": "知识库规模" },
@@ -2519,27 +2488,138 @@ function KnowledgeHome(userOpts = {}) {
         ),
         h(
           "section",
-          { class: "knowledge-home-card knowledge-home-workbench" },
-          h(
-            "div",
-            { class: "knowledge-home-section-head" },
-            h("div", null, h("span", null, "THE WORKBENCH"), h("h2", null, "最近亮起")),
-            h("p", null, "纵向拖动 · 按提交 / 修改时间"),
-          ),
-          h(
-            "ol",
-            { class: "knowledge-home-recent" },
-            recent.map((page, index) => {
-              const date = pageDate(page)
-              return h(
-                "li",
-                { style: `--recent-index:${index}` },
-                h("a", { class: "internal", href: hrefFor(page) }, titleFor(page)),
-                date && h("time", { dateTime: date.toISOString() }, formatRecentDate(date)),
-                h("span", null, sectionFor(page)),
-              )
-            }),
-          ),
+          { class: "knowledge-home-card knowledge-home-workbench ed-recent-board" },
+          (() => {
+            const recentTypes = [
+              { key: "concepts", label: "概念", prefix: "wiki/concepts/", href: "/bases/concepts" },
+              { key: "arguments", label: "论证", prefix: "wiki/arguments/", href: "/bases/arguments" },
+              { key: "theories", label: "理论", prefix: "wiki/theories/", href: "/bases/theories" },
+              { key: "methods", label: "方法", prefix: "wiki/methods/", href: "/bases/methods" },
+              { key: "persons", label: "人物", prefix: "wiki/persons/", href: "/bases/persons" },
+              { key: "facts", label: "事实", prefix: "wiki/facts/", href: "/bases/facts" },
+              { key: "instruments", label: "量表", prefix: "wiki/instruments/", href: "/bases/instruments" },
+            ]
+            const dated = [...pages]
+              .filter((p) => {
+                const s = String(p?.slug || "")
+                return s && !s.startsWith("bases/") && !s.startsWith("explore/") && s !== "explore"
+              })
+              .sort((a, b) => {
+              const da = pageDate(a)?.getTime() || 0
+              const db = pageDate(b)?.getTime() || 0
+              return db - da || linksFor(b) - linksFor(a)
+            })
+            const classify = (page) => {
+              const s = String(page?.slug || "")
+              const found = recentTypes.find((t) => s.startsWith(t.prefix))
+              return found || { key: "other", label: sectionFor(page) || "条目", href: "" }
+            }
+            const topAll = dated.slice(0, 8)
+            const topAllSlugs = new Set(topAll.map((p) => p.slug))
+            const seen = new Map()
+            for (const p of topAll) {
+              const meta = classify(p)
+              seen.set(p.slug, { page: p, meta, inAll: true })
+            }
+            const tabCounts = new Map()
+            for (const t of recentTypes) {
+              const group = dated.filter((p) => String(p?.slug || "").startsWith(t.prefix)).slice(0, 8)
+              tabCounts.set(t.key, group.length)
+              for (const p of group) {
+                if (!seen.has(p.slug)) {
+                  seen.set(p.slug, { page: p, meta: t, inAll: topAllSlugs.has(p.slug) })
+                }
+              }
+            }
+            const cards = [...seen.values()].sort((a, b) => {
+              const da = pageDate(a.page)?.getTime() || 0
+              const db = pageDate(b.page)?.getTime() || 0
+              return db - da || linksFor(b.page) - linksFor(a.page)
+            })
+            return [
+              h(
+                "div",
+                { class: "ed-recent-head" },
+                h(
+                  "div",
+                  { class: "ed-recent-head-copy" },
+                  h("span", { class: "ed-recent-kicker" }, "THE WORKBENCH · RECENTLY LIT"),
+                  h("h2", null, "最近亮起"),
+                  h("p", null, "按提交与修改时间分类型整理，点按标签即可即时切换查看。"),
+                ),
+                h(
+                  "div",
+                  { class: "ed-recent-tabs", role: "tablist", "aria-label": "按类型筛选最近亮起" },
+                  h(
+                    "button",
+                    {
+                      type: "button",
+                      class: "ed-recent-tab active",
+                      "data-recent-type": "all",
+                      "aria-pressed": "true",
+                    },
+                    "全部",
+                    h("em", null, String(topAll.length)),
+                  ),
+                  recentTypes
+                    .filter((t) => (tabCounts.get(t.key) || 0) > 0)
+                    .map((t) =>
+                      h(
+                        "button",
+                        {
+                          type: "button",
+                          class: "ed-recent-tab",
+                          "data-recent-type": t.key,
+                          "data-base-href": t.href,
+                          "data-type-label": t.label,
+                          "aria-pressed": "false",
+                        },
+                        t.label,
+                        h("em", null, String(tabCounts.get(t.key) || 0)),
+                      ),
+                    ),
+                ),
+              ),
+              h(
+                "div",
+                { class: "ed-recent-grid" },
+                cards.map(({ page, meta, inAll }) => {
+                  const date = pageDate(page)
+                  const excerpt = summaryFor(page)
+                  const linkNum = linksFor(page)
+                  return h(
+                    "a",
+                    {
+                      class: `ed-recent-card internal tone-${meta.key}`,
+                      href: hrefFor(page),
+                      "data-recent-type": meta.key,
+                      "data-recent-all": inAll ? "1" : "0",
+                      hidden: !inAll,
+                    },
+                    h(
+                      "div",
+                      { class: "ed-recent-card-top" },
+                      h("span", { class: `ed-recent-badge type-${meta.key}` }, meta.label),
+                      date && h("time", { dateTime: date.toISOString() }, formatRecentDate(date)),
+                    ),
+                    h("strong", { class: "ed-recent-title" }, titleFor(page)),
+                    excerpt && h("p", { class: "ed-recent-summary" }, excerpt),
+                    h(
+                      "div",
+                      { class: "ed-recent-card-foot" },
+                      h("span", null, `${linkNum} 条链接`),
+                      h("i", { "aria-hidden": "true" }, "阅读 ↗"),
+                    ),
+                  )
+                }),
+              ),
+              h(
+                "div",
+                { class: "ed-recent-foot" },
+                h("a", { class: "ed-recent-more", href: "/bases/concepts", hidden: true }, "浏览全部索引 →"),
+              ),
+            ]
+          })(),
         ),
       ),
       renderTransition(5, "CONNECTIONS → FIELD NOTE"),
@@ -2654,6 +2734,10 @@ function KnowledgeHome(userOpts = {}) {
 
   Component.afterDOMLoaded =
     evidenceScript +
+    methodsPanoramaScript +
+    comparativePanoramaScript +
+    assessmentScript +
+    researchMapScript +
     `
 const knowledgeHomeSlug = document.body.dataset.slug
 if (knowledgeHomeSlug === "explore" || knowledgeHomeSlug === "explore/index") {
@@ -3173,68 +3257,12 @@ function bindKnowledgeHomeTypeMotion() {
   }
 }
 
-function bindKnowledgeMethodsRoadmap() {
-  const roadmaps = Array.from(document.querySelectorAll(".knowledge-methods-roadmap"))
-  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-
-  for (const roadmap of roadmaps) {
-    if (roadmap.dataset.spineBound === "true") continue
-    roadmap.dataset.spineBound = "true"
-    const stages = Array.from(roadmap.querySelectorAll("[data-method-stage]"))
-    const controls = Array.from(roadmap.querySelectorAll("[data-method-stage-target]"))
-    const readout = roadmap.querySelector("[data-method-stage-readout]")
-
-    const activate = (index) => {
-      const safeIndex = Math.max(0, Math.min(stages.length - 1, index))
-      roadmap.style.setProperty(
-        "--spine-progress",
-        stages.length > 1 ? ((safeIndex / (stages.length - 1)) * 100).toString() + "%" : "0%",
-      )
-      stages.forEach((stage, stageIndex) => stage.classList.toggle("is-active", stageIndex === safeIndex))
-      controls.forEach((control, controlIndex) => {
-        const active = controlIndex === safeIndex
-        control.classList.toggle("is-active", active)
-        control.setAttribute("aria-current", active ? "step" : "false")
-      })
-      if (readout) {
-        const label = stages[safeIndex]?.querySelector("h3")?.textContent?.trim() ?? "研究决策"
-        readout.textContent = String(safeIndex + 1).padStart(2, "0") + " · " + label
-      }
-    }
-
-    controls.forEach((control, index) => {
-      control.addEventListener("click", () => {
-        activate(index)
-        stages[index]?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" })
-      })
-    })
-
-    stages.forEach((stage, index) => {
-      stage.addEventListener("pointerenter", () => activate(index))
-      if (reduceMotion) return
-      stage.addEventListener("pointermove", (event) => {
-        if (event.pointerType === "touch") return
-        const rect = stage.getBoundingClientRect()
-        stage.style.setProperty("--stage-spot-x", (event.clientX - rect.left).toString() + "px")
-        stage.style.setProperty("--stage-spot-y", (event.clientY - rect.top).toString() + "px")
-      })
-      stage.addEventListener("pointerleave", () => {
-        stage.style.removeProperty("--stage-spot-x")
-        stage.style.removeProperty("--stage-spot-y")
-      })
-    })
-
-    activate(0)
-  }
-}
-
 bindKnowledgeHomeDragRails()
 bindKnowledgeHomeTypeMotion()
 bindKnowledgeHomeTransitions()
 bindKnowledgeHomeAiHill()
 bindKnowledgeHomeHumanDrop()
 bindKnowledgeHomeOrbitStars()
-bindKnowledgeMethodsRoadmap()
 
 function rotateTopicItems(selector, itemSelector, avoidRepeat = true) {
   const containers = Array.from(document.querySelectorAll(selector))
@@ -5346,7 +5374,7 @@ body[data-slug^="explore/"] .center > article {
   margin: 0.35rem 0 1rem;
 }
 
-.knowledge-methods-hero-copy > p:last-child {
+.knowledge-methods-hero-copy > p:last-of-type {
   color: var(--darkgray);
   font-size: clamp(1rem, 1.7vw, 1.2rem);
   line-height: 1.75;
@@ -6959,7 +6987,6 @@ body[data-slug^="explore/"] .center > article {
 }
 
 .knowledge-methods-roadmap {
-  --spine-progress: 0%;
   gap: clamp(1.15rem, 2.5vw, 2rem);
   isolation: isolate;
 }
@@ -6998,140 +7025,6 @@ body[data-slug^="explore/"] .center > article {
 }
 
 .knowledge-methods-roadmap-head > p a:hover {
-  color: var(--methods-panel-fg);
-}
-
-.knowledge-methods-spine-console {
-  align-items: center;
-  background: color-mix(in srgb, var(--methods-panel-chip-bg) 72%, transparent);
-  border: 1px solid var(--methods-panel-line);
-  border-radius: 0.8rem;
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: 1fr;
-  padding: 0.8rem 0.95rem;
-  position: relative;
-  z-index: 2;
-}
-
-.knowledge-methods-spine-status {
-  align-items: baseline;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 0.75rem;
-}
-
-.knowledge-methods-spine-status > span {
-  color: var(--methods-panel-accent);
-  font-size: 0.6rem;
-  font-weight: 800;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
-.knowledge-methods-spine-status > strong {
-  color: var(--methods-panel-fg);
-  font-family: var(--headerFont);
-  font-size: 0.92rem;
-}
-
-.knowledge-methods-spine-status > small {
-  color: var(--methods-panel-muted);
-  font-size: 0.6rem;
-  margin-left: auto;
-}
-
-.knowledge-methods-spine-rail {
-  align-items: start;
-  display: grid;
-  gap: 0;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  isolation: isolate;
-  position: relative;
-}
-
-.knowledge-methods-spine-rail::before,
-.knowledge-methods-spine-rail::after {
-  border-radius: 999px;
-  content: "";
-  height: 1px;
-  left: 6.25%;
-  position: absolute;
-  top: 0.8rem;
-}
-
-.knowledge-methods-spine-rail::before {
-  background: var(--methods-panel-line);
-  right: 6.25%;
-}
-
-.knowledge-methods-spine-rail::after {
-  background: linear-gradient(90deg, var(--methods-panel-accent), #d4aa6e);
-  box-shadow: 0 0 0.8rem color-mix(in srgb, var(--methods-panel-accent) 48%, transparent);
-  transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
-  width: calc(var(--spine-progress) * 0.875);
-  z-index: 0;
-}
-
-.knowledge-methods-spine-tracer {
-  animation: knowledge-methods-tracer 9s ease-in-out infinite alternate;
-  background: #dca86d;
-  border: 3px solid color-mix(in srgb, #dca86d 24%, transparent);
-  border-radius: 50%;
-  box-shadow: 0 0 1rem rgba(220, 168, 109, 0.7);
-  height: 0.7rem;
-  left: 6.25%;
-  pointer-events: none;
-  position: absolute;
-  top: 0.45rem;
-  width: 0.7rem;
-  z-index: 3;
-}
-
-.knowledge-methods-spine-rail button {
-  appearance: none;
-  background: transparent;
-  border: 0;
-  color: var(--methods-panel-muted);
-  cursor: pointer;
-  display: grid;
-  font: inherit;
-  gap: 0.32rem;
-  justify-items: center;
-  padding: 0;
-  position: relative;
-  z-index: 2;
-}
-
-.knowledge-methods-spine-rail button > span {
-  align-items: center;
-  background: color-mix(in srgb, var(--methods-panel-bg) 92%, transparent);
-  border: 1px solid var(--methods-panel-border);
-  border-radius: 50%;
-  display: flex;
-  font-size: 0.55rem;
-  height: 1.6rem;
-  justify-content: center;
-  transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
-  width: 1.6rem;
-}
-
-.knowledge-methods-spine-rail button > small {
-  font-size: 0.55rem;
-  line-height: 1.2;
-  max-width: 5.5rem;
-}
-
-.knowledge-methods-spine-rail button:hover > span,
-.knowledge-methods-spine-rail button:focus-visible > span,
-.knowledge-methods-spine-rail button.is-active > span {
-  background: var(--methods-panel-accent);
-  border-color: var(--methods-panel-accent);
-  color: #10242c;
-  transform: scale(1.12);
-}
-
-.knowledge-methods-spine-rail button.is-active > small {
   color: var(--methods-panel-fg);
 }
 
@@ -7390,15 +7283,6 @@ body[data-slug^="explore/"] .center > article {
   }
 }
 
-@keyframes knowledge-methods-tracer {
-  from {
-    left: 6.25%;
-  }
-  to {
-    left: calc(93.75% - 0.7rem);
-  }
-}
-
 @keyframes knowledge-methods-stage-enter {
   from {
     opacity: 0;
@@ -7432,14 +7316,6 @@ body[data-slug^="explore/"] .center > article {
 }
 
 @media all and (max-width: 900px) {
-  .knowledge-methods-spine-console {
-    grid-template-columns: 1fr;
-  }
-
-  .knowledge-methods-spine-rail button > small {
-    display: none;
-  }
-
   .knowledge-methods-stages {
     grid-template-columns: 1fr;
   }
@@ -7450,29 +7326,6 @@ body[data-slug^="explore/"] .center > article {
     justify-items: start;
   }
 
-  .knowledge-methods-spine-console {
-    padding: 0.75rem;
-  }
-
-  .knowledge-methods-spine-status > small {
-    margin-left: 0;
-    width: 100%;
-  }
-
-  .knowledge-methods-spine-rail button > span {
-    font-size: 0.48rem;
-    height: 1.35rem;
-    width: 1.35rem;
-  }
-
-  .knowledge-methods-spine-rail::before,
-  .knowledge-methods-spine-rail::after {
-    top: 0.68rem;
-  }
-
-  .knowledge-methods-spine-tracer {
-    top: 0.33rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -7480,7 +7333,6 @@ body[data-slug^="explore/"] .center > article {
   .knowledge-methods-hero::after,
   .knowledge-methods-roadmap::before,
   .knowledge-methods-roadmap::after,
-  .knowledge-methods-spine-tracer,
   .knowledge-methods-random-item:not([hidden]),
   .knowledge-methods-latest-card,
   .knowledge-methods-stages > li,
@@ -7488,9 +7340,7 @@ body[data-slug^="explore/"] .center > article {
     animation: none;
   }
 
-  .knowledge-methods-stages > li,
-  .knowledge-methods-spine-rail::after,
-  .knowledge-methods-spine-rail button > span {
+  .knowledge-methods-stages > li {
     transition: none;
   }
 }
@@ -9836,7 +9686,10 @@ body[data-slug="index"] .center > article.popover-hint + hr {
 
 `
 
-  Component.css += evidenceCss
+  Component.css += curriculumCss
+  Component.css += evidenceCss + methodsPanoramaCss + comparativePanoramaCss
+
+  Component.css += assessmentCss + researchMapCss
 
   return Component
 }

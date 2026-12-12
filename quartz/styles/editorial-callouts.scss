@@ -1,0 +1,439 @@
+/* ═══════════════════════════════════════════════════════════════
+   Warm Academic Callout Palette (Flour & Terracotta Harmonization)
+   Maps Quartz default callouts + all vault custom callouts onto a
+   cohesive 8-hue low-saturation warm editorial semantic spectrum.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --warm-terracotta: 163, 71, 43;   /* #a3472b — Primary claims, lens, theses */
+  --warm-ochre: 175, 117, 27;       /* #af751b — Warrants, warnings, synthesis */
+  --warm-rust: 158, 62, 54;         /* #9e3e36 — Critiques, limits, failures */
+  --warm-sage: 78, 122, 86;         /* #4e7a56 — Features, strengths, paths */
+  --warm-verdigris: 56, 116, 112;   /* #387470 — Abstracts, methods, data */
+  --warm-slate: 74, 102, 128;       /* #4a6680 — Info, policy, maps, tables */
+  --warm-plum: 118, 76, 114;        /* #764c72 — Definitions, formulas, debates */
+  --warm-umber: 116, 98, 82;        /* #746252 — Citations, quotes, contrast */
+}
+
+:root[saved-theme="dark"] {
+  --warm-terracotta: 217, 123, 93;  /* #d97b5d */
+  --warm-ochre: 212, 160, 74;       /* #d4a04a */
+  --warm-rust: 214, 114, 106;       /* #d6726a */
+  --warm-sage: 134, 178, 138;       /* #86b28a */
+  --warm-verdigris: 116, 176, 170;  /* #74b0aa */
+  --warm-slate: 148, 166, 182;      /* #94a6b6 */
+  --warm-plum: 178, 136, 174;       /* #b288ae */
+  --warm-umber: 172, 152, 134;      /* #ac9886 */
+}
+
+/* Bind Quartz's --color / --border / --bg and warm shadow to each callout's
+   --callout-color so .callout-icon never falls back to electric blue (#448aff). */
+:is(:root, :root[saved-theme="dark"]) article .callout[data-callout] {
+  --color: rgb(var(--callout-color, var(--warm-terracotta)));
+  --border: rgba(var(--callout-color, var(--warm-terracotta)), 0.28);
+  --bg: rgba(var(--callout-color, var(--warm-terracotta)), 0.055);
+  --rc-shadow: rgba(43, 36, 30, 0.08);
+}
+
+:root[saved-theme="dark"] article .callout[data-callout] {
+  --border: rgba(var(--callout-color, var(--warm-terracotta)), 0.34);
+  --bg: rgba(var(--callout-color, var(--warm-terracotta)), 0.085);
+  --rc-shadow: rgba(0, 0, 0, 0.28);
+}
+
+/* ── 1. Terracotta: Core claims, lenses, theses, key findings ── */
+:is(:root, :root[saved-theme="dark"]) article .callout[data-callout]:is(
+  [data-callout="concept-lens"],
+  [data-callout="claim"],
+  [data-callout="conclusion"],
+  [data-callout="monograph-thesis"],
+  [data-callout="volume-argument"],
+  [data-callout="proposition-chain"],
+  [data-callout="argument-steps"],
+  [data-callout="finding-cards"]
+) {
+  --callout-color: var(--warm-terracotta);
+}
+
+/* ── 2. Ochre / Amber: Warrants, cautions, questions, tools, exegesis ── */
+:is(:root, :root[saved-theme="dark"]) article .callout[data-callout]:is(
+  [data-callout="warrant"],
+  [data-callout="warning"],
+  [data-callout="caution"],
+  [data-callout="attention"],
+  [data-callout="question"],
+  [data-callout="threat"],
+  [data-callout="factors"],
+  [data-callout="chain-link"],
+  [data-callout="exegesis"],
+  [data-callout="tension-table"],
+  [data-callout="work-line"],
+  [data-callout="volume-tools"],
+  [data-callout="monograph-tools"],
+  [data-callout="method-fit"]
+) {
+  --callout-color: var(--warm-ochre);
+}
+
+/* ── 3. Muted Rust / Crimson: Critiques, limits, failures, audits ── */
+:is(:root, :root[saved-theme="dark"]) article .callout[data-callout]:is(
+  [data-callout="danger"],
+  [data-callout="error"],
+  [data-callout="failure"],
+  [data-callout="fail"],
+  [data-callout="missing"],
+  [data-callout="bug"],
+  [data-callout="weakness"],
+  [data-callout="challenges"],
+  [data-callout="critique"],
+  [data-callout="critique-fatal"],
+  [data-callout="critique-data"],
+  [data-callout="critique-logic"],
+  [data-callout="critique-method"],
+  [data-callout="method-limits"],
+  [data-callout="theory-boundary"],
+  [data-callout="volume-limits"],
+  [data-callout="book-limits"],
+  [data-callout="bias-audit"],
+  [data-callout="overlap-audit"]
+) {
+  --callout-color: var(--warm-rust);
+}
+
+/* ── 4. Warm Sage / Olive: Features, boundaries, logic maps, strengths, paths ── */
+:is(:root, :root[saved-theme="dark"]) article .callout[data-callout]:is(
+  [data-callout="feature"],
+  [data-callout="features"],
+  [data-callout="boundary"],
+  [data-callout="logic-map"],
+  [data-callout="tip"],
+  [data-callout="hint"],
+  [data-callout="important"],
+  [data-callout="success"],
+  [data-callout="check"],
+  [data-callout="done"],
+  [data-callout="strength"],
+  [data-callout="implication"],
+  [data-callout="effect-summary"],
+  [data-callout="observation-focus"],
+  [data-callout="chapter-arc"],
+  [data-callout="chapter-roadmap"],
+  [data-callout="volume-map"],
+  [data-callout="volume-contribution"],
+  [data-callout="person-network"],
+  [data-callout="sample-panel"],
+  [data-callout="pathways"],
+  [data-callout="software-impl"],
+  [data-callout="theory-stance"],
+  [data-callout="goal"]
+) {
+  --callout-color: var(--warm-sage);
+}
+
+/* ── 5. Warm Verdigris / Pine Teal: Abstracts, methods, instruments, data ── */
+:is(:root, :root[saved-theme="dark"]) article .callout[data-callout]:is(
+  [data-callout="abstract"],
+  [data-callout="summary"],
+  [data-callout="tldr"],
+  [data-callout="index-list"],
+  [data-callout="index-table"],
+  [data-callout="method-panel"],
+  [data-callout="method-scope"],
+  [data-callout="method-stack"],
+  [data-callout="monograph-method"],
+  [data-callout="design-notation"],
+  [data-callout="synthesis-model"],
+  [data-callout="effect-table"],
+  [data-callout="result-reading"],
+  [data-callout="instrument-profile"],
+  [data-callout="event-context"],
+  [data-callout="actor-grid"],
+  [data-callout="assumptions"],
+  [data-callout="proc"],
+  [data-callout="stat-cards"],
+  [data-callout="quad-grid"],
+  [data-callout="taxonomy"],
+  [data-callout="volume-structure"],
+  [data-callout="mechanism-map"],
+  [data-callout="influence-path"],
+  [data-callout="term"]
+) {
+  --callout-color: var(--warm-verdigris);
+}
+
+/* ── 6. Warm Slate Ink: Info, policy, profiles, maps, structured tables ── */
+:is(:root, :root[saved-theme="dark"]) article .callout[data-callout]:is(
+  [data-callout="info"],
+  [data-callout="todo"],
+  [data-callout="note"],
+  [data-callout="opportunity"],
+  [data-callout="ref-table"],
+  [data-callout="meta-table"],
+  [data-callout="framework-table"],
+  [data-callout="matrix-table"],
+  [data-callout="row-contrast"],
+  [data-callout="compare-table"],
+  [data-callout="prop-table"],
+  [data-callout="construct-table"],
+  [data-callout="seq-table"],
+  [data-callout="policy-context"],
+  [data-callout="policy-design"],
+  [data-callout="ethical-code"],
+  [data-callout="ethical-pyramid"],
+  [data-callout="interview-guide"],
+  [data-callout="instrument-items"],
+  [data-callout="search-protocol"],
+  [data-callout="coding-protocol"],
+  [data-callout="coding-frame"],
+  [data-callout="evidence-grid"],
+  [data-callout="evidence-grid-a"],
+  [data-callout="evidence-grid-b"],
+  [data-callout="evidence-scope"],
+  [data-callout="book-argument-map"],
+  [data-callout="book-synthesis"],
+  [data-callout="textbook-overview"],
+  [data-callout="knowledge-map"],
+  [data-callout="cross-chapter"],
+  [data-callout="monograph-profile"],
+  [data-callout="volume-profile"],
+  [data-callout="person-profile"],
+  [data-callout="method-position"],
+  [data-callout="theory-position"],
+  [data-callout="theory-use"],
+  [data-callout="frames-ref"],
+  [data-callout="indicators"],
+  [data-callout="timeline"],
+  [data-callout="timeline-compact"],
+  [data-callout="dev-timeline"],
+  [data-callout="entry-map"],
+  [data-callout="axis"],
+  [data-callout="col-l"],
+  [data-callout="col-r"]
+) {
+  --callout-color: var(--warm-slate);
+  --timeline-rgb: var(--warm-slate);
+}
+
+/* ── 7. Warm Plum / Aubergine: Definitions, examples, formulas, debates ── */
+:is(:root, :root[saved-theme="dark"]) article .callout[data-callout]:is(
+  [data-callout="def"],
+  [data-callout="example"],
+  [data-callout="faq"],
+  [data-callout="help"],
+  [data-callout="formula"],
+  [data-callout="formula-set"],
+  [data-callout="formula-step"],
+  [data-callout="math-principle"],
+  [data-callout="ma-table"],
+  [data-callout="theory-components"],
+  [data-callout="debates"],
+  [data-callout="tension"],
+  [data-callout="dimension"],
+  [data-callout="dual-header"],
+  [data-callout="moderator-summary"],
+  [data-callout="thought-timeline"],
+  [data-callout="contribution-map"],
+  [data-callout="chapter-index"],
+  [data-callout="line-a"],
+  [data-callout="line-b"],
+  [data-callout="line-c"],
+  [data-callout="line-d"],
+  [data-callout="line-e"]
+) {
+  --callout-color: var(--warm-plum);
+}
+
+/* ── 8. Warm Umber / Parchment Taupe: Citations, quotes, cases, contrast ── */
+:is(:root, :root[saved-theme="dark"]) article .callout[data-callout]:is(
+  [data-callout="quote"],
+  [data-callout="cite"],
+  [data-callout="citation-card"],
+  [data-callout="case"],
+  [data-callout="contrast-table"],
+  [data-callout="fit-grid"],
+  [data-callout="voice"],
+  [data-callout="lessons"],
+  [data-callout="decisions"],
+  [data-callout="designs"],
+  [data-callout="phase"],
+  [data-callout="step"],
+  [data-callout="layer"],
+  [data-callout="spectrum"],
+  [data-callout="continuum"],
+  [data-callout="interdependence"],
+  [data-callout="chapter-question"]
+) {
+  --callout-color: var(--warm-umber);
+}
+
+/* ── Everyday Quartz callouts (--everyday-color in custom.scss) ── */
+article .callout:is([data-callout="summary"], [data-callout="index-list"], [data-callout="abstract"]) {
+  --everyday-color: var(--warm-verdigris);
+}
+
+article .callout[data-callout="info"] {
+  --everyday-color: var(--warm-slate);
+}
+
+article .callout[data-callout="example"] {
+  --everyday-color: var(--warm-plum);
+}
+
+article .callout:is([data-callout="tip"], [data-callout="success"]) {
+  --everyday-color: var(--warm-sage);
+}
+
+article .callout[data-callout="warning"] {
+  --everyday-color: var(--warm-ochre);
+}
+
+article .callout:is([data-callout="note"], [data-callout="quote"]) {
+  --everyday-color: var(--warm-umber);
+}
+
+/* Keep everyday callout surfaces on warm paper instead of canvas/pure white */
+article .callout:is(
+  [data-callout="summary"],
+  [data-callout="index-list"],
+  [data-callout="abstract"],
+  [data-callout="info"],
+  [data-callout="example"],
+  [data-callout="tip"],
+  [data-callout="success"],
+  [data-callout="warning"],
+  [data-callout="note"],
+  [data-callout="quote"]
+) {
+  background-color: var(--ed-surface-soft);
+}
+
+/* ── Override hardcoded indigo RGB on [!def] callout ── */
+:is(:root, :root[saved-theme="dark"]) article .callout[data-callout="def"] {
+  background:
+    linear-gradient(135deg, rgba(var(--callout-color), 0.08), rgba(var(--callout-color), 0.02) 55%),
+    var(--background-primary);
+  border-color: rgba(var(--callout-color), 0.28);
+  border-left-color: rgb(var(--callout-color));
+  box-shadow: 0 4px 16px rgba(var(--callout-color), 0.08);
+}
+
+:is(:root, :root[saved-theme="dark"]) article .callout[data-callout="def"]:hover {
+  border-left-color: rgb(var(--callout-color));
+  box-shadow:
+    -3px 0 18px rgba(var(--callout-color), 0.22),
+    0 6px 22px rgba(var(--callout-color), 0.12);
+}
+
+:is(:root, :root[saved-theme="dark"]) article .callout[data-callout="def"]::before {
+  background: linear-gradient(
+    180deg,
+    rgba(var(--callout-color), 0.55) 0%,
+    rgba(var(--callout-color), 0.25) 40%,
+    rgba(var(--callout-color), 0.1) 100%
+  );
+}
+
+:is(:root, :root[saved-theme="dark"]) article .callout[data-callout="def"]::after {
+  color: rgba(var(--callout-color), 0.07);
+}
+
+:is(:root, :root[saved-theme="dark"]) article .callout[data-callout="def"] > .callout-title {
+  color: rgb(var(--callout-color));
+}
+
+:is(:root, :root[saved-theme="dark"])
+  article
+  .callout[data-callout="def"]
+  > .callout-title
+  .callout-title-inner::before {
+  background: rgba(var(--callout-color), 0.14);
+  border-color: rgba(var(--callout-color), 0.28);
+  color: rgb(var(--callout-color));
+}
+
+/* ── Warm surface & shadow polish for contrast-table / feature / concept-roam ── */
+:is(:root, :root[saved-theme="dark"]) article .callout[data-callout="contrast-table"] {
+  --argument-color: var(--warm-umber);
+  background:
+    linear-gradient(var(--ed-surface-soft), var(--ed-surface-soft)) padding-box,
+    linear-gradient(
+      90deg,
+      rgba(var(--callout-color), 0.72),
+      rgba(var(--warm-ochre), 0.55) 50%,
+      rgba(var(--warm-terracotta), 0.65)
+    )
+    border-box;
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(43, 36, 30, 0.06);
+}
+
+:root[saved-theme="dark"] article .callout[data-callout="contrast-table"] {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+}
+
+:is(:root, :root[saved-theme="dark"])
+  article
+  .callout[data-callout="contrast-table"]
+  > .callout-title
+  .callout-title-inner::before {
+  background: rgba(var(--callout-color), 0.16);
+  border-color: rgba(var(--callout-color), 0.3);
+  color: rgb(var(--callout-color));
+}
+
+:is(:root, :root[saved-theme="dark"])
+  article
+  .callout[data-callout="contrast-table"]
+  :is(th, td):first-child {
+  color: color-mix(in srgb, rgb(var(--callout-color)) 72%, var(--ed-ink));
+}
+
+:is(:root, :root[saved-theme="dark"])
+  article
+  .callout[data-callout="contrast-table"]
+  :is(th, td) {
+  border-color: rgba(var(--callout-color), 0.18);
+}
+
+/* Override hardcoded indigo-purple on [!ma-table] */
+:is(:root, :root[saved-theme="dark"]) article .callout[data-callout="ma-table"] {
+  background: rgba(var(--callout-color), 0.035);
+  border-color: rgba(var(--callout-color), 0.24);
+  border-left-color: rgba(var(--callout-color), 0.65);
+}
+
+:is(:root, :root[saved-theme="dark"]) article .callout[data-callout="ma-table"] thead th {
+  background: rgba(var(--callout-color), 0.1);
+  border-bottom-color: rgba(var(--callout-color), 0.2);
+  color: color-mix(in srgb, rgb(var(--callout-color)) 76%, var(--ed-ink));
+}
+
+:is(:root, :root[saved-theme="dark"]) article .callout[data-callout="ma-table"] tbody tr:nth-child(even) td {
+  background: rgba(var(--callout-color), 0.035);
+}
+
+:is(:root, :root[saved-theme="dark"]) article .callout[data-callout="ma-table"] tbody tr:hover td {
+  background: rgba(var(--callout-color), 0.075);
+}
+
+.concept-roam {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--ed-primary) 11%, transparent), transparent 58%),
+    var(--ed-surface-soft);
+  border-color: var(--ed-primary-border);
+  box-shadow: 0 6px 20px rgba(43, 36, 30, 0.06);
+}
+
+.concept-roam::before,
+.concept-roam-button {
+  background: var(--ed-primary);
+  border-color: var(--ed-primary);
+}
+
+.concept-roam-kicker {
+  color: var(--ed-primary);
+}
+
+.concept-roam-button {
+  color: var(--ed-on-dark);
+}

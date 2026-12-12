@@ -1,5 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
+import { render } from "preact-render-to-string"
+import { renderMethodsPanorama } from "./methods-panorama.js"
 import { methodsTopicData } from "./index.js"
 const page = (title, slug) => ({ frontmatter: { title }, slug, links: [] })
 
@@ -169,4 +171,31 @@ test("ethics keeps two fixed anchors and draws only research ethics and reflexiv
   assert.equal(t.ethics.random.key, "ethics")
   assert.equal(t.ethics.random.count, 3)
   assert.deepEqual(new Set(t.ethics.random.pages), new Set([consent, situated, memo]))
+})
+
+test("panorama nodes expose native entry links in both layouts and safe stage fallbacks", () => {
+  const entries = [
+    page("Research Question", "wiki/concepts/research-methodology/research-question"),
+    page("Mixed Methods Research", "wiki/methods/mixed/mixed-methods-research"),
+    page("Joint Display", "wiki/methods/mixed/joint-display"),
+    page("Sampling Frame", "wiki/methods/quantitative/sampling-frame"),
+    page("Thematic Analysis", "wiki/methods/qualitative/thematic-analysis"),
+    page("Informed Consent", "wiki/concepts/research-methodology/informed-consent"),
+  ]
+  const topic = methodsTopicData(entries, "2026-12-11")
+  const html = render(
+    renderMethodsPanorama(
+      topic,
+      (entry) => `/${entry.slug}`,
+      (title) => entries.find((entry) => entry.frontmatter.title === title),
+    ),
+  )
+  for (const { slug } of entries) {
+    assert.equal(html.split(`href="/${slug}"`).length - 1, 2)
+  }
+  assert(html.includes('href="#methods-detail-design"'))
+  assert(html.includes('id="methods-detail-quality"'))
+  assert(html.includes('data-method-feedback'))
+  assert(!html.includes("knowledge-method-stage-"))
+  assert(!html.includes('href="/undefined"'))
 })

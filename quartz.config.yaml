@@ -38,30 +38,30 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Schibsted Grotesk
-      body: Source Sans Pro
-      code: IBM Plex Mono
+      header: Fraunces
+      body: Archivo
+      code: JetBrains Mono
     colors:
       lightMode:
-        light: "#faf8f8"
-        lightgray: "#e5e5e5"
-        gray: "#b8b8b8"
-        darkgray: "#4e4e4e"
-        dark: "#2b2b2b"
-        secondary: "#284b63"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#fff23688"
+        light: "#f3eadc"
+        lightgray: "#e5d9c8"
+        gray: "#8a7d70"
+        darkgray: "#3a322b"
+        dark: "#2b241e"
+        secondary: "#a3472b"
+        tertiary: "#af751b"
+        highlight: rgba(163, 71, 43, 0.09)
+        textHighlight: "#f6dfb288"
       darkMode:
-        light: "#161618"
-        lightgray: "#393639"
-        gray: "#646464"
-        darkgray: "#d4d4d4"
-        dark: "#ebebec"
-        secondary: "#7b97aa"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#b3aa0288"
+        light: "#1c1815"
+        lightgray: "#332c26"
+        gray: "#9c8f80"
+        darkgray: "#e3d9cc"
+        dark: "#f6f1e7"
+        secondary: "#d97b5d"
+        tertiary: "#d4a04a"
+        highlight: rgba(217, 123, 93, 0.14)
+        textHighlight: "#af751b55"
 plugins:
   - source: github:quartz-community/created-modified-date
     enabled: true
@@ -183,8 +183,13 @@ plugins:
     enabled: true
   - source: github:quartz-community/tag-page
     enabled: true
-  - source: github:quartz-community/explorer
+  - source: ./plugins/editorial-nav
     enabled: true
+    layout:
+      position: left
+      priority: 1
+  - source: github:quartz-community/explorer
+    enabled: false
     layout:
       position: left
       priority: 50
@@ -220,7 +225,7 @@ plugins:
       priority: 30
       condition: not-index
   - source: github:quartz-community/page-title
-    enabled: true
+    enabled: false
     layout:
       position: left
       priority: 10
@@ -268,7 +273,7 @@ plugins:
   - source: github:quartz-community/recent-notes
     enabled: false
   - source: github:quartz-community/spacer
-    enabled: true
+    enabled: false
     options: {}
     order: 25
     layout:

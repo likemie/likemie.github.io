@@ -1,0 +1,33 @@
+{
+  "name": "editorial-nav",
+  "version": "1.0.0",
+  "description": "Top editorial navigation bar and Linear/Zhangyue-style command filter deck.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./components": "./components/index.js",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "preact": "^10.0.0"
+  },
+  "quartz": {
+    "name": "editorial-nav",
+    "displayName": "Editorial Nav",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "EditorialNav": {
+        "name": "EditorialNav",
+        "displayName": "Editorial Nav",
+        "description": "Full-width editorial top navigation and two-tier command filter deck.",
+        "version": "1.0.0",
+        "defaultPosition": "left",
+        "defaultPriority": 1
+      }
+    }
+  }
+}

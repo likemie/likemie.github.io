@@ -61,9 +61,9 @@
   color: color-mix(in srgb, rgb(var(--callout-color)) 62%, var(--dark));
 }
 
-/* Feature headings use a saturated jade panel: keep all inline content legible. */
+/* Feature headings use a warm sage panel: keep all inline content legible. */
 .callout[data-callout="feature"] .callout-content > ul > li {
-  background-color: color-mix(in srgb, var(--light) 92%, rgb(20, 148, 108) 8%);
+  background-color: color-mix(in srgb, var(--ed-surface, var(--light)) 92%, rgb(var(--callout-color, 78, 122, 86)) 8%);
 }
 
 .callout[data-callout="feature"]
@@ -77,7 +77,7 @@
   > li
   :is(strong:first-of-type, p:first-of-type > strong:first-of-type)
   * {
-  color: rgb(238, 255, 248) !important;
+  color: #faf6ee !important;
 }
 
 .callout[data-callout="feature"]
@@ -91,22 +91,49 @@
 }
 
 /*
- * MA tables exist in both seven-column data form and four-column synthesis
- * form. The inherited seven-column widths left a four-column table using only
- * 51% of its available width, which made KaTeX spill into the final column.
+ * MA tables exist in 4-column, 7-column, and 8-column forms, and may contain
+ * sibling bullet notes below the table. Keep horizontal scrolling strictly on
+ * .table-container so sibling lists stay constrained to the card width.
  */
-.callout[data-callout="ma-table"] > .callout-content {
+.callout:is([data-callout="ma-table"], [data-callout="effect-table"], [data-callout="ref-table"]):not(.is-collapsed)
+  > .callout-content {
+  display: block !important;
   min-width: 0;
-  overflow-x: auto;
+  max-width: 100%;
+  overflow-x: hidden !important;
+}
+
+.callout:is([data-callout="ma-table"], [data-callout="effect-table"], [data-callout="ref-table"])
+  > .callout-content
+  > .table-container {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
   overscroll-behavior-inline: contain;
   scrollbar-color: color-mix(in srgb, rgb(var(--callout-color)) 58%, transparent) transparent;
   scrollbar-width: thin;
 }
 
-.callout[data-callout="ma-table"] .table-container {
+.callout:is([data-callout="ma-table"], [data-callout="effect-table"], [data-callout="ref-table"])
+  > .callout-content
+  > :is(ul, ol) {
+  box-sizing: border-box;
+  margin: 0;
   max-width: 100%;
-  overflow: visible;
-  width: 100%;
+  padding: 0.75rem 1.2rem 0.95rem 2.15rem;
+  overflow-wrap: break-word;
+}
+
+.callout:is([data-callout="ma-table"], [data-callout="effect-table"], [data-callout="ref-table"])
+  > .callout-content
+  > p:not(:has(> span[class$="-marker"]:only-child)) {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0.45rem 1.2rem;
+  overflow-wrap: break-word;
 }
 
 .callout[data-callout="ma-table"] table:has(tr > :nth-child(4):last-child) {
@@ -115,44 +142,101 @@
   width: 100%;
 }
 
-/* Second-order synthesis needs a wide heterogeneity column for one-line math. */
-.callout[data-callout="ma-table"]:has(.concept-second-order-meta-table-marker) table {
+/* Second-order synthesis needs a wide heterogeneity column for one-line math (7-col form only). */
+.callout[data-callout="ma-table"]:has(.concept-second-order-meta-table-marker)
+  table:has(thead th:nth-child(7):last-child) {
   min-width: 1640px !important;
 }
 
 .callout[data-callout="ma-table"]:has(.concept-second-order-meta-table-marker)
+  table:has(thead th:nth-child(7):last-child)
   :is(th, td):nth-child(1) {
   width: 10% !important;
 }
 
 .callout[data-callout="ma-table"]:has(.concept-second-order-meta-table-marker)
+  table:has(thead th:nth-child(7):last-child)
   :is(th, td):nth-child(2) {
   width: 13% !important;
 }
 
 .callout[data-callout="ma-table"]:has(.concept-second-order-meta-table-marker)
+  table:has(thead th:nth-child(7):last-child)
   :is(th, td):nth-child(3) {
   width: 13% !important;
 }
 
 .callout[data-callout="ma-table"]:has(.concept-second-order-meta-table-marker)
+  table:has(thead th:nth-child(7):last-child)
   :is(th, td):nth-child(4) {
   width: 10% !important;
 }
 
 .callout[data-callout="ma-table"]:has(.concept-second-order-meta-table-marker)
+  table:has(thead th:nth-child(7):last-child)
   :is(th, td):nth-child(5) {
   width: 12% !important;
 }
 
 .callout[data-callout="ma-table"]:has(.concept-second-order-meta-table-marker)
+  table:has(thead th:nth-child(7):last-child)
   :is(th, td):nth-child(6) {
   width: 25% !important;
 }
 
 .callout[data-callout="ma-table"]:has(.concept-second-order-meta-table-marker)
+  table:has(thead th:nth-child(7):last-child)
   :is(th, td):nth-child(7) {
   width: 17% !important;
+}
+
+/* 8-column ma-table (first-order & second-order meta-analysis):
+   replaces legacy 7-column 100% widths that crushed column 8 to 0px. */
+.callout[data-callout="ma-table"] table:has(thead th:nth-child(8):last-child) {
+  width: max(100%, 1520px) !important;
+  min-width: 0 !important;
+  table-layout: fixed !important;
+}
+
+.callout[data-callout="ma-table"] table:has(thead th:nth-child(8):last-child) :is(th, td):nth-child(1) { width: 12% !important; text-align: left !important; }
+.callout[data-callout="ma-table"] table:has(thead th:nth-child(8):last-child) :is(th, td):nth-child(2) { width: 8% !important; }
+.callout[data-callout="ma-table"] table:has(thead th:nth-child(8):last-child) :is(th, td):nth-child(3) { width: 10% !important; }
+.callout[data-callout="ma-table"] table:has(thead th:nth-child(8):last-child) :is(th, td):nth-child(4) { width: 12% !important; }
+.callout[data-callout="ma-table"] table:has(thead th:nth-child(8):last-child) :is(th, td):nth-child(5) { width: 11% !important; }
+.callout[data-callout="ma-table"] table:has(thead th:nth-child(8):last-child) :is(th, td):nth-child(6) { width: 16% !important; text-align: left !important; }
+.callout[data-callout="ma-table"] table:has(thead th:nth-child(8):last-child) :is(th, td):nth-child(7) { width: 14% !important; text-align: left !important; }
+.callout[data-callout="ma-table"] table:has(thead th:nth-child(8):last-child) :is(th, td):nth-child(8) { width: 17% !important; text-align: left !important; }
+
+/* 8-column subgroup/moderator ma-table */
+.callout[data-callout="ma-table"]:has(.concept-subgroup-table-marker) table:has(thead th:nth-child(8):last-child) :is(th, td):nth-child(1) { width: 13% !important; text-align: left !important; }
+.callout[data-callout="ma-table"]:has(.concept-subgroup-table-marker) table:has(thead th:nth-child(8):last-child) :is(th, td):nth-child(2) { width: 11% !important; text-align: left !important; }
+.callout[data-callout="ma-table"]:has(.concept-subgroup-table-marker) table:has(thead th:nth-child(8):last-child) :is(th, td):nth-child(3) { width: 17% !important; text-align: left !important; }
+.callout[data-callout="ma-table"]:has(.concept-subgroup-table-marker) table:has(thead th:nth-child(8):last-child) :is(th, td):nth-child(4) { width: 9% !important; }
+.callout[data-callout="ma-table"]:has(.concept-subgroup-table-marker) table:has(thead th:nth-child(8):last-child) :is(th, td):nth-child(5) { width: 7% !important; }
+.callout[data-callout="ma-table"]:has(.concept-subgroup-table-marker) table:has(thead th:nth-child(8):last-child) :is(th, td):nth-child(6) { width: 10% !important; }
+.callout[data-callout="ma-table"]:has(.concept-subgroup-table-marker) table:has(thead th:nth-child(8):last-child) :is(th, td):nth-child(7) { width: 12% !important; }
+.callout[data-callout="ma-table"]:has(.concept-subgroup-table-marker) table:has(thead th:nth-child(8):last-child) :is(th, td):nth-child(8) { width: 21% !important; text-align: left !important; }
+
+/* Flush outer container for empirical table callouts (eliminates double-box padding) */
+.callout:is([data-callout="ma-table"], [data-callout="effect-table"], [data-callout="ref-table"]) {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.callout:is([data-callout="ma-table"], [data-callout="effect-table"], [data-callout="ref-table"]) > .callout-title {
+  padding: 0.62rem 1.05rem !important;
+  margin: 0 !important;
+}
+
+.callout[data-callout="ma-table"] thead th {
+  padding: 0.55rem 0.7rem !important;
+  line-height: 1.4 !important;
+}
+
+.callout[data-callout="ma-table"] tbody td {
+  padding: 0.55rem 0.7rem !important;
+  line-height: 1.55 !important;
+  vertical-align: top !important;
 }
 
 .callout[data-callout="ma-table"]
@@ -214,7 +298,7 @@
 body[data-slug="wiki/methods/quantitative/pre-experimental-designs"]
   article
   pre:has(> code:not([class])) {
-  --web-design-notation: 27, 121, 130;
+  --web-design-notation: 56, 116, 112;
 
   background:
     radial-gradient(circle at 1px 1px, rgba(var(--web-design-notation), 0.1) 1px, transparent 1px),
@@ -266,7 +350,7 @@ body[data-slug="wiki/methods/quantitative/pre-experimental-designs"]
   body[data-slug="wiki/methods/quantitative/pre-experimental-designs"]
   article
   pre:has(> code:not([class])) {
-  --web-design-notation: 92, 209, 214;
+  --web-design-notation: 116, 176, 170;
 }
 
 /*
@@ -352,25 +436,24 @@ body[data-slug="wiki/methods/quantitative/time-series-design"]
   vertical-align: middle;
 }
 
-/* The vault uses charcoal for these cards even in Obsidian's light theme.
- * Give the same designs a slate paper palette on the web, where visitors can
- * switch the whole reading area to light. Set ink and paper together. */
+/* Give citation/case/warrant/formula cards a warm parchment paper palette
+ * aligned with Flour & Terracotta in light mode. Set ink and paper together. */
 @media screen {
   :root:not([saved-theme="dark"]) body[data-slug^="wiki/"] #quartz-body article {
     .callout:is([data-callout="citation-card"], [data-callout="case"], [data-callout="warrant"]) {
-      --ac-paper: #f3f6f8;
-      --ac-hair: #cbd6de;
-      --ac-edge: #718593;
+      --ac-paper: #faf4ea;
+      --ac-hair: #dfd3c0;
+      --ac-edge: #9c8873;
       --background-modifier-border: var(--ac-hair);
-      --text-normal: #27343d;
-      --text-muted: #50616e;
-      --text-accent: #36566b;
+      --text-normal: #3a322b;
+      --text-muted: #6a5f54;
+      --text-accent: #84361f;
       --web-callout-prose: var(--text-normal);
-      --web-callout-strong: var(--text-normal);
+      --web-callout-strong: #2b241e;
     }
 
     .callout[data-callout="citation-card"] {
-      --fdc-accent: #647d8d;
+      --fdc-accent: #746252;
       --fdc-ink: var(--text-accent);
 
       > .callout-content > :is(blockquote, p:has(> em:only-child)) {
@@ -379,26 +462,26 @@ body[data-slug="wiki/methods/quantitative/time-series-design"]
     }
 
     .callout[data-callout="case"] {
-      --ccl-accent: #647d8d;
+      --ccl-accent: #746252;
       --ccl-ink: var(--text-accent);
     }
 
     .callout[data-callout="warrant"] {
-      --wr-accent: #647d8d;
+      --wr-accent: #af751b;
       --wr-ink: var(--text-accent);
-      --wr-steel: #627988;
+      --wr-steel: #8f6b3e;
     }
 
     &.method-manual .callout[data-callout="formula"] {
-      --mm-code-bg: #f3f6fa;
-      --mm-code-ink: #26384b;
+      --mm-code-bg: #faf4ea;
+      --mm-code-ink: #3a322b;
 
       > .callout-title {
-        background: #e8edf4 !important;
-        border-bottom-color: #ccd6e2 !important;
+        background: #f1e8da !important;
+        border-bottom-color: #dfd3c0 !important;
 
         .callout-title-inner {
-          color: #475c71 !important;
+          color: #5e445a !important;
         }
       }
     }

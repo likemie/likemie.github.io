@@ -1,33 +1,30 @@
-/* Semantic tokens used by the vault's default Obsidian theme.
-   Values checked against the installed Obsidian app.css. Keep this small:
-   importing the full desktop stylesheet would break Quartz navigation. */
+/* Semantic tokens used by the vault's Obsidian snippets, harmonized with the
+   Flour & Terracotta editorial palette so callouts and entry blocks inherit
+   warm paper/espresso surfaces instead of overriding Quartz's global tokens. */
 :root {
-  --background-primary: #ffffff;
-  --background-secondary: #f6f6f6;
-  --text-normal: #222222;
-  --text-muted: #5c5c5c;
-  --text-faint: #707070;
-  --color-base-100: #222222;
-  --mono-rgb-100: 0, 0, 0;
+  --background-primary: #fffdf8;
+  --background-secondary: #f6efe4;
+  --background-modifier-border: #e5d9c8;
+  --text-normal: #3a322b;
+  --text-muted: #6a5f54;
+  --text-faint: #8a7d70;
+  --text-accent: #a3472b;
+  --color-base-100: #2b241e;
+  --mono-rgb-100: 43, 36, 30;
   --font-monospace: var(--codeFont);
   --h6-size: 1em;
-  --light: var(--background-primary);
-  --darkgray: var(--text-normal);
-  --dark: var(--text-normal);
 }
 
 :root[saved-theme="dark"] {
-  --background-primary: #1e1e1e;
-  --background-secondary: #262626;
-  --text-normal: #dadada;
-  --text-muted: #b3b3b3;
-  --text-faint: #999999;
-  --color-base-100: #dadada;
-  --mono-rgb-100: 255, 255, 255;
-  --light: var(--background-primary);
-  --darkgray: var(--text-normal);
-  --dark: var(--text-normal);
-  --secondary: #a8c9df;
+  --background-primary: #241f1b;
+  --background-secondary: #2c2621;
+  --background-modifier-border: #362f29;
+  --text-normal: #e3d9cc;
+  --text-muted: #b0a394;
+  --text-faint: #8e8173;
+  --text-accent: #d97b5d;
+  --color-base-100: #f6f1e7;
+  --mono-rgb-100: 246, 241, 231;
 }
 
 /* In Obsidian, these elements inherit the card's semantic foreground.

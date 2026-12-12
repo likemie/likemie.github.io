@@ -157,8 +157,18 @@ const stageTopics = [
     ["School Enquiry Cycle", "学校探究循环", "结合校内数据与研究证据，界定学校要解决的问题。"],
   ],
   [
-    ["Evidence Standards", "证据标准", "哪些设计与报告可以进入审查。"],
-    ["PRISMA", "PRISMA 报告规范", "公开记录检索、筛选与纳入研究的过程。"],
+    [
+      "Evidence Standards",
+      "证据标准",
+      "哪些设计与报告可以进入审查。",
+      ["Local Knowledge in Evidence-Based Policy", "政策中的地方知识"],
+    ],
+    [
+      "PRISMA",
+      "PRISMA 报告规范",
+      "公开记录检索、筛选与纳入研究的过程。",
+      ["Publication Bias", "发表偏倚"],
+    ],
   ],
   [
     [
@@ -178,7 +188,12 @@ const stageTopics = [
     ["Knowledge Mediation", "知识中介", "通过转译与沟通连接知识生产和使用。"],
   ],
   [
-    ["Implementation Fidelity", "实施忠实度", "干预实施与原方案怎样保持一致。"],
+    [
+      "Implementation Fidelity",
+      "实施忠实度",
+      "干预实施与原方案怎样保持一致。",
+      ["Black Box RCTs", "黑箱随机对照试验"],
+    ],
     [
       "Engineered Evidence",
       "工程化证据",
@@ -207,17 +222,56 @@ const mechanisms = [
 ]
 
 const useReadings = {
-  "Educational Brokerage Agency": [["Knowledge Mobilisation", "知识动员"]],
-  "Research-Practice Partnership": [["Engagement in and with Research", "教师科研参与"]],
-  "Quality Use of Research Evidence Framework": [
-    ["Profession-Sensitive Conceptualisations of Research Use", "专业敏感型研究使用"],
+  "Research-Practice Partnership": [
+    ["Engagement in and with Research", "教师科研参与"],
+    ["Action Research", "行动研究"],
+    ["Research Purpose", "研究目的"],
   ],
-  "Implementation Fidelity": [["Implementation and Process Evaluation", "实施与过程评估"]],
+  "School Enquiry Cycle": [
+    ["Research Question", "研究问题"],
+    ["Practice-Based Evidence", "基于实践的证据"],
+  ],
+  "Evidence Standards": [
+    ["Gating Procedure", "门控程序"],
+    ["What Works Clearinghouse", "WWC 清算中心"],
+    ["Every Student Succeeds Act", "ESSA 证据层级"],
+  ],
+  PRISMA: [
+    ["Systematic Review", "系统综述"],
+    ["Literature Search", "文献检索"],
+  ],
+  "Study Design and Implementation Assessment Device": [
+    ["Campbellian Validity Framework", "坎贝尔效度框架"],
+    ["Mixed Methods Appraisal Tool", "MMAT 混合评价"],
+    ["AMSTAR", "AMSTAR 质量工具"],
+  ],
+  "EEF Padlock Security Rating": [
+    ["Weight of Evidence Framework", "证据权重框架"],
+    ["Research Synthesis", "研究综合"],
+    ["Gorard's Trustworthiness Sieve", "可信度筛子"],
+  ],
+  "Educational Brokerage Agency": [
+    ["Knowledge Mobilisation", "知识动员"],
+    ["EEF Teaching and Learning Toolkit", "EEF 教学工具包"],
+    ["Research Schools Network", "研究学校网络"],
+  ],
+  "Knowledge Mediation": [
+    ["Research Knowledge Mobilisation Model", "研究知识动员模型"],
+    ["Policy Brokerage", "政策中介"],
+  ],
+  "Implementation Fidelity": [
+    ["Implementation and Process Evaluation", "实施与过程评估"],
+    ["External Validity", "外部效度"],
+  ],
+  "Engineered Evidence": [["Local Knowledge in Evidence-Based Policy", "政策中的地方知识"]],
   "Research Utilization Models": [
     ["Four Generations of Research Use", "研究使用的四代演进"],
     ["Push and Pull Models of Knowledge Mobilisation", "知识动员的推拉模型"],
+    ["Evidence-Informed Practice", "证据知情实践"],
   ],
-  "Knowledge Mediation": [["Research Knowledge Mobilisation Model", "研究知识动员模型"]],
+  "Quality Use of Research Evidence Framework": [
+    ["Profession-Sensitive Conceptualisations of Research Use", "专业敏感型研究使用"],
+  ],
 }
 
 const voices = [
@@ -635,258 +689,802 @@ const institutionPool = [
   ]),
 ]
 
-const eenNodes = [
+// ---------------------------------------------------------------------------
+// §04 International panorama (Steiner-Khamsi et al., 2024 + transnational
+// evidence networks). Every node links to a verified wiki entry when present.
+// ---------------------------------------------------------------------------
+
+const intlLayers = [
+  ["all", "全景视图", "完整呈现四大层级与全部关联"],
+  ["bigfive", "五大国际组织", "OECD、世界银行、GPE、UNESCO、UNICEF 工具包与利基"],
+  ["alliances", "同盟与竞争", "BE2 排他同盟 vs 学习数据协定 LDC，以及慈善基金争夺"],
+  ["networks", "循证协作网络", "EEN、EEF 工具包、SUMMA/E4L/NRO、坎贝尔与 CERI 案例桥接"],
+  ["national", "国家过滤与批判", "方法论跨国主义、转移空间、外化机制与数字治理 2.0 批判"],
+]
+
+const intlNodes = [
+  // Zone 01: Funders & Global Education Governing Complex (x: 14..430, y: 12..184)
   {
-    key: "een",
-    title: "Evidence for Education Network",
-    label: "EEN",
-    detail: "教育证据网络",
-    kind: "hub",
-    x: 500,
-    y: 285,
-    relation: "EEN · 连接教育证据机构的跨国协作网络。",
-  },
-  {
-    key: "eef",
-    title: "Education Endowment Foundation",
-    label: "EEF",
-    detail: "英国 · 网络协调",
-    kind: "partner",
-    x: 165,
-    y: 110,
-    relation: "EEF · 承担网络协调，并提供教学工具包与研究评估经验。",
-  },
-  {
-    key: "nro",
-    title: "Netherlands Initiative for Education Research",
-    label: "NRO",
-    detail: "荷兰 · 合作机构",
-    kind: "partner",
-    x: 835,
-    y: 110,
-    relation: "NRO · 荷兰教育研究与知识中介机构，见 EEN 条目的伙伴矩阵。",
-  },
-  {
-    key: "summa",
-    title: "SUMMA",
-    label: "SUMMA",
-    detail: "拉美和加勒比",
-    kind: "partner",
-    x: 835,
-    y: 305,
-    relation: "SUMMA · 拉美和加勒比地区的教育研究与本土转译伙伴。",
-  },
-  {
-    key: "e4l",
-    title: "Evidence for Learning",
-    label: "Evidence for Learning",
-    detail: "澳大利亚 · 本土转译",
-    kind: "partner",
-    x: 835,
-    y: 510,
-    relation: "Evidence for Learning · 在澳大利亚开展教学证据的本土转译与使用。",
-  },
-  {
-    key: "project",
-    title: "Building a Global Evidence Ecosystem for Teaching",
-    label: "全球教学证据生态",
-    detail: "合作项目 · 网络沿革",
-    kind: "project",
-    x: 165,
-    y: 350,
-    relation: "全球教学证据生态项目 · 连接 EEF 的跨国合作与 EEN 的网络沿革。",
+    key: "gates",
+    title: "Bill & Melinda Gates Foundation",
+    label: "盖茨基金会",
+    x: 108,
+    y: 68,
+    w: 132,
+    kind: "funder",
+    layers: ["all", "bigfive", "alliances"],
+    badge: "私人慈善资本",
+    desc: "比尔及梅琳达·盖茨基金会等私人慈善资本深度资助五大国际组织（尤其 OECD 非成员国测评扩张），加剧多边机构间的赠款与利基竞争。",
   },
   {
     key: "bhp",
     title: "BHP Foundation",
-    label: "BHP Foundation",
-    detail: "项目资助方",
-    kind: "project",
-    x: 165,
-    y: 560,
-    relation: "BHP Foundation → 全球教学证据生态项目 · 资助关系。",
+    label: "必和必拓基金会",
+    x: 318,
+    y: 68,
+    w: 144,
+    kind: "funder",
+    layers: ["all", "alliances", "networks"],
+    badge: "跨国慈善资助",
+    desc: "资助 EEF 发起“构建全球教学证据生态系统”合作项目，支撑教学工具包在拉美、澳大利亚等地区的跨国本土转译。",
   },
   {
-    key: "toolkit",
-    title: "EEF Teaching and Learning Toolkit",
-    label: "教学与学习工具包",
-    detail: "共同资源 · 本土转译",
-    kind: "resource",
-    x: 500,
-    y: 560,
-    relation: "教学与学习工具包 · 网络合作中的共同资源与本土转译对象。",
-  },
-]
-const eenEdges = [
-  ["een", "eef", "M500 285 C370 250 300 110 165 110"],
-  ["een", "nro", "M500 285 C630 250 700 110 835 110"],
-  ["een", "summa", "M500 285 C650 285 690 305 835 305"],
-  ["een", "e4l", "M500 285 C625 365 695 510 835 510"],
-  ["een", "project", "M500 285 C355 285 320 350 165 350"],
-  ["bhp", "project", "M165 560 L165 350"],
-  ["een", "toolkit", "M500 285 L500 560"],
-]
-// Project relations and interpretive links are separate edge types.
-const oecdNodes = [
-  {
-    key: "oecd",
-    title: "OECD",
-    label: "OECD",
-    detail: "经济合作与发展组织",
+    key: "complex",
+    title: "Global Education Governing Complex",
+    label: "全球教育治理复合体",
+    x: 128,
+    y: 146,
+    w: 184,
     kind: "hub",
-    x: 500,
-    y: 350,
-    relation: "OECD · 沿学生测评、教育指标与研究使用三条支线阅读。",
-  },
-  {
-    key: "pisa",
-    title: "PISA",
-    label: "PISA",
-    detail: "学生素养评估",
-    kind: "project",
-    x: 140,
-    y: 110,
-    relation: "OECD → PISA · 国际学生评估项目，比较学生运用知识的素养。",
-  },
-  {
-    key: "talis",
-    title: "Teaching and Learning International Survey",
-    label: "TALIS",
-    detail: "教师与学校调查",
-    kind: "project",
-    x: 140,
-    y: 290,
-    relation: "OECD → TALIS · 教师教学国际调查，关注工作条件与教学实践。",
-  },
-  {
-    key: "piaac",
-    title: "Programme for the International Assessment of Adult Competencies",
-    label: "PIAAC",
-    detail: "成人技能评估",
-    kind: "project",
-    x: 140,
-    y: 470,
-    relation: "OECD → PIAAC · 国际成人能力评估，研究成人的信息处理与问题解决技能。",
-  },
-  {
-    key: "ahelo",
-    title: "OECD AHELO Project",
-    label: "AHELO",
-    detail: "高等教育 · 可行性研究",
-    kind: "project",
-    x: 140,
-    y: 650,
-    relation: "OECD → AHELO · 探索跨国比较高等教育学习成果的可行性。",
-  },
-  {
-    key: "ines",
-    title: "International Indicators of Education Systems",
-    label: "INES",
-    detail: "教育系统指标",
-    kind: "project",
-    x: 860,
-    y: 110,
-    relation: "OECD → INES →《教育概览》· 教育指标开发与报告产出。",
-  },
-  {
-    key: "eag",
-    title: "Education at a Glance",
-    label: "教育概览",
-    detail: "Education at a Glance",
-    kind: "resource",
-    x: 860,
-    y: 290,
-    relation: "INES →《教育概览》· 教育系统指标的报告产出。",
-  },
-  {
-    key: "ceri",
-    title: "Centre for Educational Research and Innovation",
-    label: "CERI",
-    detail: "教育研究与创新中心",
-    kind: "partner",
-    x: 860,
-    y: 470,
-    relation: "OECD → CERI · OECD 所属的教育研究与创新中心。",
-  },
-  {
-    key: "impact",
-    title: "Strengthening the Impact of Education Research Project",
-    label: "强化教育研究影响力",
-    detail: "CERI 项目 · EEF 案例",
-    kind: "project",
-    x: 860,
-    y: 650,
-    relation: "CERI → 强化教育研究影响力项目 · EEF 是其中讨论的研究使用案例。",
-  },
-  {
-    key: "numbers",
-    title: "Governing by Numbers",
-    label: "数字治理",
-    detail: "Governing by Numbers",
-    kind: "lens",
-    x: 300,
-    y: 860,
-    relation: "解读视角 · 从量化指标、国际排名与跨国比较理解 OECD 的教育治理。",
+    layers: ["all", "bigfive", "alliances", "national"],
+    badge: "核心构念 · Ydesen 2019",
+    desc: "由五大国际组织连同成员国、跨国企业与私人慈善基金会构成的跨国规制网络，将可量化、可比较、可标准化的知识武器化以问责各国政府。",
   },
   {
     key: "brokerage",
     title: "Policy Brokerage",
     label: "政策中介",
-    detail: "Policy Brokerage",
-    kind: "lens",
-    x: 700,
-    y: 860,
-    relation: "解读视角 · 考察 OECD 怎样选择、包装与转译研究证据，为教育政策提供依据。",
+    x: 334,
+    y: 146,
+    w: 118,
+    kind: "node",
+    layers: ["all", "bigfive", "alliances", "national"],
+    badge: "供给侧机制",
+    desc: "超越中立的“知识中介”：当国际组织集内部知识生产、政策方案推介与项目资助于一体，并借量化硬事实构筑理性表象时，即演化为政治化的政策中介。",
   },
-]
-const oecdEdges = [
-  ["oecd", "pisa", "M500 350 C330 350 340 110 140 110", "project"],
-  ["oecd", "talis", "M500 350 C330 350 330 290 140 290", "project"],
-  ["oecd", "piaac", "M500 350 C330 350 330 470 140 470", "project"],
-  ["oecd", "ahelo", "M500 350 C320 420 340 650 140 650", "project"],
-  ["oecd", "ines", "M500 350 C670 350 660 110 860 110", "project"],
-  ["ines", "eag", "M860 110 L860 290", "resource"],
-  ["oecd", "ceri", "M500 350 C670 350 670 470 860 470", "partner"],
-  ["ceri", "impact", "M860 470 L860 650", "project"],
-  ["oecd", "numbers", "M500 350 C500 620 300 620 300 860", "lens"],
-  ["oecd", "brokerage", "M500 350 C500 620 700 620 700 860", "lens"],
+
+  // Zone 02: Transnational Evidence Networks (x: 446..1186, y: 12..184)
+  {
+    key: "eco_proj",
+    title: "Building a Global Evidence Ecosystem for Teaching",
+    label: "全球教学证据生态",
+    x: 536,
+    y: 68,
+    w: 140,
+    kind: "node",
+    layers: ["all", "networks"],
+    badge: "跨国合作项目",
+    desc: "由 BHP Foundation 资助、EEF 统筹的跨国项目，推动循证教学工具包的国际共享，并直接演化出教育证据网络（EEN）。",
+  },
+  {
+    key: "een",
+    title: "Evidence for Education Network",
+    label: "EEN 教育证据网络",
+    x: 748,
+    y: 68,
+    w: 162,
+    kind: "hub",
+    layers: ["all", "networks"],
+    badge: "跨国循证协作网络",
+    desc: "连接全球多国教育证据中介机构的协作网络，围绕教学与学习工具包开展本土化转译、评估经验互鉴与实践推广。",
+  },
+  {
+    key: "eef",
+    title: "Education Endowment Foundation",
+    label: "EEF 英国 · 协调",
+    x: 536,
+    y: 146,
+    w: 140,
+    kind: "node",
+    layers: ["all", "networks", "bigfive"],
+    badge: "网络协调 / OECD 案例",
+    desc: "英国教育捐赠基金会：既承担 EEN 网络协调与工具包供给，也是 OECD/CERI“强化教育研究影响力项目”重点剖析的循证中介案例。",
+  },
+  {
+    key: "toolkit",
+    title: "EEF Teaching and Learning Toolkit",
+    label: "教学与学习工具包",
+    x: 748,
+    y: 146,
+    w: 148,
+    kind: "node",
+    layers: ["all", "networks"],
+    badge: "共享转译资源",
+    desc: "以效应量、成本与挂锁评级汇总教学干预证据，是 EEN 跨国协作中最核心的共同资源与本土转译载体。",
+  },
+  {
+    key: "summa",
+    title: "SUMMA",
+    label: "SUMMA · 拉美",
+    x: 944,
+    y: 52,
+    w: 118,
+    kind: "node",
+    layers: ["all", "networks"],
+    badge: "区域证据伙伴",
+    desc: "拉美和加勒比教育研究与创新实验室，负责将全球教学证据与工具包转译适配至拉美区域语境。",
+  },
+  {
+    key: "e4l",
+    title: "Evidence for Learning",
+    label: "E4L · 澳大利亚",
+    x: 944,
+    y: 102,
+    w: 118,
+    kind: "node",
+    layers: ["all", "networks"],
+    badge: "国别转译伙伴",
+    desc: "澳大利亚证据学习中心，围绕教学工具包开展本土语境下的研究综合与学校实践支持。",
+  },
+  {
+    key: "nro",
+    title: "Netherlands Initiative for Education Research",
+    label: "NRO · 荷兰",
+    x: 944,
+    y: 152,
+    w: 118,
+    kind: "node",
+    layers: ["all", "networks"],
+    badge: "科研资助与中介",
+    desc: "荷兰教育研究倡议，统筹教育研究资助并与 EEN 伙伴开展跨国证据中介交流。",
+  },
+  {
+    key: "campbell",
+    title: "Campbell Collaboration",
+    label: "坎贝尔协作组织",
+    x: 1108,
+    y: 68,
+    w: 128,
+    kind: "node",
+    layers: ["all", "networks"],
+    badge: "国际系统综述协作",
+    desc: "生产与传播教育和社会政策领域的国际系统综述与元分析，为各国清算中心提供方法学与综述基础。",
+  },
+  {
+    key: "eppi",
+    title: "EPPI-Centre",
+    label: "EPPI-Centre",
+    x: 1108,
+    y: 146,
+    w: 128,
+    kind: "node",
+    layers: ["all", "networks"],
+    badge: "综述方法学中心",
+    desc: "伦敦大学学院政策与实践证据信息协调中心，长期推动系统综述方法创新与跨国证据综合协作。",
+  },
+
+  // Zone 03: The "Big Five" IOs & Rival Alliances (x: 14..1186, y: 204..474)
+  // Col 1: GPE (xCenter = 134)
+  {
+    key: "gpe",
+    title: "Global Partnership for Education",
+    label: "GPE 全球教育伙伴关系",
+    x: 134,
+    y: 280,
+    w: 184,
+    kind: "hub",
+    layers: ["all", "bigfive", "alliances"],
+    badge: "多方资金 · 区域同侪互学",
+    desc: "名义上为多利益相关者平台，实质由西方核心捐助国主导；通过国家教育计划（ESP）赠款与联合部门审查协调发展中国家教育援助。",
+  },
+  {
+    key: "kix",
+    title: "Knowledge and Innovation Exchange",
+    label: "KIX 知识与创新交流",
+    x: 134,
+    y: 342,
+    w: 164,
+    kind: "node",
+    layers: ["all", "bigfive"],
+    badge: "GPE 区域知识枢纽",
+    desc: "GPE 在全球南方设立 4 大区域知识中介枢纽（Regional Hubs），推动区域内部同侪互学并将中介触角嵌入发展中国家教育部。",
+  },
+  {
+    key: "sdg4",
+    title: "UN Sustainable Development Goals",
+    label: "SDG 4 · 协同修辞",
+    x: 134,
+    y: 404,
+    w: 152,
+    kind: "node",
+    layers: ["all", "bigfive", "alliances"],
+    badge: "共同议程表象",
+    desc: "五大组织在公开话语中共同承诺推进联合国 2030 可持续发展目标（SDG 4），但表面多边协作之下隐藏着排他性同盟与利基争夺。",
+  },
+
+  // Col 2: OECD (xCenter = 366)
+  {
+    key: "oecd",
+    title: "OECD",
+    label: "OECD 经合组织",
+    x: 366,
+    y: 280,
+    w: 156,
+    kind: "hub",
+    layers: ["all", "bigfive", "alliances", "networks", "national"],
+    badge: "经济协调 · 外向国别对照",
+    desc: "从冷战“经济北约”演化为跨国指标帝国；WERD 实证显示其报告高度依赖外向型国别横向对照，借软法与排名实施远程规制。",
+  },
+  {
+    key: "pisa",
+    title: "PISA",
+    label: "PISA / TALIS / PIAAC",
+    x: 366,
+    y: 340,
+    w: 170,
+    kind: "node",
+    layers: ["all", "bigfive", "national"],
+    badge: "旗舰测评产品矩阵",
+    desc: "以 PISA 为核心，衍生 TALIS、PIAAC 与 PISA-D，并通过非成员国扩张将量化排名与“命名与羞辱”常规化。",
+  },
+  {
+    key: "eag",
+    title: "Education at a Glance",
+    label: "INES · 教育概览",
+    x: 366,
+    y: 388,
+    w: 156,
+    kind: "node",
+    layers: ["all", "bigfive"],
+    badge: "跨国指标体系",
+    desc: "始于 1980 年代 INES 指标项目与 1992 年《教育概览》（EAG），连同 Education GPS 构筑起不可逆转的跨国统计参照系。",
+  },
+  {
+    key: "ceri",
+    title: "Strengthening the Impact of Education Research Project",
+    label: "CERI · 研究影响力",
+    x: 366,
+    y: 438,
+    w: 162,
+    kind: "node",
+    layers: ["all", "bigfive", "networks"],
+    badge: "CERI 循证研究项目",
+    desc: "OECD 教育研究与创新中心（CERI）开展的跨国项目，考察各国证据中介机制，并将英国 EEF 作为核心案例加以讨论。",
+  },
+
+  // Col 3: World Bank (xCenter = 598)
+  {
+    key: "wb",
+    title: "World Bank",
+    label: "World Bank 世界银行",
+    x: 598,
+    y: 280,
+    w: 176,
+    kind: "hub",
+    layers: ["all", "bigfive", "alliances", "national"],
+    badge: "经济协调 · 自指实践仓库",
+    desc: "1980 年脱离 UNESCO 人文路线后，依托放贷附加条件与 1,120 项教育回报率数据库，以高度自指的方式向全球南方推销定制处方。",
+  },
+  {
+    key: "saber",
+    title: "Systems Approach for Better Education Results",
+    label: "SABER · 最佳实践仓库",
+    x: 598,
+    y: 340,
+    w: 172,
+    kind: "node",
+    layers: ["all", "bigfive"],
+    badge: "总部集权评估工具",
+    desc: "改善教育成果系统分析法（SABER）：取代去中心化的 GDN 构想，将数据库设计与指标维护权集中于华盛顿总部，反复自我引证。",
+  },
+  {
+    key: "wdi",
+    title: "World Development Indicators",
+    label: "WDI 1,600指标 · PRSPs",
+    x: 598,
+    y: 388,
+    w: 176,
+    kind: "node",
+    layers: ["all", "bigfive"],
+    badge: "量化扩张与贷款条件",
+    desc: "世行教育指标库从 1989 年 116 项激增至 2018 年 1,600 项，结合《减贫战略文件》（PRSPs）与 RCTs 实施结构调整规制。",
+  },
+  {
+    key: "be2",
+    title: "Building Evidence in Education",
+    label: "BE2 构建教育证据工作组",
+    x: 598,
+    y: 440,
+    w: 184,
+    kind: "alliance",
+    layers: ["all", "bigfive", "alliances"],
+    badge: "排他性同盟 · WB+FCDO+USAID",
+    desc: "世界银行联合英国 FCDO 与美国 USAID 组建的排他性捐助协调同盟，旨在统一教育评估证据准则并与联合国系统形成割据。",
+  },
+
+  // Col 4: UNESCO (xCenter = 830)
+  {
+    key: "unesco",
+    title: "UNESCO",
+    label: "UNESCO 教科文组织",
+    x: 830,
+    y: 280,
+    w: 172,
+    kind: "hub",
+    layers: ["all", "bigfive", "alliances"],
+    badge: "专门教育 · 人权规范倡导",
+    desc: "坚守人文主义教育哲学与受教育基本人权，以道德威权与国际公约制衡经济组织将教育还原为人力资本与回报率的倾向。",
+  },
+  {
+    key: "gemr",
+    title: "Global Education Monitoring Report",
+    label: "GEMR 全球监测报告",
+    x: 830,
+    y: 340,
+    w: 162,
+    kind: "node",
+    layers: ["all", "bigfive"],
+    badge: "SDG 4 监测旗舰",
+    desc: "《全球教育监测报告》负责追踪 SDG 4 全球进展，连同国际教育规划研究所（IIEP）提供规范性倡导与技术援助。",
+  },
+  {
+    key: "uis",
+    title: "UNESCO Institute for Statistics",
+    label: "UIS 统计研究所",
+    x: 830,
+    y: 388,
+    w: 146,
+    kind: "node",
+    layers: ["all", "bigfive", "alliances"],
+    badge: "联合国官方统计",
+    desc: "联合国教科文组织统计研究所，承担跨国教育数据标准与 SDG 4 官方指标监测，与 UNICEF 联合参与学习数据协定。",
+  },
+
+  // Col 5: UNICEF (xCenter = 1062)
+  {
+    key: "unicef",
+    title: "UNICEF",
+    label: "UNICEF 儿童基金会",
+    x: 1062,
+    y: 280,
+    w: 168,
+    kind: "hub",
+    layers: ["all", "bigfive", "alliances"],
+    badge: "儿童权利 · 实地前沿议题",
+    desc: "深入战乱与边缘群体一线，以实地调查为证据底色，持续开拓前沿蓝海议题以在拥挤的全球治理市场中维持组织利基。",
+  },
+  {
+    key: "mics",
+    title: "Multiple Indicator Cluster Surveys",
+    label: "MICS 多指标聚类调查",
+    x: 1062,
+    y: 340,
+    w: 168,
+    kind: "node",
+    layers: ["all", "bigfive"],
+    badge: "实地家庭抽样数据",
+    desc: "聚焦最弱势与边缘化儿童群体的实地入户调查工具，为儿童权利保护与危机情境教育干预提供一手数据。",
+  },
+  {
+    key: "sel",
+    title: "Social-Emotional Learning",
+    label: "SEL 社会情感学习",
+    x: 1062,
+    y: 388,
+    w: 158,
+    kind: "node",
+    layers: ["all", "bigfive", "alliances"],
+    badge: "组织利基争夺案例",
+    desc: "UNICEF 率先将 SEL 推向全球政策议程；其号召力得到验证后，OECD 与 UNESCO 迅速跨界推出各自测评框架，挤压先发利基。",
+  },
+
+  // Shared UN Rival Alliance spanning Col 4 & Col 5 (xCenter = 946)
+  {
+    key: "ldc",
+    title: "Learning Data Compact",
+    label: "学习数据协定 LDC",
+    x: 946,
+    y: 440,
+    w: 186,
+    kind: "alliance",
+    layers: ["all", "bigfive", "alliances"],
+    badge: "制衡同盟 · UNESCO+UNICEF",
+    desc: "UNESCO 与 UNICEF 联合设立的跨国数据协作机制，在学习数据监测主导权上与世界银行牵头的 BE2 同盟形成实质割据与制衡。",
+  },
+
+  // Zone 04: Global-National Relational Space & Critical Lenses (x: 14..1186, y: 494..638)
+  {
+    key: "transnat",
+    title: "Methodological Transnationalism",
+    label: "方法论跨国主义",
+    x: 120,
+    y: 548,
+    w: 152,
+    kind: "node",
+    layers: ["all", "national"],
+    badge: "认识论基石 · Stone 2020",
+    desc: "打破将国家视作孤立容器的方法论民族主义与线性霸权假设，将全球与国家界定为相互依存、彼此嵌入的关系性空间。",
+  },
+  {
+    key: "transfer_sp",
+    title: "Transfer Space",
+    label: "转移空间 · 464→22 法令过滤",
+    x: 386,
+    y: 548,
+    w: 222,
+    kind: "node",
+    layers: ["all", "national"],
+    badge: "周期性政治过滤",
+    desc: "议程设置阶段借力外部权威打破僵局，法定决策阶段实施严苛筛选：挪威 5 个专家委员会列 464 篇文献，最终法令仅留 22 篇（95.3% 损耗，20 篇集中于 OECD DeSeCo 审查组）。",
+  },
+  {
+    key: "extern",
+    title: "Externalization",
+    label: "策略性外化 · 芬兰奇迹",
+    x: 668,
+    y: 548,
+    w: 184,
+    kind: "node",
+    layers: ["all", "national"],
+    badge: "系统论机制 · Luhmann",
+    desc: "外部影响取决于内部建构：本土决策者按需将“芬兰 PISA 奇迹”等参考社会建构为“仿佛有效”的外部客观裁判，以化解国内政治僵局。",
+  },
+  {
+    key: "eu_eip",
+    title: "EU Evidence-Informed Education Policy Initiatives",
+    label: "欧盟证据知情政策倡议",
+    x: 916,
+    y: 548,
+    w: 180,
+    kind: "node",
+    layers: ["all", "networks", "national"],
+    badge: "区域政策转化案例",
+    desc: "欧盟层面的证据知情教育政策倡议，呈现跨国指标、区域协调网络与成员国自主过滤之间的互动。",
+  },
+  {
+    key: "steiner_arg",
+    title: "Argument_Steiner-Khamsi_2024_CE",
+    label: "Steiner-Khamsi 2024",
+    x: 1104,
+    y: 548,
+    w: 144,
+    kind: "hub",
+    layers: ["all", "bigfive", "alliances", "national"],
+    badge: "核心理论文献 · CE 2024",
+    desc: "Steiner-Khamsi, Martens & Ydesen (2024) 提出“数字治理 2.0”比较研究纲领，完整剖析五大国际组织政策中介与国家过滤机制。",
+  },
+
+  // Bottom Row: 5 Slate-Teal Critical / Power Tension Nodes (y = 606)
+  {
+    key: "numbers",
+    title: "Governing by Numbers",
+    label: "数字治理 2.0",
+    x: 126,
+    y: 606,
+    w: 146,
+    kind: "counter",
+    layers: ["all", "bigfive", "national"],
+    badge: "批判视角",
+    desc: "超越早期去情境化测验排名，关注信息过载时代中介机构如何通过工具打包、数字脚手架与理性表象实施规制。",
+  },
+  {
+    key: "soft_power",
+    title: "Soft Power by Hard Facts",
+    label: "硬事实软权力",
+    x: 358,
+    y: 606,
+    w: 150,
+    kind: "counter",
+    layers: ["all", "bigfive", "alliances", "national"],
+    badge: "批判视角 · Niemann & Martens",
+    desc: "非教育专门机构（30 个涉教 IOs 中经济类占 1/3）借助量化统计与跨国排名，在无直接立法权下对主权国家施展强大软权力。",
+  },
+  {
+    key: "exclusion",
+    title: "Technologies of Exclusion",
+    label: "排除性技术",
+    x: 590,
+    y: 606,
+    w: 144,
+    kind: "counter",
+    layers: ["all", "bigfive", "national"],
+    badge: "批判视角",
+    desc: "面对教育领域“专业知识民主化”带来的公众质疑，中介机构以 RCTs 与复杂心理测量模型构筑唯有专家方能解读的统计壁垒。",
+  },
+  {
+    key: "dist_gov",
+    title: "Governing at a Distance",
+    label: "远处治理",
+    x: 822,
+    y: 606,
+    w: 136,
+    kind: "counter",
+    layers: ["all", "bigfive", "national"],
+    badge: "批判视角",
+    desc: "通过标准化指标、同行评议与跨国基准比较，无需直接行政命令即可持续重塑各国教育议程与治理逻辑。",
+  },
+  {
+    key: "crit_pisa",
+    title: "Critique of PISA",
+    label: "PISA 批判",
+    x: 1054,
+    y: 606,
+    w: 142,
+    kind: "counter",
+    layers: ["all", "bigfive", "national"],
+    badge: "批判视角",
+    desc: "反思大规模国际测评对教育目的的窄化、去情境化比较局限以及“命名与羞辱”机制对本土课程生态的扭曲。",
+  },
 ]
 
-// EEF connects network coordination to an OECD research case, not membership.
-const internationalPositions = {
-  een: [500, 220],
-  eef: [500, 480],
-  nro: [160, 100],
-  summa: [840, 100],
-  e4l: [840, 330],
-  project: [160, 330],
-  bhp: [160, 510],
-  toolkit: [840, 510],
-  impact: [500, 640],
-  ceri: [840, 730],
-  oecd: [500, 850],
-  pisa: [160, 730],
-  talis: [160, 920],
-  ines: [840, 920],
-  piaac: [160, 1110],
-  eag: [840, 1110],
-  numbers: [500, 1130],
-  ahelo: [160, 1300],
-  brokerage: [790, 1300],
-}
-const internationalNodes = [...eenNodes, ...oecdNodes].map((node) => ({
-  ...node,
-  x: internationalPositions[node.key][0],
-  y: internationalPositions[node.key][1],
-}))
-const internationalEdges = [...eenEdges, ...oecdEdges, ["eef", "impact", "", "case"]].map(
-  ([from, to, , kind]) => {
-    const [x1, y1] = internationalPositions[from],
-      [x2, y2] = internationalPositions[to]
-    const middle = (y1 + y2) / 2
-    return [from, to, `M${x1} ${y1} C${x1} ${middle} ${x2} ${middle} ${x2} ${y2}`, kind]
+const intlEdges = [
+  // Zone 01 internal & cross-lane
+  {
+    from: "gates",
+    to: "complex",
+    d: "M 108 82 L 108 126",
+    kind: "flow",
+    layers: ["all", "bigfive", "alliances"],
+    label: "慈善资助",
+    lx: 108,
+    ly: 107,
   },
-)
+  {
+    from: "complex",
+    to: "brokerage",
+    d: "M 220 146 L 273 146",
+    kind: "flow",
+    layers: ["all", "bigfive", "alliances", "national"],
+    label: "一体运作",
+    lx: 247,
+    ly: 137,
+  },
+  {
+    from: "bhp",
+    to: "eco_proj",
+    d: "M 390 68 L 464 68",
+    kind: "flow",
+    layers: ["all", "alliances", "networks"],
+    label: "项目资助",
+    lx: 427,
+    ly: 58,
+  },
+
+  // Zone 02 internal (EEN & Campbell)
+  {
+    from: "eef",
+    to: "eco_proj",
+    d: "M 536 132 L 536 84",
+    kind: "flow",
+    layers: ["all", "networks"],
+    label: "项目发起",
+    lx: 536,
+    ly: 111,
+  },
+  {
+    from: "eco_proj",
+    to: "een",
+    d: "M 606 68 L 665 68",
+    kind: "flow",
+    layers: ["all", "networks"],
+    label: "网络沿革",
+    lx: 636,
+    ly: 58,
+  },
+  {
+    from: "eef",
+    to: "toolkit",
+    d: "M 606 146 L 672 146",
+    kind: "flow",
+    layers: ["all", "networks"],
+    label: "共同资源",
+    lx: 639,
+    ly: 137,
+  },
+  {
+    from: "een",
+    to: "toolkit",
+    d: "M 748 86 L 748 130",
+    kind: "flow",
+    layers: ["all", "networks"],
+    label: "本土转译",
+    lx: 748,
+    ly: 111,
+  },
+  {
+    from: "een",
+    to: "summa",
+    d: "M 829 60 C 856 54, 862 52, 883 52",
+    kind: "flow",
+    layers: ["all", "networks"],
+  },
+  {
+    from: "een",
+    to: "e4l",
+    d: "M 829 72 C 856 84, 862 102, 883 102",
+    kind: "flow",
+    layers: ["all", "networks"],
+    label: "区域伙伴",
+    lx: 858,
+    ly: 92,
+  },
+  {
+    from: "een",
+    to: "nro",
+    d: "M 829 80 C 856 114, 862 152, 883 152",
+    kind: "flow",
+    layers: ["all", "networks"],
+  },
+  {
+    from: "campbell",
+    to: "eppi",
+    d: "M 1108 82 L 1108 130",
+    kind: "both",
+    layers: ["all", "networks"],
+    label: "综述协作",
+    lx: 1108,
+    ly: 109,
+  },
+
+  // Cross-lane: Zone 01/02 -> Zone 03
+  {
+    from: "complex",
+    to: "gpe",
+    d: "M 128 164 L 128 260",
+    kind: "flow",
+    layers: ["all", "bigfive", "alliances"],
+    label: "复合体核心",
+    lx: 128,
+    ly: 196,
+  },
+  {
+    from: "brokerage",
+    to: "oecd",
+    d: "M 334 160 C 334 196, 366 196, 366 260",
+    kind: "flow",
+    layers: ["all", "bigfive", "alliances"],
+    label: "工具打包",
+    lx: 356,
+    ly: 196,
+  },
+  {
+    from: "brokerage",
+    to: "wb",
+    d: "M 360 160 C 360 194, 598 194, 598 260",
+    kind: "flow",
+    layers: ["all", "bigfive", "alliances"],
+  },
+  // Key bridge: EEF -> OECD/CERI (routed cleanly down the vertical gutter x=482 between Col 2 & Col 3)
+  {
+    from: "eef",
+    to: "ceri",
+    d: "M 536 160 C 536 194, 482 194, 482 230 L 482 422 C 482 438, 470 438, 449 438",
+    kind: "bridge",
+    layers: ["all", "bigfive", "networks"],
+    label: "研究案例",
+    lx: 482,
+    ly: 315,
+  },
+
+  // Zone 03 internal vertical chains
+  { from: "gpe", to: "kix", d: "M 134 298 L 134 326", kind: "flow", layers: ["all", "bigfive"] },
+  { from: "kix", to: "sdg4", d: "M 134 356 L 134 388", kind: "flow", layers: ["all", "bigfive", "alliances"] },
+  { from: "oecd", to: "pisa", d: "M 366 298 L 366 324", kind: "flow", layers: ["all", "bigfive", "national"] },
+  { from: "pisa", to: "eag", d: "M 366 354 L 366 372", kind: "flow", layers: ["all", "bigfive"] },
+  { from: "eag", to: "ceri", d: "M 366 402 L 366 422", kind: "flow", layers: ["all", "bigfive", "networks"] },
+  { from: "wb", to: "saber", d: "M 598 298 L 598 324", kind: "flow", layers: ["all", "bigfive"] },
+  { from: "saber", to: "wdi", d: "M 598 354 L 598 372", kind: "flow", layers: ["all", "bigfive"] },
+  { from: "wdi", to: "be2", d: "M 598 402 L 598 424", kind: "flow", layers: ["all", "bigfive", "alliances"] },
+  { from: "unesco", to: "gemr", d: "M 830 298 L 830 324", kind: "flow", layers: ["all", "bigfive"] },
+  { from: "gemr", to: "uis", d: "M 830 354 L 830 372", kind: "flow", layers: ["all", "bigfive", "alliances"] },
+  { from: "uis", to: "ldc", d: "M 830 402 C 830 422, 872 422, 898 426", kind: "flow", layers: ["all", "bigfive", "alliances"] },
+  { from: "unicef", to: "mics", d: "M 1062 298 L 1062 324", kind: "flow", layers: ["all", "bigfive"] },
+  { from: "mics", to: "sel", d: "M 1062 354 L 1062 372", kind: "flow", layers: ["all", "bigfive", "alliances"] },
+  { from: "sel", to: "ldc", d: "M 1062 402 C 1062 422, 1020 422, 994 426", kind: "flow", layers: ["all", "bigfive", "alliances"] },
+
+  // Rival coalition tension: BE2 <-> LDC (open 160px gap between x=690 and x=853!)
+  {
+    from: "be2",
+    to: "ldc",
+    d: "M 692 440 L 851 440",
+    kind: "counter-both",
+    layers: ["all", "bigfive", "alliances"],
+    label: "排他同盟制衡",
+    lx: 772,
+    ly: 430,
+  },
+
+  // Cross-lane: Zone 03 -> Zone 04
+  {
+    from: "oecd",
+    to: "transfer_sp",
+    d: "M 366 474 L 366 532",
+    kind: "flow",
+    layers: ["all", "bigfive", "national"],
+    label: "硬事实供给",
+    lx: 366,
+    ly: 486,
+  },
+  {
+    from: "wb",
+    to: "extern",
+    d: "M 598 474 C 598 488, 668 486, 668 532",
+    kind: "flow",
+    layers: ["all", "bigfive", "national"],
+    label: "外化动员",
+    lx: 650,
+    ly: 486,
+  },
+
+  // Zone 04 internal relational flow
+  {
+    from: "transnat",
+    to: "transfer_sp",
+    d: "M 196 548 L 273 548",
+    kind: "flow",
+    layers: ["all", "national"],
+    label: "关系空间",
+    lx: 235,
+    ly: 538,
+  },
+  {
+    from: "transfer_sp",
+    to: "extern",
+    d: "M 497 548 L 574 548",
+    kind: "both",
+    layers: ["all", "national"],
+    label: "仿佛有效",
+    lx: 536,
+    ly: 538,
+  },
+  {
+    from: "extern",
+    to: "eu_eip",
+    d: "M 760 548 L 824 548",
+    kind: "flow",
+    layers: ["all", "networks", "national"],
+    label: "区域转译",
+    lx: 792,
+    ly: 538,
+  },
+
+  // Bottom critical lenses pointing up into the governance layers
+  {
+    from: "numbers",
+    to: "transnat",
+    d: "M 126 592 L 126 564",
+    kind: "counter",
+    layers: ["all", "bigfive", "national"],
+  },
+  {
+    from: "soft_power",
+    to: "transfer_sp",
+    d: "M 358 592 L 358 564",
+    kind: "counter",
+    layers: ["all", "bigfive", "alliances", "national"],
+  },
+  {
+    from: "exclusion",
+    to: "extern",
+    d: "M 590 592 C 590 578, 636 578, 636 564",
+    kind: "counter",
+    layers: ["all", "bigfive", "national"],
+  },
+  {
+    from: "dist_gov",
+    to: "eu_eip",
+    d: "M 822 592 C 822 578, 868 578, 868 564",
+    kind: "counter",
+    layers: ["all", "bigfive", "national"],
+  },
+  {
+    from: "crit_pisa",
+    to: "steiner_arg",
+    d: "M 1054 592 C 1054 578, 1084 578, 1084 564",
+    kind: "counter",
+    layers: ["all", "bigfive", "national"],
+  },
+]
 
 const conceptContrasts = {
   "Evidence-Based Education": ["Critique of Evidence-Based Education", "循证教育批判"],
@@ -903,7 +1501,6 @@ const ladder = [
 ]
 
 const sections = [
-  ["concepts", "重要概念", "Key Concepts"],
   ["methods", "产生与评价", "Production"],
   ["transfer", "传播与使用", "Transfer"],
   ["cases", "各国案例", "Cases"],
@@ -948,9 +1545,12 @@ export function evidenceTopicData(pages) {
     ...voices.map(([title]) => title),
     ...fixedCases.flatMap(([title, , , , , related]) => [title, ...related]),
     ...institutions.map(([title]) => title),
-    ...eenNodes.map((node) => node.title),
-    ...oecdNodes.map(({ title }) => title),
+    ...intlNodes.map((node) => node.title),
     "International Large-Scale Assessments",
+    "Education-for-Mandates",
+    "Warehousing of Good Practices",
+    "Finnish PISA Miracle",
+    "Global Development Network",
     "Governing at a Distance",
     "Critique of PISA",
     ...practiceNetworks.map(([title]) => title),
@@ -1070,190 +1670,512 @@ export function renderEvidenceTopicPage({ pages, displayClass }) {
     )
   const contrast = (title) => {
     const pair = conceptContrasts[title]
-    return pair && link(pair[0], `对照阅读 · ${pair[1]}`, "ev-counter")
+    return pair && link(pair[0], pair[1], "ev-counter")
   }
-  const evidenceDrawing = h(
-    "svg",
-    {
-      class: "ev-evidence-drawing ev-lens-drawing",
-      viewBox: "0 -24 400 340",
-      role: "group",
-      "aria-label": "研究证据、专业判断与地方语境共同参与教育决策，四个节点可点击阅读",
-    },
-    h(
-      "defs",
-      null,
-      h(
-        "radialGradient",
-        { id: "ev-lens-core", cx: "35%", cy: "25%", r: "80%" },
-        h("stop", { offset: "0%", "stop-color": "var(--ev-lens-highlight)" }),
-        h("stop", { offset: "100%", "stop-color": "var(--ev-lens-depth)" }),
-      ),
-      h(
-        "radialGradient",
-        { id: "ev-lens-node", cx: "30%", cy: "20%", r: "90%" },
-        h("stop", { offset: "0%", "stop-color": "var(--ev-lens-highlight)" }),
-        h("stop", { offset: "100%", "stop-color": "var(--ev-lens-depth)" }),
-      ),
-    ),
-    h("ellipse", {
-      class: "ev-lens-orbit",
-      cx: 200,
-      cy: 235,
-      rx: 145,
-      ry: 57,
-      transform: "rotate(-15 200 235)",
-    }),
-    h("ellipse", {
-      class: "ev-lens-orbit",
-      cx: 200,
-      cy: 235,
-      rx: 145,
-      ry: 57,
-      transform: "rotate(15 200 235)",
-    }),
-    h(
+  const renderGraphNode = (title, label, x, y, w = 124, isCounter = false, isHub = false) => {
+    const page = find(title)
+    const hBox = isHub ? 38 : 28
+    const inner = h(
       "g",
-      { class: "ev-lens-links", fill: "none" },
-      [
-        "M68 90 C68 170 140 170 200 235",
-        "M200 48 L200 235",
-        "M332 90 C332 170 260 170 200 235",
-      ].map((d) => h("g", null, h("path", { d }), h("path", { d, class: "ev-lens-signal" }))),
-    ),
-    h("circle", { class: "ev-lens-aura", cx: 200, cy: 235, r: 70 }),
-    h("circle", { class: "ev-lens-rim", cx: 200, cy: 239, r: 56 }),
-    h("circle", { class: "ev-lens-core", cx: 200, cy: 235, r: 54, fill: "url(#ev-lens-core)" }),
-    [
-      [68, 90],
-      [200, 48],
-      [332, 90],
-    ].map(([cx, cy]) =>
+      { class: `ev-mm-node ${isCounter ? "is-counter" : ""} ${isHub ? "is-hub-rect" : ""}` },
+      h("rect", {
+        x: x - w / 2,
+        y: y - hBox / 2,
+        width: w,
+        height: hBox,
+        rx: isHub ? 19 : 7,
+        class: isHub ? "ev-mm-hub-pill" : "ev-mm-pill",
+      }),
+      h(
+        "text",
+        {
+          x,
+          y: y + (isHub ? 4.5 : 4),
+          "text-anchor": "middle",
+          class: isHub ? "ev-mm-hub-label" : "ev-mm-label",
+        },
+        isCounter ? `⇄ ${label}` : label,
+      ),
+    )
+    return page
+      ? h(
+          "a",
+          { href: hrefFor(page), class: "internal ev-mm-link", "aria-label": label },
+          h("title", null, `${label} · ${title}`),
+          inner,
+        )
+      : inner
+  }
+
+  const edgeLabel = (x, y, text, isCounter = false) =>
+    h(
+      "text",
+      {
+        x,
+        y,
+        "text-anchor": "middle",
+        class: `ev-edge-label ${isCounter ? "is-counter" : ""}`,
+      },
+      text,
+    )
+
+  const pipelineMap = () =>
+    h(
+      "svg",
+      {
+        class: "ev-mindmap-svg ev-pipeline-svg",
+        viewBox: "0 0 640 284",
+        role: "group",
+        "aria-label": "从单一研究到可信证据的有向逻辑图，9个节点可点击阅读",
+      },
+      h(
+        "defs",
+        null,
+        h(
+          "linearGradient",
+          { id: "ev-pipe-hub", x1: "0%", y1: "0%", x2: "100%", y2: "100%" },
+          h("stop", { offset: "0%", "stop-color": "#b45335" }),
+          h("stop", { offset: "100%", "stop-color": "#7d2d15" }),
+        ),
+        h(
+          "marker",
+          {
+            id: "ev-pipe-arrow",
+            viewBox: "0 0 8 8",
+            refX: "6.5",
+            refY: "4",
+            markerWidth: "5.5",
+            markerHeight: "5.5",
+            orient: "auto-start-reverse",
+          },
+          h("path", { d: "M 0 1 L 7 4 L 0 7 z", fill: "#9e7d5a" }),
+        ),
+        h(
+          "marker",
+          {
+            id: "ev-pipe-counter-arrow",
+            viewBox: "0 0 8 8",
+            refX: "6.5",
+            refY: "4",
+            markerWidth: "5.5",
+            markerHeight: "5.5",
+            orient: "auto-start-reverse",
+          },
+          h("path", { d: "M 0 1 L 7 4 L 0 7 z", fill: "#5f7f8c" }),
+        ),
+      ),
+      // Three conceptual stage lanes
       h(
         "g",
-        { class: "ev-lens-source" },
-        h("circle", { cx, cy: cy + 3, r: 28, class: "ev-lens-rim" }),
-        h("circle", { cx, cy, r: 27, fill: "url(#ev-lens-node)" }),
+        { class: "ev-pipe-lanes", "text-anchor": "middle" },
+        h("rect", { x: 10, y: 10, width: 174, height: 176, rx: 10, class: "ev-pipe-lane" }),
+        h("rect", { x: 228, y: 10, width: 178, height: 176, rx: 10, class: "ev-pipe-lane" }),
+        h("rect", { x: 450, y: 10, width: 180, height: 176, rx: 10, class: "ev-pipe-lane" }),
+        h("text", { x: 97, y: 29, class: "ev-pipe-lane-title" }, "01 · 产生（效果与机制）"),
+        h("text", { x: 317, y: 29, class: "ev-pipe-lane-title" }, "02 · 综合与审查"),
+        h("text", { x: 540, y: 29, class: "ev-pipe-lane-title" }, "03 · 评价与确立"),
       ),
-    ),
-    h(
-      "g",
-      {
-        class: "ev-lens-icons",
-        fill: "none",
-        "stroke-linecap": "round",
-        "stroke-linejoin": "round",
-      },
-      h("path", {
-        d: "M55 100h26 M58 95v-10 M67 95V79 M76 95V86 M188 47l8 8 16-17 M320 79h24v22h-24z M320 86h24 M328 79v22",
-      }),
-    ),
-    h(
-      "g",
-      { class: "ev-lens-labels", "text-anchor": "middle" },
-      h("text", { x: 68, y: 144 }, "研究证据"),
-      h("text", { x: 200, y: 2 }, "专业判断"),
-      h("text", { x: 332, y: 144 }, "地方语境"),
-      h("text", { x: 200, y: 244, class: "ev-lens-decision" }, "教育决策"),
-    ),
-    [
-      ["Research Synthesis", "研究证据 · 阅读研究综合", 8, 57, 120, 99],
-      ["Professional Judgment", "专业判断", 132, -20, 136, 102],
-      ["Local Knowledge in Evidence-Based Policy", "地方语境 · 阅读本地知识", 272, 57, 120, 99],
-      ["Evidence-Informed Decision-Making", "教育决策 · 阅读证据知情决策", 140, 177, 120, 120],
-    ].map(
-      ([title, label, x, y, width, height]) =>
-        find(title) &&
-        h(
-          "a",
-          {
-            href: hrefFor(find(title)),
-            class: "internal ev-lens-link",
-            "aria-label": label,
-          },
-          h("title", null, label),
-          h("rect", { x, y, width, height, rx: 12, class: "ev-lens-hit" }),
-        ),
-    ),
-  )
-  const networkGraph = ({ key, nodes, edges, height = 660 }) => {
-    const graphNodes = nodes.filter((node) => find(node.title))
-    const graphKeys = new Set(graphNodes.map((node) => node.key))
-    return h(
-      "div",
-      { class: `ev-network-figure ev-${key}-network`, "data-evidence-graph": key },
+      // Directed edges with explicit relationship labels
       h(
-        "div",
-        { class: "ev-network-canvas", "data-graph-height": height },
-        h("span", { class: "ev-lettermark", "aria-hidden": "true" }, "EVIDENCE\nNETWORK"),
+        "g",
+        { class: "ev-mm-edges", fill: "none" },
+        // RCT -> Meta-analysis
+        h("path", { d: "M 168 68 L 240 68", "marker-end": "url(#ev-pipe-arrow)" }),
+        // IPE -> Evidence Standards
+        h("path", { d: "M 168 150 L 244 150", "marker-end": "url(#ev-pipe-arrow)" }),
+        // Meta-analysis -> Evidence Standards (down)
+        h("path", { d: "M 317 82 L 317 134", "marker-end": "url(#ev-pipe-arrow)" }),
+        // Meta-analysis -> Effect Size
+        h("path", { d: "M 392 68 L 478 68", "marker-end": "url(#ev-pipe-arrow)" }),
+        // Evidence Standards -> EBE
+        h("path", { d: "M 388 150 L 466 150", "marker-end": "url(#ev-pipe-arrow)" }),
+        // Effect Size -> EBE (down)
+        h("path", { d: "M 540 82 L 540 129", "marker-end": "url(#ev-pipe-arrow)" }),
+        // 3 targeted critique arrows pointing straight up to each stage
+        h("path", {
+          d: "M 97 236 L 97 166",
+          class: "is-counter",
+          "marker-end": "url(#ev-pipe-counter-arrow)",
+        }),
+        h("path", {
+          d: "M 317 236 L 317 166",
+          class: "is-counter",
+          "marker-end": "url(#ev-pipe-counter-arrow)",
+        }),
+        h("path", {
+          d: "M 540 236 L 540 172",
+          class: "is-counter",
+          "marker-end": "url(#ev-pipe-counter-arrow)",
+        }),
+      ),
+      // Explicit edge labels
+      edgeLabel(204, 60, "净效应合并"),
+      edgeLabel(206, 142, "补充情境机制"),
+      edgeLabel(353, 111, "质量审查"),
+      edgeLabel(435, 60, "量化效果"),
+      edgeLabel(427, 142, "确立可信依据"),
+      edgeLabel(574, 108, "支撑排序"),
+      edgeLabel(97, 212, "忽视为何起效", true),
+      edgeLabel(317, 212, "合并数据失真", true),
+      edgeLabel(540, 212, "窄化教育目的", true),
+      // Nodes
+      renderGraphNode("Randomised Controlled Trials", "随机对照试验 / 准实验", 97, 68, 142),
+      renderGraphNode("Implementation and Process Evaluation", "实施与过程评估", 97, 150, 142),
+      renderGraphNode("Meta-analysis", "系统综述与元分析", 317, 68, 150),
+      renderGraphNode("Evidence Standards", "证据标准与效度", 317, 150, 142),
+      renderGraphNode("Effect Size", "效应量", 540, 68, 120),
+      renderGraphNode("Evidence-Based Education", "循证教育", 540, 150, 142, false, true),
+      // Bottom targeted critique nodes
+      renderGraphNode("Black Box RCTs", "黑箱 RCT", 97, 254, 116, true),
+      renderGraphNode("Publication Bias", "发表偏倚", 317, 254, 118, true),
+      renderGraphNode("Critique of Evidence-Based Education", "循证教育批判", 540, 254, 138, true),
+    )
+
+  const ecosystemMap = () =>
+    h(
+      "svg",
+      {
+        class: "ev-mindmap-svg ev-ecosystem-svg",
+        viewBox: "0 0 640 284",
+        role: "group",
+        "aria-label": "从单向政策推送到证据生态系统的范式演进图，10个节点可点击阅读",
+      },
+      h(
+        "defs",
+        null,
         h(
-          "svg",
-          {
-            class: "ev-network-edges",
-            viewBox: `0 0 1000 ${height}`,
-            preserveAspectRatio: "none",
-            "aria-hidden": "true",
-          },
-          edges
-            .filter(([from, to]) => graphKeys.has(from) && graphKeys.has(to))
-            .map(([from, to, d, kind]) =>
-              h(
-                "g",
-                {
-                  class: `ev-network-edge ${kind === "lens" || kind === "case" || from === "bhp" || to === "project" || to === "toolkit" ? "is-context" : ""} ${kind === "lens" ? "is-lens" : ""}`,
-                  "data-from": from,
-                  "data-to": to,
-                  "data-relation-kind": kind ?? "partner",
-                },
-                h(
-                  "title",
-                  null,
-                  kind === "case" ? "EEF · OECD 研究使用项目中的案例" : `${from} → ${to}`,
-                ),
-                h("path", { d }),
-                h("path", { d, class: "ev-network-stream" }),
-              ),
-            ),
+          "linearGradient",
+          { id: "ev-eco-hub", x1: "0%", y1: "0%", x2: "100%", y2: "100%" },
+          h("stop", { offset: "0%", "stop-color": "#b45335" }),
+          h("stop", { offset: "100%", "stop-color": "#7d2d15" }),
         ),
         h(
-          "ul",
-          { class: "ev-network-nodes", "aria-label": `${key.toUpperCase()} 关联条目` },
-          graphNodes.map((node) =>
+          "marker",
+          {
+            id: "ev-eco-arrow",
+            viewBox: "0 0 8 8",
+            refX: "6.5",
+            refY: "4",
+            markerWidth: "5.5",
+            markerHeight: "5.5",
+            orient: "auto-start-reverse",
+          },
+          h("path", { d: "M 0 1 L 7 4 L 0 7 z", fill: "#9e7d5a" }),
+        ),
+        h(
+          "marker",
+          {
+            id: "ev-eco-counter-arrow",
+            viewBox: "0 0 8 8",
+            refX: "6.5",
+            refY: "4",
+            markerWidth: "5.5",
+            markerHeight: "5.5",
+            orient: "auto-start-reverse",
+          },
+          h("path", { d: "M 0 1 L 7 4 L 0 7 z", fill: "#5f7f8c" }),
+        ),
+      ),
+      // Two horizontal paradigm bands
+      h(
+        "g",
+        { class: "ev-pipe-lanes" },
+        h("rect", { x: 138, y: 58, width: 374, height: 64, rx: 10, class: "ev-pipe-lane" }),
+        h("rect", { x: 10, y: 146, width: 502, height: 66, rx: 10, class: "ev-pipe-lane" }),
+        h("text", { x: 150, y: 73, class: "ev-pipe-lane-title" }, "自上而下 · 政策推送"),
+        h("text", { x: 22, y: 161, class: "ev-pipe-lane-title" }, "双向协商 · 实践整合"),
+      ),
+      // Directed edges
+      h(
+        "g",
+        { class: "ev-mm-edges", fill: "none" },
+        // Research Evidence -> Brokerage
+        h("path", { d: "M 106 96 L 154 96", "marker-end": "url(#ev-eco-arrow)" }),
+        // Research Evidence -> EIP (diagonal)
+        h("path", {
+          d: "M 80 110 C 110 144, 178 156, 224 176",
+          "marker-end": "url(#ev-eco-arrow)",
+        }),
+        // Brokerage -> EBPM
+        h("path", { d: "M 282 96 L 348 96", "marker-end": "url(#ev-eco-arrow)" }),
+        // Professional Judgment -> EIP
+        h("path", { d: "M 162 186 L 214 186", "marker-end": "url(#ev-eco-arrow)" }),
+        // EIP <-> Research Utilization (bidirectional)
+        h("path", {
+          d: "M 356 186 L 402 186",
+          "marker-start": "url(#ev-eco-arrow)",
+          "marker-end": "url(#ev-eco-arrow)",
+        }),
+        // EBPM -> Ecosystem hub
+        h("path", {
+          d: "M 484 96 C 516 96, 520 128, 536 132",
+          "marker-end": "url(#ev-eco-arrow)",
+        }),
+        // RU -> Ecosystem hub
+        h("path", {
+          d: "M 502 186 C 520 186, 524 156, 536 150",
+          "marker-end": "url(#ev-eco-arrow)",
+        }),
+        // Top failure tension: PBEM -> EBPM
+        h("path", {
+          d: "M 416 38 L 416 80",
+          class: "is-counter",
+          "marker-end": "url(#ev-eco-counter-arrow)",
+        }),
+        // Bottom failure tensions: Evidence Backlash -> EIP & Poor Research Use -> RU
+        h("path", {
+          d: "M 284 244 L 284 202",
+          class: "is-counter",
+          "marker-end": "url(#ev-eco-counter-arrow)",
+        }),
+        h("path", {
+          d: "M 452 244 L 452 202",
+          class: "is-counter",
+          "marker-end": "url(#ev-eco-counter-arrow)",
+        }),
+      ),
+      // Explicit edge labels
+      edgeLabel(130, 88, "筛选转译"),
+      edgeLabel(156, 138, "与情境对话"),
+      edgeLabel(315, 88, "政策供给"),
+      edgeLabel(188, 178, "权衡"),
+      edgeLabel(379, 178, "反馈"),
+      edgeLabel(516, 102, "制度"),
+      edgeLabel(518, 198, "演化"),
+      edgeLabel(456, 54, "政治工具化", true),
+      edgeLabel(284, 228, "忽视自主与语境", true),
+      edgeLabel(452, 228, "机械套用", true),
+      // Nodes
+      renderGraphNode("Research Synthesis", "研究证据", 60, 96, 92),
+      renderGraphNode("Educational Brokerage Agency", "教育中介机构", 220, 96, 124),
+      renderGraphNode("Evidence-Based Policy-Making", "循证决策 EBPM", 416, 96, 132),
+      renderGraphNode("Professional Judgment", "专业判断 + 地方知识", 90, 186, 144),
+      renderGraphNode("Evidence-Informed Practice", "证据知情实践 EIP", 284, 186, 138),
+      renderGraphNode("Research Utilization", "研究利用 / RPP", 452, 186, 100),
+      // Right convergence hub
+      renderGraphNode("Evidence Ecosystem", "证据生态系统", 584, 140, 102, false, true),
+      // Top & bottom tension nodes
+      renderGraphNode("Policy-Based Evidence-Making", "基于政策的证据制造", 416, 22, 168, true),
+      renderGraphNode("Evidence Backlash", "证据反弹", 284, 260, 108, true),
+      renderGraphNode("Poor Research Use", "劣质研究使用", 452, 260, 128, true),
+    )
+
+  const methodsDrawing = pipelineMap()
+  const evidenceDrawing = ecosystemMap()
+  const internationalMap = () => {
+    const renderIntlNode = (node) => {
+      const page = find(node.title)
+      const isHub = node.kind === "hub"
+      const isCounter = node.kind === "counter"
+      const isAlliance = node.kind === "alliance"
+      const hBox = isHub ? 36 : 28
+      const cls = [
+        "ev-mm-node",
+        isCounter ? "is-counter" : "",
+        isHub ? "is-hub-rect" : "",
+        isAlliance ? "is-alliance" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")
+      const inner = h(
+        "g",
+        {
+          class: cls,
+          "data-intl-node": node.key,
+          "data-intl-layers": node.layers.join(" "),
+          "data-intl-badge": node.badge,
+          "data-intl-label": node.label,
+          "data-intl-desc": node.desc,
+          "data-intl-has-link": String(Boolean(page)),
+        },
+        h("rect", {
+          x: node.x - node.w / 2,
+          y: node.y - hBox / 2,
+          width: node.w,
+          height: hBox,
+          rx: isHub ? 18 : 7,
+          class: isHub ? "ev-mm-hub-pill" : "ev-mm-pill",
+        }),
+        h(
+          "text",
+          {
+            x: node.x,
+            y: node.y + (isHub ? 4.5 : 4),
+            "text-anchor": "middle",
+            class: isHub ? "ev-mm-hub-label" : "ev-mm-label",
+          },
+          isCounter ? `⇄ ${node.label}` : node.label,
+        ),
+      )
+      return page
+        ? h(
+            "a",
+            {
+              href: hrefFor(page),
+              class: "internal ev-mm-link ev-intl-link",
+              "aria-label": `${node.label}（${node.badge}）`,
+              "data-intl-link": node.key,
+              "data-no-popover": "true",
+            },
+            h("title", null, `${node.label} · ${node.badge} — ${node.desc}`),
+            inner,
+          )
+        : inner
+    }
+
+    const markerEndFor = (kind) =>
+      kind === "counter" || kind === "counter-both"
+        ? "url(#ev-intl-counter-arrow)"
+        : "url(#ev-intl-arrow)"
+    const markerStartFor = (kind) =>
+      kind === "both"
+        ? "url(#ev-intl-arrow)"
+        : kind === "counter-both"
+          ? "url(#ev-intl-counter-arrow)"
+          : undefined
+
+    return h(
+      "svg",
+      {
+        class: "ev-mindmap-svg ev-intl-svg",
+        viewBox: "0 0 1200 650",
+        role: "group",
+        "aria-label":
+          "国际教育证据治理与跨国协作全景交互图（结合 Steiner-Khamsi et al., 2024），所有节点可悬停高亮并点击阅读",
+      },
+      h(
+        "defs",
+        null,
+        h(
+          "linearGradient",
+          { id: "ev-intl-hub", x1: "0%", y1: "0%", x2: "100%", y2: "100%" },
+          h("stop", { offset: "0%", "stop-color": "#b45335" }),
+          h("stop", { offset: "100%", "stop-color": "#7d2d15" }),
+        ),
+        h(
+          "marker",
+          {
+            id: "ev-intl-arrow",
+            viewBox: "0 0 8 8",
+            refX: "6.5",
+            refY: "4",
+            markerWidth: "5.5",
+            markerHeight: "5.5",
+            orient: "auto-start-reverse",
+          },
+          h("path", { d: "M 0 1 L 7 4 L 0 7 z", fill: "#9e7d5a" }),
+        ),
+        h(
+          "marker",
+          {
+            id: "ev-intl-counter-arrow",
+            viewBox: "0 0 8 8",
+            refX: "6.5",
+            refY: "4",
+            markerWidth: "5.5",
+            markerHeight: "5.5",
+            orient: "auto-start-reverse",
+          },
+          h("path", { d: "M 0 1 L 7 4 L 0 7 z", fill: "#5f7f8c" }),
+        ),
+      ),
+      // 4 Conceptual Swimlanes + 5 Big-Five IO Sub-Columns
+      h(
+        "g",
+        { class: "ev-pipe-lanes" },
+        // Zone 01: Funders & Complex
+        h("rect", { x: 14, y: 12, width: 416, height: 172, rx: 10, class: "ev-pipe-lane" }),
+        h(
+          "text",
+          { x: 26, y: 30, class: "ev-pipe-lane-title" },
+          "01 · 资助底座与治理复合体（Funders & Brokerage）",
+        ),
+        // Zone 02: Transnational Evidence Networks
+        h("rect", { x: 446, y: 12, width: 740, height: 172, rx: 10, class: "ev-pipe-lane" }),
+        h(
+          "text",
+          { x: 458, y: 30, class: "ev-pipe-lane-title" },
+          "02 · 跨国循证协作与综述网络（Transnational Evidence Networks）",
+        ),
+        // Zone 03: The "Big Five" IOs
+        h("rect", { x: 14, y: 204, width: 1172, height: 270, rx: 10, class: "ev-pipe-lane" }),
+        h(
+          "text",
+          { x: 26, y: 222, class: "ev-pipe-lane-title" },
+          "03 · 五大国际组织：差异化中介工具包、利基竞争与排他性同盟（The Big Five IOs · 30 个涉教 IOs 中经济组织占 33.3%）",
+        ),
+        // 5 Big-Five subtle sub-columns
+        ...[
+          [24, "多方资金 · 区域同侪互学"],
+          [256, "经济协调 · 外向国别对照"],
+          [488, "经济协调 · 自指实践仓库"],
+          [720, "专门教育 · 人权规范倡导"],
+          [952, "儿童权利 · 实地前沿议题"],
+        ].map(([x, subtitle]) =>
+          h(
+            "g",
+            null,
+            h("rect", { x, y: 234, width: 220, height: 228, rx: 8, class: "ev-intl-sublane" }),
             h(
-              "li",
-              {
-                style: { "--node-x": `${node.x / 10}%`, "--node-y": `${(node.y / height) * 100}%` },
-                class: `ev-graph-position is-${node.kind}`,
-                "data-initial-x": node.x / 10,
-                "data-initial-y": (node.y / height) * 100,
-              },
-              h(
-                "a",
-                {
-                  class: `internal ev-graph-node is-${node.kind}`,
-                  href: hrefFor(find(node.title)),
-                  "data-graph-node": node.key,
-                  "data-relation": node.relation,
-                  title: node.relation,
-                },
-                h("strong", null, node.label),
-                h("span", null, node.detail),
-              ),
-              h(
-                "button",
-                {
-                  type: "button",
-                  class: "ev-node-handle",
-                  "data-drag-node": node.key,
-                  "aria-label": `移动 ${node.label} 节点`,
-                  title: "拖动节点；方向键微调位置",
-                },
-                "⠿",
-              ),
+              "text",
+              { x: x + 110, y: 250, "text-anchor": "middle", class: "ev-intl-sublane-title" },
+              subtitle,
             ),
           ),
         ),
+        // Zone 04: Global-National Relational Space & Critical Lenses
+        h("rect", { x: 14, y: 494, width: 1172, height: 144, rx: 10, class: "ev-pipe-lane" }),
+        h(
+          "text",
+          { x: 26, y: 512, class: "ev-pipe-lane-title" },
+          "04 · 全球–国家关系性空间与批判透镜（Methodological Transnationalism & Critical Lenses）",
+        ),
       ),
+      // Directed & Tension Edges
+      h(
+        "g",
+        { class: "ev-mm-edges ev-intl-edges", fill: "none" },
+        intlEdges.map((edge) =>
+          h("path", {
+            d: edge.d,
+            class: [
+              edge.kind === "counter" || edge.kind === "counter-both" ? "is-counter" : "",
+              edge.kind === "bridge" ? "is-bridge" : "",
+            ]
+              .filter(Boolean)
+              .join(" "),
+            "data-from": edge.from,
+            "data-to": edge.to,
+            "data-intl-layers": edge.layers.join(" "),
+            "marker-start": markerStartFor(edge.kind),
+            "marker-end": markerEndFor(edge.kind),
+          }),
+        ),
+      ),
+      // Crisp Edge Labels
+      h(
+        "g",
+        { class: "ev-intl-edge-labels" },
+        intlEdges
+          .filter((edge) => edge.label)
+          .map((edge) =>
+            h(
+              "text",
+              {
+                x: edge.lx,
+                y: edge.ly,
+                "text-anchor": "middle",
+                class: `ev-edge-label ${edge.kind === "counter" || edge.kind === "counter-both" ? "is-counter" : ""}`,
+                "data-from": edge.from,
+                "data-to": edge.to,
+                "data-intl-layers": edge.layers.join(" "),
+              },
+              edge.label,
+            ),
+          ),
+      ),
+      // All 32 Clickable & Hover-Interactive Nodes
+      intlNodes.map(renderIntlNode),
     )
   }
   const methodEntry = ([title, label, critique], props = {}) =>
@@ -1270,7 +2192,7 @@ export function renderEvidenceTopicPage({ pages, displayClass }) {
       h("em", { "aria-label": `${count(title)} 次库内引用` }, count(title)),
       critique &&
         find(critique) &&
-        link(critique, `对照阅读 · ${critiqueLabels[critique]}`, "ev-counter"),
+        link(critique, critiqueLabels[critique], "ev-counter"),
     )
   const [lead, ...rest] = concepts.filter(([title]) => find(title))
 
@@ -1317,7 +2239,7 @@ export function renderEvidenceTopicPage({ pages, displayClass }) {
           "figcaption",
           null,
           h("b", null, link("What Works Movement", "证据等级与什么有效")),
-          h("span", null, "常见的排序方式；数字为库内引用次数，方法条目附对照阅读。"),
+          h("span", null, "常见排序方式；数字为库内引用次数，青灰胶囊为反面批判视角。"),
         ),
         h(
           "ol",
@@ -1359,140 +2281,110 @@ export function renderEvidenceTopicPage({ pages, displayClass }) {
         ),
       ),
     ),
-    // ------------------------------------------------------------- concepts
-    h(
-      "section",
-      { class: "ev-section ev-concepts" },
-      head("concepts", 0, "Key Concepts", "重要概念", "先建立阅读坐标；右侧数字为库内被引用次数。"),
-      h(
-        "div",
-        { class: "ev-concept-grid" },
-        lead &&
-          h(
-            "article",
-            { class: "ev-concept-lead" },
-            h("span", { class: "ev-tag" }, "起点"),
-            evidenceDrawing,
-            h("h3", null, link(lead[0], lead[1])),
-            h("span", { lang: "en" }, lead[0]),
-            h("p", null, lead[2]),
-            h("em", null, h("b", null, count(lead[0])), " 次引用"),
-            contrast(lead[0]),
-          ),
-        h(
-          "ol",
-          { class: "ev-ledger" },
-          rest.map(([title, label, note]) =>
-            h(
-              "li",
-              null,
-              h(
-                "a",
-                { href: hrefFor(find(title)), class: "internal" },
-                h(
-                  "span",
-                  { class: "ev-ledger-name" },
-                  h("strong", null, label),
-                  h("span", { lang: "en" }, title),
-                ),
-                h("p", null, note),
-                h("em", null, count(title)),
-              ),
-              contrast(title),
-            ),
-          ),
-        ),
-      ),
-    ),
     // -------------------------------------------------------------- methods
     h(
       "section",
       { class: "ev-section ev-methods" },
       head(
         "methods",
-        1,
+        0,
         "Production & Appraisal",
         "证据的产生与评价",
-        "点击展开一个研究环节，先读简评，再进入方法与对照阅读。",
+        "点击展开研究环节，右侧概念图节点可直接点开阅读。",
       ),
       h(
         "div",
-        { class: "ev-method-chapters" },
-        methods.map((group, index) =>
-          h(
-            "details",
-            { class: "ev-method-chapter", open: index === 0, "data-evidence-chapter": group.key },
+        { class: "ev-section-split" },
+        h(
+          "div",
+          { class: "ev-method-chapters" },
+          methods.map((group, index) =>
             h(
-              "summary",
-              {
-                "aria-controls": `evidence-chapter-${group.key}`,
-                "aria-expanded": String(index === 0),
-              },
-              h("span", { class: "ev-chapter-number" }, group.code),
+              "details",
+              { class: "ev-method-chapter", open: index === 0, "data-evidence-chapter": group.key },
               h(
-                "span",
-                { class: "ev-chapter-heading" },
-                h("strong", null, group.title),
-                h("span", null, group.note),
-              ),
-              h("span", { class: "ev-chapter-toggle", "aria-hidden": "true" }, "+"),
-            ),
-            h(
-              "div",
-              { id: `evidence-chapter-${group.key}`, class: "ev-chapter-body" },
-              h(
-                "div",
-                { class: "ev-method-review" },
-                h("h3", null, "怎样读这一环节"),
-                h("p", null, group.review),
-              ),
-              h(
-                "div",
-                { class: "ev-method-row" },
+                "summary",
+                {
+                  "aria-controls": `evidence-chapter-${group.key}`,
+                  "aria-expanded": String(index === 0),
+                },
+                h("span", { class: "ev-chapter-number" }, group.code),
                 h(
-                  "ol",
-                  { class: "ev-method-readings ev-method-fixed", "data-method-fixed": group.key },
-                  group.items
-                    .slice(0, 2)
-                    .map((item) => methodEntry(item, { "data-fixed-reading": true })),
+                  "span",
+                  { class: "ev-chapter-heading" },
+                  h("strong", null, group.title),
+                  h("span", null, group.note),
+                ),
+                h("span", { class: "ev-chapter-toggle", "aria-hidden": "true" }, "+"),
+              ),
+              h(
+                "div",
+                { id: `evidence-chapter-${group.key}`, class: "ev-chapter-body" },
+                h(
+                  "div",
+                  { class: "ev-method-review" },
+                  h("h3", null, "怎样读这一环节"),
+                  h("p", null, group.review),
                 ),
                 h(
                   "div",
-                  { class: "ev-method-draw" },
-                  h(
-                    "div",
-                    { class: "ev-method-random-heading" },
-                    h(
-                      "button",
-                      {
-                        type: "button",
-                        class: "ev-shuffle",
-                        "data-evidence-refresh": `methods-${group.key}`,
-                        "aria-label": `${group.title}：换一条（${group.items.slice(2).filter(([title]) => find(title)).length} 条候选）`,
-                        title: `换一条 · ${group.items.slice(2).filter(([title]) => find(title)).length} 条候选`,
-                      },
-                      "换一条 ↻",
-                    ),
-                  ),
+                  { class: "ev-method-row" },
                   h(
                     "ol",
-                    {
-                      class: "ev-method-readings ev-method-random",
-                      "data-evidence-pool": `methods-${group.key}`,
-                      "aria-live": "polite",
-                      "aria-atomic": "true",
-                    },
+                    { class: "ev-method-readings ev-method-fixed", "data-method-fixed": group.key },
                     group.items
-                      .slice(2)
-                      .filter(([title]) => find(title))
-                      .map((item, index) =>
-                        methodEntry(item, { "data-evidence-item": true, hidden: index > 0 }),
+                      .slice(0, 2)
+                      .map((item) => methodEntry(item, { "data-fixed-reading": true })),
+                  ),
+                  h(
+                    "div",
+                    { class: "ev-method-draw" },
+                    h(
+                      "div",
+                      { class: "ev-method-random-heading" },
+                      h(
+                        "button",
+                        {
+                          type: "button",
+                          class: "ev-shuffle",
+                          "data-evidence-refresh": `methods-${group.key}`,
+                          "aria-label": `${group.title}：换一条（${group.items.slice(2).filter(([title]) => find(title)).length} 条候选）`,
+                          title: `换一条 · ${group.items.slice(2).filter(([title]) => find(title)).length} 条候选`,
+                        },
+                        "换一条 ↻",
                       ),
+                    ),
+                    h(
+                      "ol",
+                      {
+                        class: "ev-method-readings ev-method-random",
+                        "data-evidence-pool": `methods-${group.key}`,
+                        "aria-live": "polite",
+                        "aria-atomic": "true",
+                      },
+                      group.items
+                        .slice(2)
+                        .filter(([title]) => find(title))
+                        .map((item, index) =>
+                          methodEntry(item, { "data-evidence-item": true, hidden: index > 0 }),
+                        ),
+                    ),
                   ),
                 ),
               ),
             ),
           ),
+        ),
+        h(
+          "aside",
+          { class: "ev-diagram-aside" },
+          h(
+            "header",
+            { class: "ev-diagram-head" },
+            h("span", { class: "ev-tag" }, "思维导图 · 证据生产与标准"),
+            h("small", null, "点击任意节点打开条目"),
+          ),
+          methodsDrawing,
         ),
       ),
     ),
@@ -1502,84 +2394,101 @@ export function renderEvidenceTopicPage({ pages, displayClass }) {
       { class: "ev-section ev-transfer" },
       head(
         "transfer",
-        2,
+        1,
         "Clearinghouses & Use",
         "证据的传播与使用",
-        "从研究问题到课堂使用，把相关概念放回具体环节。",
+        "从形成问题到课堂反馈，右侧导图呈现证据进入决策的生态。",
       ),
       h(
         "div",
-        { class: "ev-transfer-intro" },
+        { class: "ev-section-split" },
         h(
           "div",
-          null,
-          h("h3", null, link("Educational Evidence Clearinghouses", "教育证据清算中心")),
-          h("p", null, "从形成问题到使用反馈，按阅读环节连接研究、证据中介与学校实践。"),
-        ),
-        link("Educational Evidence Clearinghouses", "阅读主条目 ↗", "ev-action"),
-      ),
-      h(
-        "div",
-        { class: "ev-flow" },
-        h(
-          "div",
-          {
-            class: "ev-flow-steps",
-            role: "group",
-            "aria-label": "证据传播与使用的六个阅读环节",
-            "data-evidence-tabs": "process",
-          },
-          stages.map(([title], index) =>
-            h(
-              "button",
-              {
-                type: "button",
-                "data-evidence-tab": `stage-${index}`,
-                "aria-pressed": "true",
-                "aria-controls": `evidence-panel-stage-${index}`,
-              },
-              h("span", null, pad(index)),
-              h("strong", null, title),
-            ),
-          ),
-        ),
-        stages.map(([title, note, target, targetLabel], index) =>
+          { class: "ev-transfer-main" },
           h(
-            "section",
-            {
-              id: `evidence-panel-stage-${index}`,
-              class: "ev-flow-panel",
-              "data-evidence-panel": `stage-${index}`,
-            },
-            h(
-              "header",
-              { class: "ev-stage-intro" },
-              h("span", null, `环节 ${pad(index)} / 06`),
-              h("h3", null, title),
-              h("p", null, note),
-              link(target, `${targetLabel} ↗`),
-            ),
+            "div",
+            { class: "ev-transfer-intro" },
             h(
               "div",
-              { class: "ev-stage-readings" },
-              stageTopics[index].map(
-                ([topic, label, comment, critique]) =>
-                  find(topic) &&
-                  h(
-                    "div",
-                    { class: "ev-stage-entry" },
-                    h("h4", null, link(topic, label)),
-                    h("p", null, comment),
-                    h(
-                      "nav",
-                      { class: "ev-stage-links", "aria-label": `${label}延伸阅读` },
-                      (useReadings[topic] ?? []).map(([related, text]) => link(related, text)),
-                    ),
-                    critique && link(critique[0], `对照阅读 · ${critique[1]}`, "ev-counter"),
+              null,
+              h("h3", null, link("Educational Evidence Clearinghouses", "教育证据清算中心")),
+              h("p", null, "按阅读环节连接研究、证据中介与学校实践。"),
+            ),
+          ),
+          h(
+            "div",
+            { class: "ev-flow" },
+            h(
+              "div",
+              {
+                class: "ev-flow-steps",
+                role: "group",
+                "aria-label": "证据传播与使用的六个阅读环节",
+                "data-evidence-tabs": "process",
+              },
+              stages.map(([title], index) =>
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    "data-evidence-tab": `stage-${index}`,
+                    "aria-pressed": "true",
+                    "aria-controls": `evidence-panel-stage-${index}`,
+                  },
+                  h("span", null, pad(index)),
+                  h("strong", null, title),
+                ),
+              ),
+            ),
+            stages.map(([title, note, target, targetLabel], index) =>
+              h(
+                "section",
+                {
+                  id: `evidence-panel-stage-${index}`,
+                  class: "ev-flow-panel",
+                  "data-evidence-panel": `stage-${index}`,
+                },
+                h(
+                  "header",
+                  { class: "ev-stage-intro" },
+                  h("span", null, `环节 ${pad(index)} / 06`),
+                  h("h3", null, title),
+                  h("p", null, note),
+                ),
+                h(
+                  "div",
+                  { class: "ev-stage-readings" },
+                  stageTopics[index].map(
+                    ([topic, label, comment, critique]) =>
+                      find(topic) &&
+                      h(
+                        "div",
+                        { class: "ev-stage-entry" },
+                        h("h4", null, link(topic, label)),
+                        h("p", null, comment),
+                        h(
+                          "nav",
+                          { class: "ev-stage-links", "aria-label": `${label}延伸阅读` },
+                          (useReadings[topic] ?? []).map(([related, text]) => link(related, text)),
+                          critique && link(critique[0], critique[1], "ev-counter"),
+                        ),
+                      ),
                   ),
+                ),
               ),
             ),
           ),
+        ),
+        h(
+          "aside",
+          { class: "ev-diagram-aside" },
+          h(
+            "header",
+            { class: "ev-diagram-head" },
+            h("span", { class: "ev-tag" }, "思维导图 · 决策与证据生态"),
+            h("small", null, "点击任意节点打开条目"),
+          ),
+          evidenceDrawing,
         ),
       ),
     ),
@@ -1589,7 +2498,7 @@ export function renderEvidenceTopicPage({ pages, displayClass }) {
       { class: "ev-section ev-cases" },
       head(
         "cases",
-        3,
+        2,
         "Institutions & Cases",
         "各国机构与案例",
         "从四个案例进入，也可随机认识一家证据机构。",
@@ -1664,34 +2573,68 @@ export function renderEvidenceTopicPage({ pages, displayClass }) {
       { class: "ev-section ev-international" },
       head(
         "international",
-        4,
+        3,
         "International",
         "国际机构与协作",
-        "顺着组织、合作方与具体项目，阅读跨国证据工作。",
+        "结合 Steiner-Khamsi 等（2024）数字治理 2.0 框架，呈现五大国际组织、跨国循证网络与国家过滤的完整国际图景。",
       ),
       h(
         "div",
-        { class: "ev-international-toolbar" },
-        h("p", null, "EEN 的网络协调机构 EEF，也是 OECD 研究使用项目讨论的案例。"),
+        { class: "ev-intl-stage", "data-intl-stage": "true", "data-active-layer": "all" },
         h(
-          "button",
-          { type: "button", class: "ev-shuffle", "data-graph-reset": "international" },
-          "重置布局 ↺",
+          "div",
+          { class: "ev-intl-toolbar" },
+          h(
+            "div",
+            {
+              class: "ev-intl-filters",
+              role: "group",
+              "aria-label": "国际图景视角筛选",
+            },
+            intlLayers.map(([key, label, hint], index) =>
+              h(
+                "button",
+                {
+                  type: "button",
+                  class: "ev-intl-filter",
+                  "data-intl-layer": key,
+                  "aria-pressed": String(index === 0),
+                  title: hint,
+                },
+                label,
+              ),
+            ),
+          ),
+          h(
+            "div",
+            { class: "ev-intl-legend" },
+            h("span", { class: "ev-intl-swatch is-hub" }, "核心枢纽"),
+            h("span", { class: "ev-intl-swatch is-alliance" }, "排他/制衡同盟"),
+            h("span", { class: "ev-intl-swatch is-counter" }, "⇄ 批判透镜"),
+            link("Argument_Steiner-Khamsi_2024_CE", "Steiner-Khamsi 2024 ↗", "ev-intl-ref"),
+          ),
+        ),
+        h("div", { class: "ev-intl-scroll" }, internationalMap()),
+        h(
+          "div",
+          { class: "ev-intl-inspector", "data-intl-inspector": "true", "aria-live": "polite" },
+          h("span", { class: "ev-intl-inspector-badge", "data-intl-badge-out": "true" }, "全景导览"),
+          h(
+            "p",
+            { "data-intl-desc-out": "true" },
+            "悬停或聚焦任意节点高亮关联脉络与学理说明，点击直接打开对应条目；切换上方标签可聚焦五大组织、同盟制衡、循证网络或国家过滤。",
+          ),
         ),
       ),
-      networkGraph({
-        key: "international",
-        nodes: internationalNodes,
-        edges: internationalEdges,
-        height: 1420,
-      }),
       h(
         "nav",
-        { class: "ev-oecd-readings", "aria-label": "OECD 对照与延伸阅读" },
-        link("Critique of PISA", "对照阅读 · PISA 批判", "ev-counter"),
+        { class: "ev-oecd-readings", "aria-label": "国际图景延伸阅读" },
+        link("Education-for-Mandates", "使命性教育嵌入"),
+        link("Warehousing of Good Practices", "最佳实践仓库"),
         link("International Large-Scale Assessments", "国际大规模评估"),
-        link("Governing at a Distance", "远处治理"),
-        link("EU Evidence-Informed Education Policy Initiatives", "欧盟证据知情政策倡议"),
+        link("Finnish PISA Miracle", "芬兰 PISA 奇迹"),
+        link("Global Development Network", "全球发展网络 GDN"),
+        link("Critique of PISA", "PISA 批判", "ev-counter"),
       ),
     ),
     // ------------------------------------------------------------- discover
@@ -1700,7 +2643,7 @@ export function renderEvidenceTopicPage({ pages, displayClass }) {
       { class: "ev-section ev-discover" },
       head(
         "discover",
-        5,
+        4,
         "Discover",
         "随机发现",
         "从专题范围内随机抽取，每组一条。",
@@ -1736,7 +2679,7 @@ export function renderEvidenceTopicPage({ pages, displayClass }) {
     h(
       "section",
       { class: "ev-section ev-latest" },
-      head("latest", 6, "Latest", "最新条目", "本专题相关条目的最近更新。"),
+      head("latest", 5, "Latest", "最新条目", "本专题相关条目的最近更新。"),
       h(
         "ol",
         { class: "ev-latest-list" },
@@ -1831,84 +2774,82 @@ function bindEvidencePage() {
       select(container, buttons[next].dataset.evidenceTab, true)
     })
   })
-  root.querySelectorAll('[data-evidence-graph]').forEach((graph) => {
-    const nodes = [...graph.querySelectorAll('[data-graph-node]')]
-    const edges = [...graph.querySelectorAll('.ev-network-edge')]
-    const focus = (key) => {
-      const related = new Set(key ? [key] : [])
-      edges.forEach((edge) => {
-        const active = !!key && (edge.dataset.from === key || edge.dataset.to === key)
-        edge.classList.toggle('is-connected', active)
-        if (active) { related.add(edge.dataset.from); related.add(edge.dataset.to) }
+  root.querySelectorAll('[data-intl-stage]').forEach((stage) => {
+    const filterButtons = [...stage.querySelectorAll('[data-intl-layer]')]
+    const nodes = [...stage.querySelectorAll('[data-intl-node]')]
+    const edges = [...stage.querySelectorAll('.ev-intl-edges path')]
+    const edgeLabels = [...stage.querySelectorAll('.ev-intl-edge-labels text')]
+    const badgeOut = stage.querySelector('[data-intl-badge-out]')
+    const descOut = stage.querySelector('[data-intl-desc-out]')
+    const defaultBadge = badgeOut?.textContent ?? '全景导览'
+    const defaultDesc = descOut?.textContent ?? ''
+
+    const applyLayer = (layer) => {
+      stage.dataset.activeLayer = layer
+      filterButtons.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.intlLayer === layer)))
+      const isAll = layer === 'all'
+      nodes.forEach((n) => {
+        const match = isAll || (n.dataset.intlLayers || '').split(' ').includes(layer)
+        n.classList.toggle('is-dimmed', !match)
       })
-      graph.dataset.active = String(!!key)
-      nodes.forEach((node) => node.classList.toggle('is-connected', related.has(node.dataset.graphNode)))
-    }
-    const canvas = graph.querySelector('.ev-network-canvas')
-    const storageKey = 'evidence-layout-v1-' + graph.dataset.evidenceGraph
-    let saved = {}
-    try { saved = JSON.parse(sessionStorage.getItem(storageKey) || '{}') } catch {}
-    const position = (node, x, y) => {
-      const box = node.closest('.ev-graph-position')
-      const bounds = canvas.getBoundingClientRect()
-      const halfX = box.offsetWidth / bounds.width * 50, halfY = box.offsetHeight / bounds.height * 50
-      const next = [Math.max(halfX + 1, Math.min(99 - halfX, x)), Math.max(halfY + 1, Math.min(99 - halfY, y))]
-      box.style.setProperty('--node-x', next[0] + '%'); box.style.setProperty('--node-y', next[1] + '%')
-      return next
-    }
-    const redraw = () => {
-      const bounds = canvas.getBoundingClientRect(), height = Number(canvas.dataset.graphHeight)
-      const centers = new Map(nodes.map(node => {
-        const r = node.getBoundingClientRect()
-        return [node.dataset.graphNode, [(r.left + r.width / 2 - bounds.left) / bounds.width * 1000, (r.top + r.height / 2 - bounds.top) / bounds.height * height]]
-      }))
-      edges.forEach(edge => {
-        const a = centers.get(edge.dataset.from), b = centers.get(edge.dataset.to)
-        if (!a || !b) return
-        const mid = (a[1] + b[1]) / 2
-        edge.querySelectorAll('path').forEach(path => path.setAttribute('d', 'M' + a[0] + ' ' + a[1] + ' C' + a[0] + ' ' + mid + ' ' + b[0] + ' ' + mid + ' ' + b[0] + ' ' + b[1]))
+      edges.forEach((e) => {
+        const match = isAll || (e.dataset.intlLayers || '').split(' ').includes(layer)
+        e.classList.toggle('is-dimmed', !match)
+      })
+      edgeLabels.forEach((t) => {
+        const match = isAll || (t.dataset.intlLayers || '').split(' ').includes(layer)
+        t.classList.toggle('is-dimmed', !match)
       })
     }
-    const persist = () => { try { sessionStorage.setItem(storageKey, JSON.stringify(saved)) } catch {} }
-    nodes.forEach(node => { const xy = saved[node.dataset.graphNode]; if (Array.isArray(xy) && xy.length === 2 && xy.every(Number.isFinite)) position(node, ...xy) })
-    let dragging
-    graph.querySelectorAll('[data-drag-node]').forEach(handle => {
-      const node = nodes.find(node => node.dataset.graphNode === handle.dataset.dragNode)
-      const box = node.closest('.ev-graph-position')
-      handle.addEventListener('pointerdown', event => {
-        if (event.button !== 0) return
-        event.preventDefault(); handle.focus(); handle.setPointerCapture(event.pointerId)
-        const r = box.getBoundingClientRect(), c = canvas.getBoundingClientRect()
-        dragging = { id: event.pointerId, startX: event.clientX, startY: event.clientY, x: (r.left + r.width / 2 - c.left) / c.width * 100, y: (r.top + r.height / 2 - c.top) / c.height * 100 }
-        box.classList.add('is-dragging')
+
+    const focusNode = (key) => {
+      if (!key) {
+        stage.removeAttribute('data-hover-active')
+        nodes.forEach((n) => n.classList.remove('is-connected'))
+        edges.forEach((e) => e.classList.remove('is-connected'))
+        edgeLabels.forEach((t) => t.classList.remove('is-connected'))
+        if (badgeOut) badgeOut.textContent = defaultBadge
+        if (descOut) descOut.textContent = defaultDesc
+        return
+      }
+      const related = new Set([key])
+      edges.forEach((e) => {
+        const connected = e.dataset.from === key || e.dataset.to === key
+        e.classList.toggle('is-connected', connected)
+        if (connected) { related.add(e.dataset.from); related.add(e.dataset.to) }
       })
-      handle.addEventListener('pointermove', event => {
-        if (!dragging || event.pointerId !== dragging.id) return
-        const r = canvas.getBoundingClientRect()
-        saved[node.dataset.graphNode] = position(node, dragging.x + (event.clientX - dragging.startX) / r.width * 100, dragging.y + (event.clientY - dragging.startY) / r.height * 100)
-        redraw()
+      edgeLabels.forEach((t) => {
+        t.classList.toggle('is-connected', t.dataset.from === key || t.dataset.to === key)
       })
-      const stop = () => { dragging = null; box.classList.remove('is-dragging'); persist() }
-      handle.addEventListener('pointerup', stop); handle.addEventListener('pointercancel', stop); handle.addEventListener('lostpointercapture', stop)
-      handle.addEventListener('keydown', event => {
-        const delta = { ArrowLeft: [-1,0], ArrowRight: [1,0], ArrowUp: [0,-1], ArrowDown: [0,1] }[event.key]
-        if (!delta) return
-        event.preventDefault()
-        const r = box.getBoundingClientRect(), c = canvas.getBoundingClientRect(), step = event.shiftKey ? 3 : 1
-        saved[node.dataset.graphNode] = position(node, (r.left + r.width / 2 - c.left) / c.width * 100 + delta[0] * step, (r.top + r.height / 2 - c.top) / c.height * 100 + delta[1] * step)
-        redraw(); persist()
+      stage.dataset.hoverActive = 'true'
+      let activeEl = null
+      nodes.forEach((n) => {
+        const isRel = related.has(n.dataset.intlNode)
+        n.classList.toggle('is-connected', isRel)
+        if (n.dataset.intlNode === key) activeEl = n
       })
+      if (activeEl && badgeOut && descOut) {
+        badgeOut.textContent = activeEl.dataset.intlLabel + ' · ' + activeEl.dataset.intlBadge
+        descOut.textContent = activeEl.dataset.intlDesc + (activeEl.dataset.intlHasLink === 'true' ? '（点击打开条目 ↗）' : '')
+      }
+    }
+
+    filterButtons.forEach((btn) => btn.addEventListener('click', () => applyLayer(btn.dataset.intlLayer)))
+    stage.addEventListener('pointerover', (event) => {
+      const node = event.target.closest('[data-intl-node]')
+      if (node) focusNode(node.dataset.intlNode)
     })
-    root.querySelector('[data-graph-reset="' + graph.dataset.evidenceGraph + '"]')?.addEventListener('click', () => {
-      saved = {}; nodes.forEach(node => { const box = node.closest('.ev-graph-position'); position(node, Number(box.dataset.initialX), Number(box.dataset.initialY)) }); persist(); redraw()
+    stage.addEventListener('pointerleave', () => {
+      const focused = document.activeElement?.closest('[data-intl-link]')?.dataset.intlLink
+      focusNode(focused || null)
     })
-    const resize = new ResizeObserver(() => { nodes.forEach(node => { const box = node.closest('.ev-graph-position'); position(node, parseFloat(box.style.getPropertyValue('--node-x')), parseFloat(box.style.getPropertyValue('--node-y'))) }); redraw() })
-    resize.observe(canvas); window.addCleanup?.(() => resize.disconnect()); redraw()
-    if (matchMedia('(max-width: 600px)').matches) graph.scrollLeft = (canvas.offsetWidth - graph.clientWidth) / 2
-    graph.addEventListener('pointerover', (event) => { const node = event.target.closest('[data-graph-node]'); if (node) focus(node.dataset.graphNode) })
-    graph.addEventListener('pointerleave', () => focus(document.activeElement?.closest('[data-graph-node]')?.dataset.graphNode))
-    graph.addEventListener('focusin', (event) => focus(event.target.closest('[data-graph-node]')?.dataset.graphNode))
-    graph.addEventListener('focusout', (event) => { if (!graph.contains(event.relatedTarget)) focus() })
+    stage.addEventListener('focusin', (event) => {
+      const linkEl = event.target.closest('[data-intl-link]')
+      if (linkEl) focusNode(linkEl.dataset.intlLink)
+    })
+    stage.addEventListener('focusout', (event) => {
+      if (!stage.contains(event.relatedTarget)) focusNode(null)
+    })
   })
   const rotate = (container, animated) => {
     const items = [...container.querySelectorAll('[data-evidence-item]')]

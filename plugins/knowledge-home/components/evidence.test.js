@@ -126,48 +126,66 @@ test("each research chapter separates two fixed entries from its random pool", (
   }
 })
 
-test("international graph distinguishes partners from funding and OECD concepts", () => {
+test("international panorama integrates Steiner-Khamsi 2024 Big Five, alliances, EEN, and critical lenses", () => {
   const titles = [
+    "Bill & Melinda Gates Foundation",
+    "BHP Foundation",
+    "Global Education Governing Complex",
+    "Policy Brokerage",
+    "Building a Global Evidence Ecosystem for Teaching",
     "Evidence for Education Network",
     "Education Endowment Foundation",
-    "Netherlands Initiative for Education Research",
+    "EEF Teaching and Learning Toolkit",
     "SUMMA",
     "Evidence for Learning",
-    "Building a Global Evidence Ecosystem for Teaching",
-    "BHP Foundation",
-    "EEF Teaching and Learning Toolkit",
+    "Netherlands Initiative for Education Research",
+    "Campbell Collaboration",
+    "EPPI-Centre",
+    "Global Partnership for Education",
+    "Knowledge and Innovation Exchange",
+    "UN Sustainable Development Goals",
     "OECD",
     "PISA",
-    "Teaching and Learning International Survey",
-    "Programme for the International Assessment of Adult Competencies",
-    "International Indicators of Education Systems",
-    "OECD AHELO Project",
-    "Strengthening the Impact of Education Research Project",
     "Education at a Glance",
-    "Centre for Educational Research and Innovation",
+    "Strengthening the Impact of Education Research Project",
+    "World Bank",
+    "Systems Approach for Better Education Results",
+    "World Development Indicators",
+    "Building Evidence in Education",
+    "UNESCO",
+    "Global Education Monitoring Report",
+    "UNESCO Institute for Statistics",
+    "UNICEF",
+    "Multiple Indicator Cluster Surveys",
+    "Social-Emotional Learning",
+    "Learning Data Compact",
+    "Methodological Transnationalism",
+    "Transfer Space",
+    "Externalization",
+    "EU Evidence-Informed Education Policy Initiatives",
+    "Argument_Steiner-Khamsi_2024_CE",
     "Governing by Numbers",
-    "Policy Brokerage",
+    "Soft Power by Hard Facts",
+    "Technologies of Exclusion",
+    "Governing at a Distance",
+    "Critique of PISA",
   ]
   const html = render(
     renderEvidenceTopicPage({
       pages: titles.map((title, i) => page(title, `wiki/organization/${i}`)),
     }),
   )
-  assert.equal((html.match(/data-evidence-graph=/g) ?? []).length, 1)
-  assert.equal((html.match(/data-graph-node=/g) ?? []).length, 19)
-  assert.equal((html.match(/data-from=/g) ?? []).length, 18)
-  assert(html.includes('data-from="bhp" data-to="project"'))
-  assert(!html.includes('data-from="een" data-to="bhp"'))
-  assert(html.includes('data-from="ines" data-to="eag"'))
-  assert(html.includes('data-from="ceri" data-to="impact"'))
-  assert(html.includes('is-context is-lens" data-from="oecd" data-to="numbers"'))
-  assert(html.includes('data-from="eef" data-to="impact" data-relation-kind="case"'))
-  assert.equal((html.match(/data-drag-node=/g) ?? []).length, 19)
-  assert(html.includes('data-graph-reset="international"'))
-  assert(!html.includes("data-graph-caption"))
-  assert(!html.includes('class="ev-network-legend"'))
-  assert(!html.includes('class="ev-oecd-project"'))
-  assert(html.includes("数字治理"))
+  assert.equal((html.match(/data-intl-stage="true"/g) ?? []).length, 1)
+  assert.equal((html.match(/data-intl-layer=/g) ?? []).length, 5)
+  assert.equal((html.match(/data-intl-node=/g) ?? []).length, 41)
+  assert.equal((html.match(/data-intl-link=/g) ?? []).length, 41)
+  assert(html.includes('data-from="bhp" data-to="eco_proj"'))
+  assert(html.includes('data-from="eef" data-to="ceri"'))
+  assert(html.includes('data-from="be2" data-to="ldc"'))
+  assert(html.includes("排他同盟制衡"))
+  assert(html.includes("数字治理 2.0"))
+  assert(html.includes("Steiner-Khamsi 2024"))
+  assert(html.includes('data-intl-inspector="true"'))
   assert(!html.includes("网络与知识服务"))
   assert(!html.includes("ev-institution-services"))
 })
