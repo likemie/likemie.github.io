@@ -984,71 +984,161 @@ export default function EditorialNav() {
           tagsRow.hidden = false;
         }
 
+        // Keep only the active non-empty view in DOM so hidden duplicate views don't bloat layout/memory
+        const primaryView = views.find((v) => v.classList.contains("is-active") && !v.querySelector(".bases-empty"))
+          || (firstNonEmptyIdx >= 0 ? views[firstNonEmptyIdx] : views[0]);
+        if (primaryView) {
+          views.forEach((v) => {
+            if (v !== primaryView) v.remove();
+          });
+          primaryView.classList.add("is-active");
+        }
+
+        const primaryCardsWrap = primaryView ? primaryView.querySelector(".bases-cards") : null;
+        const primaryTbody = primaryView ? primaryView.querySelector("tbody") : null;
+        const allItems = primaryCardsWrap
+          ? Array.from(primaryCardsWrap.querySelectorAll(":scope > .bases-card"))
+          : primaryTbody
+            ? Array.from(primaryTbody.querySelectorAll(":scope > tr:not(.bases-table-group-header)"))
+            : [];
+        allItems.forEach((el, idx) => {
+          el.dataset.origIdx = String(idx);
+        });
+
+        let metaCache = new WeakMap();
+        function getCachedMeta(el) {
+          let m = metaCache.get(el);
+          if (!m) {
+            m = itemMeta(el);
+            metaCache.set(el, m);
+          }
+          return m;
+        }
+
+        const PAGE_SIZE = 36;
+        let currentMatched = [];
+        let renderedCount = 0;
+
+        const moreBar = document.createElement("div");
+        moreBar.className = "ed-bases-more";
+        moreBar.hidden = true;
+        moreBar.innerHTML = '<button type="button" class="ed-bases-more-btn">加载更多</button>';
+        const moreBtn = moreBar.querySelector(".ed-bases-more-btn");
+        if (primaryCardsWrap && primaryCardsWrap.parentNode) {
+          primaryCardsWrap.parentNode.appendChild(moreBar);
+        }
+
+        function appendNextBatch() {
+          if (!primaryCardsWrap) return;
+          if (renderedCount >= currentMatched.length) {
+            moreBar.hidden = true;
+            return;
+          }
+          const nextEnd = Math.min(renderedCount + PAGE_SIZE, currentMatched.length);
+          const frag = document.createDocumentFragment();
+          for (let i = renderedCount; i < nextEnd; i++) {
+            const el = currentMatched[i];
+            el.hidden = false;
+            frag.appendChild(el);
+          }
+          primaryCardsWrap.appendChild(frag);
+          renderedCount = nextEnd;
+          if (renderedCount < currentMatched.length) {
+            moreBar.hidden = false;
+            moreBtn.textContent = "加载更多（已显示 " + renderedCount + " / " + currentMatched.length + " 条）";
+          } else {
+            moreBar.hidden = true;
+          }
+        }
+
+        if (moreBtn) {
+          moreBtn.addEventListener("click", appendNextBatch);
+        }
+
+        if (primaryCardsWrap && "IntersectionObserver" in window) {
+          const lazyObserver = new IntersectionObserver(
+            (entries) => {
+              if (entries.some((e) => e.isIntersecting)) {
+                appendNextBatch();
+              }
+            },
+            { rootMargin: "420px 0px" },
+          );
+          lazyObserver.observe(moreBar);
+        }
+
         function applyBasesFilter() {
-          const current = views.find((v) => v.classList.contains("is-active")) || views[0];
-          if (!current) return;
+          if (!primaryView) return;
           const q = (searchInput.value || "").trim().toLowerCase();
           const sortMode = sortSel.value;
           sortSel.dataset.active = String(sortMode !== "default");
 
-          const cardsWrap = current.querySelector(".bases-cards");
-          const tbody = current.querySelector("tbody");
-          const items = cardsWrap
-            ? Array.from(cardsWrap.querySelectorAll(":scope > .bases-card"))
-            : tbody
-              ? Array.from(tbody.querySelectorAll(":scope > tr:not(.bases-table-group-header)"))
-              : [];
-
-          items.forEach((el, idx) => {
-            if (!el.dataset.origIdx) el.dataset.origIdx = String(idx);
-          });
-
-          let visible = 0;
-          items.forEach((el) => {
-            const { text, tags, bucket, journal, yearStr } = itemMeta(el);
+          const matched = [];
+          for (let i = 0; i < allItems.length; i++) {
+            const el = allItems[i];
+            const { text, tags, bucket, journal, yearStr } = getCachedMeta(el);
             const okQ = !q || text.includes(q);
             const okB = !activeBucket || bucket === activeBucket;
             const okJ = !activeJournal || journal === activeJournal;
             const okY = !activeYear || yearStr === activeYear;
             const okT = !activeTag || tags.some((t) => t.replace(/^#/, "") === activeTag);
-            const show = okQ && okB && okJ && okY && okT;
-            el.hidden = !show;
-            if (show) visible += 1;
-          });
+            if (okQ && okB && okJ && okY && okT) {
+              matched.push(el);
+            }
+          }
 
-          if (items.length && (cardsWrap || tbody)) {
-            const parent = cardsWrap || tbody;
-            const hasGroups = tbody && tbody.querySelector(".bases-table-group-header");
+          if (sortMode !== "default") {
+            matched.sort((a, b) => {
+              const ma = getCachedMeta(a);
+              const mb = getCachedMeta(b);
+              if (sortMode === "az") return ma.title.localeCompare(mb.title, "zh-CN");
+              if (sortMode === "za") return mb.title.localeCompare(ma.title, "zh-CN");
+              if (sortMode === "links") return mb.links - ma.links || ma.title.localeCompare(mb.title, "zh-CN");
+              if (sortMode === "year-desc") return mb.year - ma.year || mb.links - ma.links || ma.title.localeCompare(mb.title, "zh-CN");
+              return 0;
+            });
+          } else {
+            matched.sort((a, b) => Number(a.dataset.origIdx) - Number(b.dataset.origIdx));
+          }
+
+          if (primaryCardsWrap) {
+            currentMatched = matched;
+            renderedCount = 0;
+            primaryCardsWrap.replaceChildren();
+            appendNextBatch();
+          } else if (primaryTbody) {
+            const matchedSet = new Set(matched);
+            allItems.forEach((el) => {
+              el.hidden = !matchedSet.has(el);
+            });
+            const hasGroups = primaryTbody.querySelector(".bases-table-group-header");
             if (!hasGroups) {
-              const sorted = items.slice().sort((a, b) => {
-                if (sortMode === "default") return Number(a.dataset.origIdx) - Number(b.dataset.origIdx);
-                const ma = itemMeta(a);
-                const mb = itemMeta(b);
-                if (sortMode === "az") return ma.title.localeCompare(mb.title, "zh-CN");
-                if (sortMode === "za") return mb.title.localeCompare(ma.title, "zh-CN");
-                if (sortMode === "links") return mb.links - ma.links || ma.title.localeCompare(mb.title, "zh-CN");
-                if (sortMode === "year-desc") return mb.year - ma.year || mb.links - ma.links || ma.title.localeCompare(mb.title, "zh-CN");
-                return 0;
-              });
-              sorted.forEach((el) => parent.appendChild(el));
+              const frag = document.createDocumentFragment();
+              matched.forEach((el) => frag.appendChild(el));
+              primaryTbody.appendChild(frag);
             }
           }
 
           if (countEl) {
-            countEl.textContent = items.length
-              ? (visible === items.length ? items.length + " 条" : visible + " / " + items.length + " 条")
+            countEl.textContent = allItems.length
+              ? (matched.length === allItems.length ? allItems.length + " 条" : matched.length + " / " + allItems.length + " 条")
               : "";
           }
         }
 
+        let searchTimer = 0;
         searchInput.addEventListener("input", () => {
-          applyBasesFilter();
-          if (!indexData && searchInput.value.trim()) {
-            loadContentIndex().then((data) => {
-              indexData = data || {};
-              applyBasesFilter();
-            });
-          }
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(() => {
+            applyBasesFilter();
+            if (!indexData && searchInput.value.trim()) {
+              loadContentIndex().then((data) => {
+                indexData = data || {};
+                metaCache = new WeakMap();
+                applyBasesFilter();
+              });
+            }
+          }, 140);
         });
         sortSel.addEventListener("change", applyBasesFilter);
         resetBtn.addEventListener("click", () => {

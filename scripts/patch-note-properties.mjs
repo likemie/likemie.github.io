@@ -405,6 +405,25 @@ document.documentElement.setAttribute("saved-theme", currentTheme);`,
     find: `function Y(){f();var _=++t,w=u();c(w);for(var A=document.querySelectorAll(".graph-container"),g=0;g<A.length;g++)(function(K){D(K,w,_).then(function(S){_===t&&d.push(S)}).catch(function(S){console.error("[Graph] Local render error:",S)})})(A[g])}`,
     replace: `function Y(){f();var _=++t,w=u();c(w);for(var A=document.querySelectorAll(".graph-container"),g=0;g<A.length;g++)(function(K){if(K.offsetParent===null)return;var m=function(){_===t&&D(K,w,_).then(function(S){_===t&&d.push(S)}).catch(function(S){console.error("[Graph] Local render error:",S)})};if("IntersectionObserver"in window){var o=new IntersectionObserver(function(es){for(var j=0;j<es.length;j++)if(es[j].isIntersecting){o.disconnect(),m();break}},{rootMargin:"200px 0px"});o.observe(K),d.push(function(){o.disconnect()})}else m()})(A[g])}`,
   })),
+  // Emit only the primary active view on bases pages (single-row editorial filter bar handles all filtering/sorting).
+  {
+    file: ".quartz/plugins/bases-page/dist/index.js",
+    find: `  const viewPanels = views.map((view, index2) => {`,
+    replace: `  const primaryViewIdx = views.findIndex((v, i) => i >= initialIndex && resolveBasesEntries(basesData, allFiles, v, selfContext).entries.length > 0);
+  const keepIdx = primaryViewIdx >= 0 ? primaryViewIdx : initialIndex;
+  const viewPanels = [views[keepIdx]].filter(Boolean).map((view) => {
+    const index2 = initialIndex;`,
+  },
+  {
+    file: ".quartz/plugins/bases-page/dist/chunk-3MNNFWJ7.js",
+    find: `      /* @__PURE__ */ u("div", { class: "bases-view-container", children: views.map((view, index) => {`,
+    replace: `      /* @__PURE__ */ u("div", { class: "bases-view-container", children: (() => {
+        const primaryIdx = views.findIndex((v, i) => i >= initialIndex && resolveBasesEntries(basesData, props.allFiles, v, basesSelfContext).entries.length > 0);
+        const keepIdx = primaryIdx >= 0 ? primaryIdx : initialIndex;
+        return [views[keepIdx]].filter(Boolean);
+      })().map((view) => {
+        const index = initialIndex;`,
+  },
 ]
 
 function resolvePatchFile(patch) {

@@ -1849,6 +1849,8 @@ body[data-slug^="bases/"] .bases-card {
   box-shadow: 0 3px 12px rgba(43, 36, 30, 0.085) !important;
   display: flex;
   flex-direction: column;
+  content-visibility: auto;
+  contain-intrinsic-size: 280px 250px;
 }
 
 body[data-slug^="bases/"] .bases-card:hover,
@@ -2039,6 +2041,47 @@ body[data-slug="bases/persons"] .bases-card-row[data-column="person_related_star
 .ed-bases-journal {
   max-width: 240px;
   text-overflow: ellipsis;
+}
+
+.ed-bases-more {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0 8px;
+}
+
+.ed-bases-more[hidden] {
+  display: none !important;
+}
+
+.ed-bases-more-btn {
+  padding: 8px 20px;
+  border: 1px solid #cfb99d;
+  border-radius: 999px;
+  background: #fbf6ee;
+  color: #5c4e41;
+  font-family: var(--bodyFont);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.ed-bases-more-btn:hover {
+  background: #f3e4d7;
+  border-color: #a3472b;
+  color: #8f371d;
+}
+
+:root[saved-theme="dark"] .ed-bases-more-btn {
+  background: #2b251f;
+  border-color: #4a3f34;
+  color: #d6c8b8;
+}
+
+:root[saved-theme="dark"] .ed-bases-more-btn:hover {
+  background: #3a2a21;
+  border-color: #d97b5d;
+  color: #f3eadc;
 }
 
 body[data-slug^="bases/"] .bases-card-label {
