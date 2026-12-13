@@ -910,6 +910,8 @@ export default function EditorialNav() {
           years.length ? '<select class="ed-bases-select ed-bases-year" aria-label="选择年份"><option value="">全部年份</option></select>' : '',
           '  <select class="ed-bases-select ed-bases-sort" aria-label="排序方式">',
           '    <option value="default">默认排序</option>',
+          '    <option value="created-desc">最近新建</option>',
+          '    <option value="created-asc">最早新建</option>',
           '    <option value="links">连接数优先</option>',
           years.length ? '    <option value="year-desc">年份最新</option>' : '',
           '    <option value="az">标题 A–Z</option>',
@@ -1021,7 +1023,8 @@ export default function EditorialNav() {
           const links = numMatch
             ? parseInt(numMatch[0], 10)
             : (Array.isArray(entry && entry.links) ? entry.links.length : 0);
-          return { title, text, tags, bucket, journal, year: year ? Number(year) : 0, yearStr: year, links };
+          const createdTs = Number(el.dataset.created || 0) || 0;
+          return { title, text, tags, bucket, journal, year: year ? Number(year) : 0, yearStr: year, links, createdTs };
         }
 
         function buildQuickTags() {
@@ -1183,6 +1186,12 @@ export default function EditorialNav() {
               const mb = getCachedMeta(b);
               if (sortMode === "az") return ma.title.localeCompare(mb.title, "zh-CN");
               if (sortMode === "za") return mb.title.localeCompare(ma.title, "zh-CN");
+              if (sortMode === "created-desc") return mb.createdTs - ma.createdTs || ma.title.localeCompare(mb.title, "zh-CN");
+              if (sortMode === "created-asc") {
+                const ta = ma.createdTs || Number.MAX_SAFE_INTEGER;
+                const tb = mb.createdTs || Number.MAX_SAFE_INTEGER;
+                return ta - tb || ma.title.localeCompare(mb.title, "zh-CN");
+              }
               if (sortMode === "links") return mb.links - ma.links || ma.title.localeCompare(mb.title, "zh-CN");
               if (sortMode === "year-desc") return mb.year - ma.year || mb.links - ma.links || ma.title.localeCompare(mb.title, "zh-CN");
               return 0;

@@ -448,6 +448,21 @@ document.documentElement.setAttribute("saved-theme", currentTheme);`,
       })().map((view) => {
         const index = initialIndex;`,
   },
+  // Expose note creation timestamp (ms) on bases cards and table rows for client-side 最近新建/最早新建 sorting.
+  {
+    file: ".quartz/plugins/bases-page/dist/chunk-3MNNFWJ7.js",
+    find: `      return /* @__PURE__ */ u("div", { class: "bases-card", "data-slug": entry.slug, children: [`,
+    replace: `      const createdDate = entry.fileProperties?.ctime || (entry.frontmatter?.created ? new Date(entry.frontmatter.created) : null);
+      const createdAttr = createdDate && !Number.isNaN(createdDate.getTime()) ? String(createdDate.getTime()) : "";
+      return /* @__PURE__ */ u("div", { class: "bases-card", "data-slug": entry.slug, "data-created": createdAttr, children: [`,
+  },
+  {
+    file: ".quartz/plugins/bases-page/dist/chunk-3MNNFWJ7.js",
+    find: `  return /* @__PURE__ */ u("tr", { children: columns.map((column) => {`,
+    replace: `  const createdDate = entry.fileProperties?.ctime || (entry.frontmatter?.created ? new Date(entry.frontmatter.created) : null);
+  const createdAttr = createdDate && !Number.isNaN(createdDate.getTime()) ? String(createdDate.getTime()) : "";
+  return /* @__PURE__ */ u("tr", { "data-created": createdAttr, children: columns.map((column) => {`,
+  },
 ]
 
 function resolvePatchFile(patch) {
