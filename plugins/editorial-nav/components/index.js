@@ -508,11 +508,47 @@ export default function EditorialNav() {
       document.querySelectorAll(".ed-hero-glyph").forEach((box) => {
         if (box.dataset.edGlyphBound === "1") return;
         box.dataset.edGlyphBound = "1";
+        const CODE_TO_META = {
+          c: { k: "concepts", l: "概念" },
+          a: { k: "arguments", l: "论证" },
+          t: { k: "theories", l: "理论" },
+          m: { k: "methods", l: "方法" },
+          p: { k: "persons", l: "人物" },
+          f: { k: "facts", l: "事实" },
+          i: { k: "instruments", l: "量表" },
+          o: { k: "other", l: "条目" },
+        };
+        function unpackAtlas(raw) {
+          if (!raw || !Array.isArray(raw.nodes)) return raw;
+          const nodes = raw.nodes.map((entry) => {
+            if (Array.isArray(entry)) {
+              const meta = CODE_TO_META[entry[2]] || CODE_TO_META.o;
+              return { t: entry[0], h: entry[1], k: meta.k, l: meta.l, n: entry[3] || 0 };
+            }
+            return entry;
+          });
+          return { nodes, shapes: raw.shapes || {}, stats: raw.stats || {} };
+        }
+
+        let atlas = null;
         let pool = [];
         try {
-          pool = JSON.parse(box.dataset.glyphPool || "[]");
+          if (box.dataset.glyphAtlas) {
+            atlas = unpackAtlas(JSON.parse(box.dataset.glyphAtlas));
+          }
         } catch (_) {}
-        if (!pool.length) return;
+        try {
+          if (!atlas && box.dataset.glyphPool) {
+            pool = JSON.parse(box.dataset.glyphPool || "[]");
+          }
+        } catch (_) {}
+        let nodesTable = atlas && Array.isArray(atlas.nodes) ? atlas.nodes : pool;
+        if (!nodesTable.length) return;
+
+        let availableShapes = atlas && atlas.shapes
+          ? SHAPES.filter((s) => Array.isArray(atlas.shapes[s.name]) && atlas.shapes[s.name].length > 0)
+          : SHAPES;
+        if (!availableShapes.length) return;
 
         const stage = box.querySelector("[data-glyph-stage]");
         const labelEl = box.querySelector("[data-glyph-label]");
@@ -521,9 +557,44 @@ export default function EditorialNav() {
         if (!stage) return;
 
         let lastShapeIdx = -1;
+        const sampleCursor = new Map();
+        const defaultCaption = atlas
+          ? "真实链接子图 · 每条连线均为知识库真实引用 · 悬停亮起邻接"
+          : "每个断点都是一个真实条目 · 悬停亮起连线 · 点击直达";
+
+        const glyphSrc = box.dataset.glyphSrc || "";
+        let fullAtlasLoaded = false;
+        function loadFullAtlas() {
+          if (!glyphSrc || fullAtlasLoaded) return;
+          fullAtlasLoaded = true;
+          if (!window.__glyphAtlasPromise) {
+            window.__glyphAtlasPromise = fetch(glyphSrc)
+              .then((r) => (r.ok ? r.json() : null))
+              .then((data) => (data ? unpackAtlas(data) : null))
+              .catch(() => null);
+          }
+          window.__glyphAtlasPromise.then((full) => {
+            if (!full || !Array.isArray(full.nodes) || !full.nodes.length) return;
+            atlas = full;
+            nodesTable = full.nodes;
+            const nextShapes = SHAPES.filter(
+              (s) => Array.isArray(full.shapes[s.name]) && full.shapes[s.name].length > 0,
+            );
+            if (nextShapes.length) availableShapes = nextShapes;
+            sampleCursor.clear();
+            box.dataset.glyphFullLoaded = String(full.stats?.totalSamples || 0);
+          });
+        }
+        if (glyphSrc) {
+          if ("requestIdleCallback" in window) {
+            window.requestIdleCallback(() => loadFullAtlas(), { timeout: 2500 });
+          } else {
+            window.setTimeout(() => loadFullAtlas(), 1200);
+          }
+        }
 
         function pickRandomNotes(count) {
-          const copy = pool.slice();
+          const copy = nodesTable.slice();
           for (let i = copy.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
             const tmp = copy[i];
@@ -533,17 +604,28 @@ export default function EditorialNav() {
           return copy.slice(0, count);
         }
 
+        function pickRealSubgraph(shape) {
+          if (atlas && atlas.shapes && Array.isArray(atlas.shapes[shape.name]) && atlas.shapes[shape.name].length) {
+            const list = atlas.shapes[shape.name];
+            const prev = sampleCursor.has(shape.name) ? sampleCursor.get(shape.name) : Math.floor(Math.random() * list.length);
+            const next = (prev + 1) % list.length;
+            sampleCursor.set(shape.name, next);
+            return list[next].map((idx) => atlas.nodes[idx]);
+          }
+          return pickRandomNotes(shape.pts.length);
+        }
+
         function shortTitle(text) {
           const clean = String(text || "").trim();
           return clean.length > 22 ? clean.slice(0, 21) + "…" : clean;
         }
 
         function renderShape(shapeIdx) {
-          const shape = SHAPES[shapeIdx];
+          const shape = availableShapes[shapeIdx];
           lastShapeIdx = shapeIdx;
-          const notes = pickRandomNotes(shape.pts.length);
+          const notes = pickRealSubgraph(shape);
           if (labelEl) labelEl.textContent = "SHAPE · " + shape.name;
-          if (captionEl) captionEl.textContent = "每个断点都是一个真实条目 · 悬停亮起连线 · 点击直达";
+          if (captionEl) captionEl.textContent = defaultCaption;
 
           const svgNS = "http://www.w3.org/2000/svg";
           const svg = document.createElementNS(svgNS, "svg");
@@ -569,7 +651,7 @@ export default function EditorialNav() {
           nodesWrap.className = "ed-glyph-nodes";
 
           shape.pts.forEach(([x, y, pos], idx) => {
-            const note = notes[idx] || pool[idx % pool.length];
+            const note = notes[idx] || nodesTable[idx % nodesTable.length];
             const safePos = (pos === "left" && x <= 32) ? "top" : (pos === "right" && x >= 68) ? "top" : pos;
             const link = document.createElement("a");
             link.href = note.h;
@@ -593,12 +675,12 @@ export default function EditorialNav() {
                 el.classList.toggle("lit", hit);
               });
               if (captionEl) {
-                captionEl.textContent = "「" + note.l + "」" + note.t + " · " + note.n + " 条链接";
+                captionEl.textContent = "「" + note.l + "」" + note.t + " · 全库 " + note.n + " 条真实链接";
               }
             });
             link.addEventListener("mouseleave", () => {
               edgeEls.forEach((el) => el.classList.remove("lit"));
-              if (captionEl) captionEl.textContent = "每个断点都是一个真实条目 · 悬停亮起连线 · 点击直达";
+              if (captionEl) captionEl.textContent = defaultCaption;
             });
             nodesWrap.appendChild(link);
           });
@@ -607,12 +689,17 @@ export default function EditorialNav() {
         }
 
         function nextRandom() {
-          let next = Math.floor(Math.random() * SHAPES.length);
-          if (next === lastShapeIdx) next = (next + 1) % SHAPES.length;
+          let next = Math.floor(Math.random() * availableShapes.length);
+          if (next === lastShapeIdx) next = (next + 1) % availableShapes.length;
           renderShape(next);
         }
 
-        if (nextBtn) nextBtn.addEventListener("click", nextRandom);
+        if (nextBtn) {
+          nextBtn.addEventListener("click", () => {
+            loadFullAtlas();
+            nextRandom();
+          });
+        }
         nextRandom();
       });
     }

@@ -1,3 +1,5 @@
+import fs from "node:fs"
+import path from "node:path"
 import { h } from "preact"
 import { curriculumTopic, renderCurriculumPage, curriculumCss } from "./curriculum.js"
 import { renderAssessmentTopicPage, assessmentScript, assessmentCss } from "./assessment.js"
@@ -6,6 +8,7 @@ import { methodsFlowPool } from "./methods-flow-pools.js"
 import { renderMethodsPanorama, methodsPanoramaScript, methodsPanoramaCss } from "./methods-panorama.js"
 import { renderComparativePanorama, comparativePanoramaScript, comparativePanoramaCss } from "./comparative-panorama.js"
 import { renderEvidenceTopicPage, evidenceScript, evidenceCss } from "./evidence.js"
+import { buildGlyphAtlas, packGlyphAtlas } from "./glyph-subgraph.js"
 
 const defaultOptions = {
   recentLimit: 12,
@@ -1851,7 +1854,7 @@ function renderTransition(index, label) {
 function KnowledgeHome(userOpts = {}) {
   const opts = { ...defaultOptions, ...userOpts }
 
-  const Component = ({ cfg, fileData, allFiles, displayClass }) => {
+  const Component = ({ cfg, fileData, allFiles, displayClass, ctx }) => {
     const currentRouteKey = exploreRouteKey(fileData.slug)
     const isResearchMap = fileData.slug === "wiki/research-map"
     if (fileData.slug !== "index" && !isExploreSlug(fileData.slug) && !currentRouteKey && !isResearchMap) return null
@@ -2177,37 +2180,33 @@ function KnowledgeHome(userOpts = {}) {
             if (s.startsWith("wiki/instruments/")) return { key: "instruments", label: "量表" }
             return { key: "other", label: sectionFor(page) || "条目" }
           }
-          const pool = [...pages]
-            .filter((p) => {
-              const s = String(p?.slug || "")
-              return (
-                s.startsWith("wiki/concepts/") ||
-                s.startsWith("wiki/arguments/") ||
-                s.startsWith("wiki/theories/") ||
-                s.startsWith("wiki/methods/") ||
-                s.startsWith("wiki/persons/") ||
-                s.startsWith("wiki/facts/")
-              )
-            })
-            .sort((a, b) => linksFor(b) - linksFor(a))
-            .slice(0, 60)
-            .map((p) => {
-              const meta = typeOf(p)
-              return {
-                t: titleFor(p),
-                h: hrefFor(p),
-                k: meta.key,
-                l: meta.label,
-                n: linksFor(p),
-              }
-            })
-          if (pool.length < 3) return null
+          const atlas = buildGlyphAtlas(
+            pages,
+            { outgoingSlugs, titleFor, hrefFor, typeOf },
+            { samplesPerShape: 100 },
+          )
+          if (!atlas.nodes.length || !atlas.shapes.length) return null
+          const fullAtlas = packGlyphAtlas(atlas)
+          const seedAtlas = packGlyphAtlas(atlas, 3)
+          let glyphSrc = ""
+          try {
+            const outDir = ctx?.argv?.output || "public"
+            const staticDir = path.join(outDir, "static")
+            fs.mkdirSync(staticDir, { recursive: true })
+            fs.writeFileSync(
+              path.join(staticDir, "glyph-atlas.json"),
+              JSON.stringify(fullAtlas),
+              "utf8",
+            )
+            glyphSrc = "/static/glyph-atlas.json"
+          } catch (_) {}
           return h(
             "div",
             {
               class: "ed-hero-glyph",
               "aria-label": "几何词条星图",
-              "data-glyph-pool": JSON.stringify(pool),
+              "data-glyph-atlas": JSON.stringify(seedAtlas),
+              ...(glyphSrc ? { "data-glyph-src": glyphSrc } : {}),
             },
             h(
               "div",
