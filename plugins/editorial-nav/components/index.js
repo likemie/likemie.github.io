@@ -1078,6 +1078,9 @@ export default function EditorialNav() {
           views.forEach((v) => {
             if (v !== primaryView) v.remove();
           });
+          page.querySelectorAll(".bases-view-tabs").forEach((el) => el.remove());
+          page.dataset.initialView = "0";
+          primaryView.dataset.viewIndex = "0";
           primaryView.classList.add("is-active");
         }
 

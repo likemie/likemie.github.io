@@ -406,6 +406,14 @@ document.documentElement.setAttribute("saved-theme", currentTheme);`,
     replace: `function Y(){f();var _=++t,w=u();c(w);for(var A=document.querySelectorAll(".graph-container"),g=0;g<A.length;g++)(function(K){if(K.offsetParent===null)return;var m=function(){_===t&&D(K,w,_).then(function(S){_===t&&d.push(S)}).catch(function(S){console.error("[Graph] Local render error:",S)})};if("IntersectionObserver"in window){var o=new IntersectionObserver(function(es){for(var j=0;j<es.length;j++)if(es[j].isIntersecting){o.disconnect(),m();break}},{rootMargin:"200px 0px"});o.observe(K),d.push(function(){o.disconnect()})}else m()})(A[g])}`,
   })),
   // Emit only the primary active view (preferring cards) on bases pages (single-row editorial filter bar handles all filtering/sorting).
+  // Also omit redundant .bases-view-tabs on inline bases so bases.inline.ts never deactivates non-zero initialIndex views.
+  {
+    file: ".quartz/plugins/bases-page/dist/index.js",
+    find: `  const selectorHtml = K(
+    k(S, null, ViewSelector({ views, activeIndex: initialIndex, locale }))
+  );`,
+    replace: `  const selectorHtml = "";`,
+  },
   {
     file: ".quartz/plugins/bases-page/dist/index.js",
     find: `  const viewPanels = views.map((view, index2) => {`,
