@@ -1223,7 +1223,7 @@ article table tr:last-child td {
 
 @media (min-width: 960px) {
   body.ed-split-open .page > #quartz-body > .center {
-    width: calc(67vw - var(--ed-gutter) - 28px) !important;
+    width: calc(60vw - var(--ed-gutter) - 28px) !important;
     max-width: none !important;
     margin-left: var(--ed-gutter) !important;
     margin-right: auto !important;
@@ -1240,7 +1240,7 @@ article table tr:last-child td {
   top: 16px;
   right: var(--ed-gutter);
   bottom: 16px;
-  width: calc(33vw - var(--ed-gutter));
+  width: calc(40vw - var(--ed-gutter));
   min-width: 320px;
   display: flex;
   flex-direction: column;
