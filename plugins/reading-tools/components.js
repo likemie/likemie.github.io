@@ -71,9 +71,8 @@ function noteList(notes, slug) {
   return h(
     "ul",
     { class: "reading-tools-list" },
-    notes.map((note) => {
-      const date = note.created ? new Date(note.created).toISOString().slice(0, 10) : null
-      return h(
+    notes.map((note) =>
+      h(
         "li",
         { key: note.slug },
         h(
@@ -83,11 +82,11 @@ function noteList(notes, slug) {
             href: resolveRelative(slug, note.slug),
             "data-no-popover": "true",
           },
-          h("span", null, note.title),
-          date && h("time", { dateTime: date }, date),
+          h("span", { class: "reading-tools-item-title" }, note.title),
+          h("span", { class: "reading-tools-item-arrow", "aria-hidden": "true" }, "↗"),
         ),
-      )
-    }),
+      ),
+    ),
   )
 }
 
@@ -133,13 +132,20 @@ function renderTool({ id, label, title, body, count }) {
         key: id,
         id: panelId,
         class: "reading-tools-panel",
+        "data-tool-id": id,
         popover: "auto",
         "aria-labelledby": titleId,
       },
       h(
         "div",
         { class: "reading-tools-panel-heading" },
-        h("h2", { id: titleId }, title),
+        h(
+          "div",
+          { class: "reading-tools-panel-title-wrap" },
+          h("span", { class: "reading-tools-panel-dot", "aria-hidden": "true" }),
+          h("h2", { id: titleId }, title),
+          count !== undefined && h("span", { class: "reading-tools-panel-badge" }, count),
+        ),
         h(
           "button",
           {
