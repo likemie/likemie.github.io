@@ -5180,7 +5180,7 @@ body[data-slug^="explore/"] .center > article {
   border-color: #d9d0c1;
 }
 
-.theme-dark .field-themes {
+:root[saved-theme="dark"] .field-themes {
   background: #222c2c;
   border-color: rgba(209, 224, 216, 0.18);
 }
@@ -6286,7 +6286,7 @@ body[data-slug^="explore/"] .center > article {
   --atlas-hero-border: rgba(33, 104, 95, 0.25);
 }
 
-.theme-dark .knowledge-comparative-page {
+:root[saved-theme="dark"] .knowledge-comparative-page {
   --atlas-ink: #102321;
   --atlas-ink-soft: #19322f;
   --atlas-sea: #2f6f68;
@@ -6475,26 +6475,26 @@ body[data-slug^="explore/"] .center > article {
   border-color: var(--atlas-panel-accent);
 }
 
-.theme-dark .knowledge-comparative-hero-copy .knowledge-explore-kicker,
-.theme-dark .knowledge-comparative-compass span,
-.theme-dark .knowledge-comparative-handbook > span {
+:root[saved-theme="dark"] .knowledge-comparative-hero-copy .knowledge-explore-kicker,
+:root[saved-theme="dark"] .knowledge-comparative-compass span,
+:root[saved-theme="dark"] .knowledge-comparative-handbook > span {
   color: #a9d7ce;
 }
 
-.theme-dark .knowledge-comparative-hero-copy h1,
-.theme-dark .knowledge-comparative-compass a,
-.theme-dark .knowledge-comparative-handbook h3,
-.theme-dark .field-overview > header h3,
-.theme-dark .knowledge-comparative-overview-list section strong,
-.theme-dark .knowledge-comparative-methodologies .knowledge-comparative-section-head h2,
-.theme-dark .knowledge-comparative-method h3 a {
+:root[saved-theme="dark"] .knowledge-comparative-hero-copy h1,
+:root[saved-theme="dark"] .knowledge-comparative-compass a,
+:root[saved-theme="dark"] .knowledge-comparative-handbook h3,
+:root[saved-theme="dark"] .field-overview > header h3,
+:root[saved-theme="dark"] .knowledge-comparative-overview-list section strong,
+:root[saved-theme="dark"] .knowledge-comparative-methodologies .knowledge-comparative-section-head h2,
+:root[saved-theme="dark"] .knowledge-comparative-method h3 a {
   color: #f3f1ea;
 }
 
-.theme-dark .knowledge-comparative-hero-aside span,
-.theme-dark .knowledge-comparative-overview-list > div > span,
-.theme-dark .knowledge-comparative-methodologies .knowledge-comparative-section-head > div > span,
-.theme-dark .knowledge-comparative-method > span {
+:root[saved-theme="dark"] .knowledge-comparative-hero-aside span,
+:root[saved-theme="dark"] .knowledge-comparative-overview-list > div > span,
+:root[saved-theme="dark"] .knowledge-comparative-methodologies .knowledge-comparative-section-head > div > span,
+:root[saved-theme="dark"] .knowledge-comparative-method > span {
   color: #91c5ba;
 }
 
@@ -6826,7 +6826,7 @@ body[data-slug^="explore/"] .center > article {
   --methods-panel-chip-fg: #356276;
 }
 
-.theme-dark .knowledge-methods-page {
+:root[saved-theme="dark"] .knowledge-methods-page {
   --methods-panel-bg: linear-gradient(145deg, #203744, #14232d 45%, #0f1b22);
   --methods-panel-fg: #f6f8f8;
   --methods-panel-muted: rgba(239, 246, 248, 0.66);
@@ -6907,7 +6907,7 @@ body[data-slug^="explore/"] .center > article {
   border-color: var(--methods-panel-line);
 }
 
-.theme-dark .knowledge-methods-stage-title em {
+:root[saved-theme="dark"] .knowledge-methods-stage-title em {
   border-color: rgba(224, 194, 136, 0.36);
   color: #e0c288;
 }
@@ -7367,7 +7367,7 @@ body[data-slug="index"] .center > article.popover-hint + hr {
   margin: 0 0 2.5rem;
 }
 
-.theme-dark .knowledge-home {
+:root[saved-theme="dark"] .knowledge-home {
   --home-ink: #f3efe6;
   --home-ink-soft: #d7e1dc;
   --home-muted: rgba(225, 235, 230, 0.68);

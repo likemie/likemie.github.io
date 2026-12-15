@@ -5870,3 +5870,299 @@ body[data-slug^="explore/"] .ev-latest-list > li strong {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+/* ── Dark Mode Overrides for /explore/ Editorial Pages ─────────── */
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .knowledge-methods-page {
+  --methods-signal: #e2a35a;
+  --methods-ink-deep: #f6f1e7;
+  --methods-body-deep: #e3d9cc;
+  --methods-muted-deep: #b0a394;
+  --methods-accent-deep: #d97b5d;
+  --methods-gold-deep: #d4a04a;
+  --methods-card-bg: #241f1b;
+  --methods-card-border: #3a3128;
+  --methods-hairline-deep: #362f29;
+  --methods-panel-bg: transparent;
+  --methods-panel-surface: #241f1b;
+  --methods-panel-border: #3a3128;
+  --methods-panel-muted: #b0a394;
+  --methods-panel-chip-bg: #2c2621;
+  --methods-panel-chip-border: #4a4038;
+  --methods-panel-chip-fg: #e3d9cc;
+  --methods-panel-accent-soft: rgba(217, 123, 93, 0.16);
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .knowledge-methods-spine-console,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .knowledge-methods-ethics {
+  background: #2c2621 !important;
+  border-color: #4a4038 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .knowledge-methods-stage-number span {
+  background: rgba(217, 123, 93, 0.14) !important;
+  border-color: rgba(217, 123, 93, 0.34) !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .knowledge-methods-stages > li.is-active .knowledge-methods-stage-number span {
+  color: #1c1815 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .knowledge-methods-stage-links a,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .method-tool-reading > a,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .method-tool-reading button.method-stage-shuffle {
+  background: #2c2621 !important;
+  border-color: #4a4038 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] a.method-stage-random-item {
+  background: rgba(217, 123, 93, 0.12) !important;
+  border-color: rgba(217, 123, 93, 0.38) !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .knowledge-methods-stage-links a:hover,
+:root[saved-theme="dark"] body[data-slug^="explore/"] a.method-stage-random-item:hover,
+:root[saved-theme="dark"] body[data-slug^="explore/"] button.method-stage-shuffle-icon:hover,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .method-tool-reading button.method-stage-shuffle:hover {
+  background: rgba(217, 123, 93, 0.18) !important;
+  border-color: var(--methods-accent-deep) !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .knowledge-comparative-page {
+  --comp-ink: #f6f1e7;
+  --comp-body: #e3d9cc;
+  --comp-muted: #b0a394;
+  --comp-accent: #d97b5d;
+  --comp-gold: #d4a04a;
+  --comp-card-bg: #241f1b;
+  --comp-card-deep: #2c2621;
+  --comp-border: #3a3128;
+  --comp-hairline: #362f29;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .knowledge-comparative-page button[data-comparative-journal-refresh],
+:root[saved-theme="dark"] body[data-slug^="explore/"] .knowledge-comparative-page button[data-comparative-country-refresh],
+:root[saved-theme="dark"] body[data-slug^="explore/"] .knowledge-comparative-page button[data-comparative-random-refresh] {
+  background: #2c2621 !important;
+  border-color: rgba(217, 123, 93, 0.45) !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .knowledge-comparative-page button[data-comparative-journal-refresh]:hover,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .knowledge-comparative-page button[data-comparative-country-refresh]:hover,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .knowledge-comparative-page button[data-comparative-random-refresh]:hover {
+  color: #1c1815 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .knowledge-comparative-overview-row nav a,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .knowledge-comparative-organization-tools nav a,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .knowledge-comparative-method-links a {
+  background: #2c2621 !important;
+  border-color: #4a4038 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .knowledge-comparative-overview-row nav a:hover,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .knowledge-comparative-organization-tools nav a:hover,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .knowledge-comparative-method-links a:hover {
+  background: rgba(217, 123, 93, 0.16) !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-page,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .hoa-page,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .method-map,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .comp-map {
+  --ev-ink: #f6f1e7;
+  --ev-body: #e3d9cc;
+  --ev-muted: #b0a394;
+  --ev-accent: #d97b5d;
+  --ev-gold: #d4a04a;
+  --ev-card-bg: #241f1b;
+  --ev-card-deep: #2c2621;
+  --ev-border: #3a3128;
+  --ev-hairline: #362f29;
+  --ev-lens-highlight: #2c2621;
+  --ev-lens-depth: #1c1815;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-intl-filter,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .hoa-chip {
+  background: #2c2621 !important;
+  border-color: #4a4038 !important;
+  color: var(--ev-ink) !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-intl-filter:hover,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .hoa-chip:hover {
+  border-color: var(--ev-accent) !important;
+  color: var(--ev-accent) !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-intl-filter[aria-pressed="true"] {
+  background: var(--ev-accent) !important;
+  border-color: var(--ev-accent) !important;
+  color: #1c1815 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .method-map .method-map-drawer :is(h3, h4, p) {
+  color: var(--ev-body) !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .method-map .method-map-drawer a {
+  color: var(--ev-accent) !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-concept-lead,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-case-card,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-oecd-card,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-lens-card,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-method-links a,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-case-links a {
+  border-color: #4a4038 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-page button[data-ev-draw-refresh],
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-page button[data-ev-institution-refresh],
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-page .ev-lens-pill {
+  background: #2c2621 !important;
+  border-color: #4a4038 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-page button[data-ev-draw-refresh]:hover,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-page button[data-ev-institution-refresh]:hover,
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-intl-ref:hover {
+  color: #1c1815 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] a.ev-counter {
+  background: #1f2e34 !important;
+  border-color: #3d5c68 !important;
+  color: #b7d3de !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] a.ev-counter::before {
+  color: #8ab4c4 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] a.ev-counter:hover {
+  background: #2c4752 !important;
+  border-color: #5b8291 !important;
+  color: #f6f1e7 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-mm-orbit {
+  stroke: #4a4038 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-mm-edges path {
+  stroke: #7a6855 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-mm-edges path.is-counter {
+  stroke: #5b8291 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-mm-pill {
+  fill: #2c2621 !important;
+  stroke: #4a4038 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-mm-label {
+  fill: #f6f1e7 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-mm-node.is-counter .ev-mm-pill {
+  fill: #1f2e34 !important;
+  stroke: #3d5c68 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-mm-node.is-counter .ev-mm-label {
+  fill: #b7d3de !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-mm-link:hover .ev-mm-pill {
+  fill: #d97b5d !important;
+  stroke: #d97b5d !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-mm-link:hover .ev-mm-label {
+  fill: #1c1815 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-mm-link:hover .ev-mm-node.is-counter .ev-mm-pill {
+  fill: #355967 !important;
+  stroke: #5b8291 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-mm-link:hover .ev-mm-node.is-counter .ev-mm-label {
+  fill: #f6f1e7 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-pipe-lane {
+  fill: rgba(44, 38, 33, 0.72) !important;
+  stroke: #3a3128 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-pipe-lane-title {
+  fill: #d97b5d !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-edge-label {
+  fill: #d6c8b8 !important;
+  stroke: #241f1b !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-edge-label.is-counter {
+  fill: #98c1d1 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-intl-sublane {
+  fill: rgba(44, 38, 33, 0.65) !important;
+  stroke: #3a3128 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-intl-sublane-title {
+  fill: #b0a394 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-mm-node.is-alliance .ev-mm-pill {
+  fill: #33251d !important;
+  stroke: #d97b5d !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-mm-node.is-alliance .ev-mm-label {
+  fill: #f3c4b3 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-mm-link:hover .ev-mm-node.is-alliance .ev-mm-pill {
+  fill: #d97b5d !important;
+  stroke: #d97b5d !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-mm-link:hover .ev-mm-node.is-alliance .ev-mm-label {
+  fill: #1c1815 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-intl-edges path.is-bridge {
+  stroke: #d97b5d !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-intl-swatch.is-alliance::before {
+  background: #33251d !important;
+  border-color: #d97b5d !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-intl-swatch.is-counter::before {
+  background: #1f2e34 !important;
+  border-color: #3d5c68 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-intl-inspector {
+  background: #2c2621 !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-intl-inspector-badge {
+  background: rgba(217, 123, 93, 0.16) !important;
+}
+
+:root[saved-theme="dark"] body[data-slug^="explore/"] .ev-intl-ref {
+  background: rgba(217, 123, 93, 0.14) !important;
+}
