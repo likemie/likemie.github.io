@@ -402,3 +402,145 @@
   > td:first-child {
   padding-left: 2.5rem !important;
 }
+
+/* Keep the repeated chapter tables on the same grid in the research methods overview. */
+body[data-slug$="/argument_qimei_2015_educationalresearchmethods"] #quartz-body article {
+  .callout:is(
+    [data-callout="seq-table"],
+    [data-callout="contrast-table"],
+    [data-callout="ref-table"]
+  ) {
+    > .callout-title .callout-title-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.3rem 0.62rem;
+    }
+
+    > .callout-content > .table-container {
+      container-type: inline-size;
+
+      > table {
+        padding: 0;
+
+        :is(th, td) {
+          box-sizing: border-box;
+          font-size: inherit !important;
+          vertical-align: top;
+          min-width: 0 !important;
+        }
+      }
+    }
+  }
+
+  .callout[data-callout="ref-table"]
+    > .callout-content
+    > .table-container
+    > table:has(th:nth-child(3)) {
+    min-width: 30em !important;
+
+    :is(th, td):first-child {
+      min-width: 6em !important;
+    }
+  }
+
+  .callout[data-callout="contrast-table"] > .callout-content > .table-container > table {
+    table-layout: fixed !important;
+    @container (max-width: 26rem) {
+      :is(th, td) {
+        padding-inline: 0.35rem !important;
+      }
+    }
+
+    th:first-child {
+      width: clamp(4.9em, 20cqi, 7.5em) !important;
+    }
+
+    &:has(th:nth-child(4)) {
+      min-width: 35em !important;
+    }
+    &:has(th:nth-child(5)) {
+      min-width: 45em !important;
+    }
+  }
+
+  .callout[data-callout="seq-table"] > .callout-content > .table-container > table {
+    --label-inset: 2.6rem;
+    --row-inset: 0.65rem;
+
+    :is(th, td) {
+      padding-block: var(--row-inset) !important;
+      line-height: 1.65;
+
+      &:first-child {
+        padding-left: var(--label-inset) !important;
+      }
+    }
+
+    th:first-child::before {
+      content: none;
+    }
+
+    td:first-child::before {
+      box-sizing: border-box;
+      /* Center the badge on line one even when the description wraps. */
+      top: calc(var(--row-inset) + 0.825em);
+      left: 0.7rem;
+      width: 1.45em;
+      height: 1.45em;
+      font-size: inherit;
+      font-weight: 600;
+      border-width: 1px;
+    }
+
+    td:first-child > a.internal {
+      padding-inline: 0 !important;
+    }
+
+    &:has(th:nth-child(3)) {
+      min-width: 35em !important;
+      th:first-child {
+        width: 32% !important;
+      }
+    }
+    &:has(th:nth-child(4)) {
+      min-width: 43em !important;
+    }
+
+    &:has(th:nth-child(2):last-child) {
+      table-layout: fixed !important;
+
+      th:first-child {
+        width: clamp(16em, 27cqi, 19em) !important;
+      }
+
+      /* Show each term above its definition in a narrow reading pane. */
+      @container (max-width: 34rem) {
+        &,
+        tbody,
+        tr,
+        td {
+          display: block;
+        }
+
+        thead {
+          position: absolute;
+          clip-path: inset(50%);
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+        }
+
+        td:first-child {
+          padding-bottom: 0.2rem !important;
+          border-bottom: 0;
+        }
+
+        td:last-child {
+          padding-top: 0 !important;
+          padding-left: var(--label-inset) !important;
+        }
+      }
+    }
+  }
+}
