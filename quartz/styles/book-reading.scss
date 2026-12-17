@@ -501,7 +501,7 @@ html:has(> body[data-slug$="/argument_qimei_2015_educationalresearchmethods"]) {
   }
   > h4 { font-size: 1.12rem; color: var(--book-link); }
 
-  a.internal:not([role=anchor]) {
+  a.internal:not([role=anchor]):not(:where(#book-overview *)) {
     color: var(--book-link) !important;
     background: transparent !important;
     border: 0 !important;
@@ -519,7 +519,7 @@ html:has(> body[data-slug$="/argument_qimei_2015_educationalresearchmethods"]) {
 
   // Let headings separate blocks. Avoid wrapping individual tables and
   // source excerpts in a second layer of panels from the vault theme.
-  .callout:is(.seq-table,.contrast-table,.ref-table,.textbook-overview,.knowledge-map,.citation-card,.example,.proc,.step,.feature,.def,.warning) {
+  .callout:is(.seq-table,.contrast-table,.ref-table,.knowledge-map,.citation-card,.example,.proc,.step,.feature,.def,.warning) {
     --ac-accent: var(--book-link) !important;
     --ac-ink: var(--book-ink) !important;
     --ac-tint: var(--book-tint);
@@ -604,7 +604,8 @@ html:has(> body[data-slug$="/argument_qimei_2015_educationalresearchmethods"]) {
   > .callout:is(.knowledge-map,.example) {
     > .callout-content p { margin: 0 !important; }
     img { display: block; width: 100%; height: auto; margin: 0; }
-    &.knowledge-map img { aspect-ratio: auto 3/2; }
+    // Offscreen maps must resize before a chapter jump after a viewport change.
+    &.knowledge-map img { aspect-ratio: auto 3/2; content-visibility: visible; }
     &#book-map img { aspect-ratio: auto 1619/972; }
   }
   > .callout:is(.citation-card,.warning,.def) {
@@ -633,92 +634,63 @@ html:has(> body[data-slug$="/argument_qimei_2015_educationalresearchmethods"]) {
     li { font-size: 1rem; line-height: 1.8; }
   }
 
+  // Inherit the textbook contents layout, spine, icon and linked tags from the vault.
   #book-overview {
+    --tb-accent: #885527;
+    --tb-ink: #683e18;
+    --tb-soft: color-mix(in srgb, var(--tb-accent) 42%, var(--book-paper));
+    --ac-hair-soft: color-mix(in srgb, var(--tb-accent) 27%, var(--book-paper));
+    --ac-paper: #fcf9f2;
+    --text-normal: var(--book-ink);
     margin-top: 1.4rem !important;
-    > .callout-title .callout-title-inner { font-size: 1.5rem !important; }
+    padding: clamp(.9rem, 2.1vw, 1.4rem) !important;
+
+    > .callout-title .callout-title-inner {
+      font-size: 1.3rem !important;
+      &::after { opacity: .9; }
+      @container (min-width: 13rem) and (max-width: 260px) {
+        padding-right: 3rem !important;
+        &::after { display: block !important; }
+      }
+    }
     table { padding: 0; }
-    tr { grid-template-columns: minmax(0,1fr) minmax(11rem,25%) !important; column-gap: 2rem; }
-    thead { display: none !important; }
-    tbody tr {
-      grid-template-areas: "ch rel" "sum rel" !important;
-      border-bottom: none;
-      border-top: 1px solid var(--book-line);
-      border-radius: 0;
-      padding: 1.4rem 0;
-      animation: none;
-      &::before, &::after { content: none; }
-      &:hover { background: none !important; }
-    }
-    tbody td:first-child {
-      font: bold 1.23rem/1.6 var(--book-serif) !important;
-      color: var(--book-ink) !important;
-      a.internal { color: inherit !important; }
-      @container (max-width: 23rem) { font-size: 1.08rem !important; }
-    }
+    thead th { font-size: .8rem !important; opacity: 1; }
+    thead th:first-child { justify-self: center; }
+    tbody tr { border-radius: 0; border-bottom: 0; }
+    tbody tr::before { opacity: 1; }
+    tbody td:first-child { font-size: 1.12rem !important; }
     .chapter-jump {
       display: inline-block;
-      font: 600 .88rem/1.65 var(--bodyFont);
-      color: var(--book-rust);
-      margin-right: .9rem;
+      margin-right: .55rem;
+      font: 600 .92rem/1.6 var(--bodyFont);
+      color: var(--tb-ink);
       &::after { content: " ↓"; }
-      &:hover { text-decoration: underline; text-underline-offset: .22em; }
+      &:hover, &:focus-visible { text-decoration: underline; text-underline-offset: .22em; }
     }
     tbody td:nth-child(2) {
-      font: 400 1rem/1.82 var(--bodyFont) !important;
+      font-size: .98rem !important;
       color: var(--book-text) !important;
-      a.internal { font-weight: 500 !important; }
     }
-    tbody td:nth-child(3) {
-      padding: .3rem 0 0 !important;
-      border: 0 !important;
-      display: block !important;
-      font: 400 .875rem/1.85 var(--bodyFont) !important;
-      color: var(--book-muted) !important;
-      &::before {
-        content: "关联条目";
-        display: block;
-        margin-bottom: .5rem;
-        font-size: .78rem;
-        letter-spacing: .08em;
-      }
-      a.internal {
-        display: inline !important;
-        font: inherit !important;
-        border-radius: 0 !important;
-      }
+    .book-separator { display: none; }
+    tbody td:nth-child(3) a.internal {
+      font-size: .84rem !important;
+      box-sizing: border-box;
+      overflow-wrap: anywhere;
     }
-    @container (min-width: 43.01rem) {
-      > .callout-title::after {
-        display: block !important;
-        position: static;
-        content: "关联条目" !important;
-        width: 25%;
-        height: auto;
-        align-self: center;
-        font: 500 .9rem/1.6 var(--bodyFont);
-        color: var(--book-muted);
-        background: none;
-        opacity: 1;
-        transform: none !important;
-      }
-      tbody td:nth-child(3)::before { display: none; }
-      tbody td:nth-child(3):has(a) {
-        .book-separator { display: none; }
-        a.internal {
-          display: block !important;
-          font: 450 .91rem/1.85 var(--bodyFont) !important;
-          text-decoration: none !important;
-          &:hover { text-decoration: underline !important; }
-        }
-      }
-    }
-    @container (max-width: 43rem) {
+    @container (max-width: 26rem) {
       tbody tr {
-        grid-template-areas: "ch" "sum" "rel" !important;
-        grid-template-columns: minmax(0,1fr) !important;
+        grid-template-columns: 2rem minmax(0, 1fr) !important;
+        column-gap: .65rem;
+        padding-inline: 0;
       }
-      tbody td:nth-child(3)::before { display: inline; margin-right: .5rem; }
+      tbody tr::after { left: 1rem; }
     }
+  }
+
+  :root[saved-theme="dark"] & #book-overview {
+    --tb-accent: #e5b776;
+    --tb-ink: #ffdaa4;
+    --ac-paper: #1e2c29;
   }
 }
 
