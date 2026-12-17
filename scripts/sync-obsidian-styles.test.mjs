@@ -48,7 +48,7 @@ test("Obsidian table wrappers match Quartz without touching longer class names",
 import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { generateObsidianStyles } from "./sync-obsidian-styles.mjs"
+import { generateObsidianStyles, readingTableStyles } from "./sync-obsidian-styles.mjs"
 
 test("enabled companion snippets are synced in Obsidian order; disabled snippets are excluded", async () => {
   const vault = await mkdtemp(join(tmpdir(), "callout-sync-"))
@@ -86,4 +86,26 @@ test("metadata tables keep their first-child rules through the Quartz table wrap
     adaptObsidianCss(".callout > .callout-content > table:first-child td { padding: 1em }"),
     ".callout > .callout-content > :is(table:first-child, .table-container:first-child > table) td { padding: 1em }",
   )
+})
+
+test("reading tables follow the vault, respect disabling, and support pre-snippet builds", async () => {
+  const vault = await mkdtemp(join(tmpdir(), "table-sync-"))
+  const file = join(vault, ".obsidian/snippets/reading-tables.css")
+  const setEnabled = (enabledCssSnippets) =>
+    writeFile(join(vault, ".obsidian/appearance.json"), JSON.stringify({ enabledCssSnippets }))
+  try {
+    await mkdir(join(vault, ".obsidian/snippets"), { recursive: true })
+    await setEnabled([])
+    assert.equal(await readingTableStyles(vault), null)
+    await setEnabled(["reading-tables"])
+    await assert.rejects(readingTableStyles(vault), /ENOENT/)
+    await writeFile(file, ".theme-dark .table-wrapper a.internal-link { color: teal; }")
+    const css = await readingTableStyles(vault)
+    assert.match(css, /saved-theme="dark"/)
+    assert.ok(css.includes(".table-container a.internal { color: teal; }"))
+    await setEnabled([])
+    assert.match(await readingTableStyles(vault), /disabled/)
+  } finally {
+    await rm(vault, { recursive: true, force: true })
+  }
 })

@@ -331,146 +331,15 @@ html:has(> body[data-slug$="/argument_qimei_2015_educationalresearchmethods"]) {
   }
 }
 
-/* Keep the repeated chapter tables on the same grid in the research methods overview. */
+// Keep the book’s simplified titles and number gutter.
 #{$book} #quartz-body > .center > article {
-  .callout:is(
-    [data-callout="seq-table"],
-    [data-callout="contrast-table"],
-    [data-callout="ref-table"]
-  ) {
-    > .callout-title .callout-title-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.3rem 0.62rem;
-    }
-
-    > .callout-content > .table-container {
-      container-type: inline-size;
-
-      > table {
-        padding: 0;
-
-        :is(th, td) {
-          box-sizing: border-box;
-          font-size: inherit !important;
-          vertical-align: top;
-          min-width: 0 !important;
-        }
-      }
-    }
+  .callout:is(.seq-table, .contrast-table, .ref-table) > .callout-title .callout-title-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .3rem .62rem;
   }
-
-  .callout[data-callout="ref-table"]
-    > .callout-content
-    > .table-container
-    > table:has(th:nth-child(3)) {
-    min-width: 30em !important;
-
-    :is(th, td):first-child {
-      min-width: 6em !important;
-    }
-  }
-
-  .callout[data-callout="contrast-table"] > .callout-content > .table-container > table {
-    table-layout: fixed !important;
-    @container (max-width: 26rem) {
-      :is(th, td) {
-        padding-inline: 0.35rem !important;
-      }
-    }
-
-    th:first-child {
-      width: clamp(4.9em, 20cqi, 7.5em) !important;
-    }
-
-    &:has(th:nth-child(4)) {
-      min-width: 35em !important;
-    }
-    &:has(th:nth-child(5)) {
-      min-width: 45em !important;
-    }
-  }
-
-  .callout[data-callout="seq-table"] > .callout-content > .table-container > table {
-    --label-inset: 2.6rem;
-    --row-inset: 0.65rem;
-
-    :is(th, td) {
-      padding-block: var(--row-inset) !important;
-      line-height: 1.65;
-
-      &:first-child {
-        padding-left: var(--label-inset) !important;
-      }
-    }
-
-    th:first-child::before {
-      content: none;
-    }
-
-    td:first-child::before {
-      box-sizing: border-box;
-      /* Center the badge on line one even when the description wraps. */
-      top: calc(var(--row-inset) + 0.825em);
-      left: 0.7rem;
-      width: 1.45em;
-      height: 1.45em;
-      font-size: inherit;
-      font-weight: 600;
-      border-width: 1px;
-    }
-
-    td:first-child > a.internal {
-      padding-inline: 0 !important;
-    }
-
-    &:has(th:nth-child(3)) {
-      min-width: 35em !important;
-      th:first-child {
-        width: 32% !important;
-      }
-    }
-    &:has(th:nth-child(4)) {
-      min-width: 43em !important;
-    }
-
-    &:has(th:nth-child(2):last-child) {
-      table-layout: fixed !important;
-
-      th:first-child {
-        width: clamp(16em, 27cqi, 19em) !important;
-      }
-
-      /* Show each term above its definition in a narrow reading pane. */
-      @container (max-width: 34rem) {
-        &,
-        tbody,
-        tr,
-        td {
-          display: block;
-        }
-
-        thead {
-          position: absolute;
-          clip-path: inset(50%);
-          width: 1px;
-          height: 1px;
-          overflow: hidden;
-        }
-
-        td:first-child {
-          padding-bottom: 0.2rem !important;
-          border-bottom: 0;
-        }
-
-        td:last-child {
-          padding-top: 0 !important;
-          padding-left: var(--label-inset) !important;
-        }
-      }
-    }
-  }
+  .callout.seq-table th:first-child::before { content: none; }
 }
 
 #{$book} #quartz-body > .center > article > .markdown-rendered {
@@ -556,50 +425,19 @@ html:has(> body[data-slug$="/argument_qimei_2015_educationalresearchmethods"]) {
   }
 
   > .callout:is(.seq-table,.ref-table,.contrast-table) {
-    .table-container { border-block: 1px solid var(--book-line); }
+    .table-container { border-block: 1px solid var(--reading-rule); }
     table {
       border-radius: 0;
       border: 0;
-      font-size: .96rem !important;
-      :is(th,td) {
-        color: var(--book-text) !important;
-        border-color: var(--book-line) !important;
-        background: none !important;
-        overflow-wrap: anywhere !important;
-      }
+      :is(th, td) { background: none !important; }
       th {
-        color: var(--book-ink) !important;
-        background: var(--book-tint) !important;
+        background: var(--reading-tint) !important;
         font-family: var(--bodyFont);
-        font-weight: 600;
       }
-      tr:hover td { background: var(--book-tint) !important; box-shadow: none !important; }
+      tr:hover td { background: var(--reading-tint) !important; box-shadow: none !important; }
     }
-    &.seq-table td:first-child::before {
-      background: var(--book-tint);
-      color: var(--book-link);
-      border: 0;
-      font-size: .88em;
-      width: 1.6em;
-      height: 1.6em;
-      top: calc(var(--row-inset) + .9375em);
-    }
-    &.contrast-table td + td { border-left: 1px solid var(--book-line); }
-    @container (max-width: 26rem) {
-      &.contrast-table table:has(th:nth-child(3):last-child) {
-        &, thead, tbody { display: block; }
-        tr { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
-        :is(td,th):first-child {
-          grid-column: 1 / -1;
-          width: auto !important;
-          padding: .5rem .35rem .15rem !important;
-          border: 0;
-        }
-        th:first-child { position: absolute; clip-path: inset(50%); }
-        td:nth-child(2) { border-inline-start: 0; }
-      }
-    }
-    &.contrast-table td:first-child { color: var(--book-link) !important; }
+    &.seq-table td:first-child::before { border: 0; }
+    &.contrast-table td + td { border-left: 1px solid var(--reading-rule); }
   }
   > .callout:is(.knowledge-map,.example) {
     > .callout-content p { margin: 0 !important; }
@@ -634,31 +472,8 @@ html:has(> body[data-slug$="/argument_qimei_2015_educationalresearchmethods"]) {
     li { font-size: 1rem; line-height: 1.8; }
   }
 
-  // Inherit the textbook contents layout, spine, icon and linked tags from the vault.
   #book-overview {
-    --tb-accent: #885527;
-    --tb-ink: #683e18;
-    --tb-soft: color-mix(in srgb, var(--tb-accent) 42%, var(--book-paper));
-    --ac-hair-soft: color-mix(in srgb, var(--tb-accent) 27%, var(--book-paper));
-    --ac-paper: #fcf9f2;
-    --text-normal: var(--book-ink);
     margin-top: 1.4rem !important;
-    padding: clamp(.9rem, 2.1vw, 1.4rem) !important;
-
-    > .callout-title .callout-title-inner {
-      font-size: 1.3rem !important;
-      &::after { opacity: .9; }
-      @container (min-width: 13rem) and (max-width: 260px) {
-        padding-right: 3rem !important;
-        &::after { display: block !important; }
-      }
-    }
-    table { padding: 0; }
-    thead th { font-size: .8rem !important; opacity: 1; }
-    thead th:first-child { justify-self: center; }
-    tbody tr { border-radius: 0; border-bottom: 0; }
-    tbody tr::before { opacity: 1; }
-    tbody td:first-child { font-size: 1.12rem !important; }
     .chapter-jump {
       display: inline-block;
       margin-right: .55rem;
@@ -667,30 +482,7 @@ html:has(> body[data-slug$="/argument_qimei_2015_educationalresearchmethods"]) {
       &::after { content: " ↓"; }
       &:hover, &:focus-visible { text-decoration: underline; text-underline-offset: .22em; }
     }
-    tbody td:nth-child(2) {
-      font-size: .98rem !important;
-      color: var(--book-text) !important;
-    }
     .book-separator { display: none; }
-    tbody td:nth-child(3) a.internal {
-      font-size: .84rem !important;
-      box-sizing: border-box;
-      overflow-wrap: anywhere;
-    }
-    @container (max-width: 26rem) {
-      tbody tr {
-        grid-template-columns: 2rem minmax(0, 1fr) !important;
-        column-gap: .65rem;
-        padding-inline: 0;
-      }
-      tbody tr::after { left: 1rem; }
-    }
-  }
-
-  :root[saved-theme="dark"] & #book-overview {
-    --tb-accent: #e5b776;
-    --tb-ink: #ffdaa4;
-    --ac-paper: #1e2c29;
   }
 }
 

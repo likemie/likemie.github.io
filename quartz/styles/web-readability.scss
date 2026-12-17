@@ -222,3 +222,14 @@ body:where(
     }
   }
 }
+
+/* Keep long book filenames and a loading comment frame within the reading column. */
+#quartz-body > .center:has(> article .callout[data-callout="textbook-overview"]) {
+  .breadcrumb-container { flex-wrap: wrap; }
+  .breadcrumb-element, .breadcrumb-element a {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .giscus-frame { max-width: 100%; box-sizing: border-box; }
+}

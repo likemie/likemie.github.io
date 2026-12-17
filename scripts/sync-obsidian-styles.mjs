@@ -70,9 +70,32 @@ export async function generateObsidianStyles(vault) {
    Web overrides belong in quartz-callout-overrides.scss. */\n\n${blocks.join("\n\n")}`
 }
 
+// Keep a separate snapshot so older vault checkouts can use the same typography.
+// A locally disabled snippet is different from a checkout that predates it.
+export async function readingTableStyles(vault) {
+  const name = "reading-tables"
+  const appearance = JSON.parse(await readFile(resolve(vault, ".obsidian/appearance.json"), "utf8"))
+  const enabled = appearance.enabledCssSnippets.includes(name)
+  let source
+  try {
+    source = await readFile(resolve(vault, ".obsidian/snippets/reading-tables.css"), "utf8")
+  } catch (error) {
+    if (!enabled && error.code === "ENOENT") return null
+    throw error
+  }
+  if (!enabled) return "/* reading-tables disabled in Obsidian */\n"
+  return `/* Generated from .obsidian/snippets/reading-tables.css. Do not edit. */\n${adaptObsidianCss(source)}`
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const vault = resolve(process.argv[2] ?? "content")
   const css = await generateObsidianStyles(vault)
   await writeFile(new URL("../quartz/styles/argument-callouts.scss", import.meta.url), css)
+  const tables = await readingTableStyles(vault)
+  if (tables !== null) {
+    await writeFile(new URL("../quartz/styles/reading-tables.scss", import.meta.url), tables)
+  } else {
+    console.log("Using the bundled reading-tables snapshot for this vault version")
+  }
   console.log(`Synced enabled Obsidian callout snippets (${css.split("\n").length} lines)`)
 }

@@ -1,0 +1,209 @@
+/* Generated from .obsidian/snippets/reading-tables.css. Do not edit. */
+/* Shared reading styles for Obsidian and Quartz. Keep the original callouts,
+   including their icons, counters, borders, folding and table semantics. */
+:is(body, #quartz-body) .callout:is(
+  [data-callout="textbook-overview"], [data-callout="seq-table"],
+  [data-callout="contrast-table"], [data-callout="ref-table"]
+) {
+  --reading-ink: #1d3431;
+  --reading-text: #293936;
+  --reading-link: #17665f;
+  --reading-tint: #eaf1eb;
+  --reading-row-inset: .65rem;
+  --reading-rule: #d9e0d8;
+  --reading-paper: #faf9f4;
+  --reading-copper: #885527;
+  --reading-caption: #683e18;
+  --reading-panel: #fcf9f2;
+}
+:is(body, #quartz-body):where(:is([saved-theme="dark"], body:where([saved-theme="dark"] *)), :is([saved-theme="dark"], body:where([saved-theme="dark"] *)) *) .callout:is(
+  [data-callout="textbook-overview"], [data-callout="seq-table"],
+  [data-callout="contrast-table"], [data-callout="ref-table"]
+) {
+  --reading-ink: #edf2e9;
+  --reading-text: #d7e1da;
+  --reading-link: #91d7c7;
+  --reading-tint: #233a35;
+  --reading-rule: #374d46;
+  --reading-paper: #172321;
+  --reading-copper: #e5b776;
+  --reading-caption: #ffdaa4;
+  --reading-panel: #1e2c29;
+}
+
+/* The contents spine, part rows and two-column variant come from argument-callouts. */
+:is(body, #quartz-body) .callout[data-callout="textbook-overview"] {
+  --tb-accent: var(--reading-copper);
+  --tb-ink: var(--reading-caption);
+  --tb-soft: color-mix(in srgb, var(--tb-accent) 42%, var(--reading-paper));
+  --ac-hair-soft: color-mix(in srgb, var(--tb-accent) 27%, var(--reading-paper));
+  --ac-paper: var(--reading-panel);
+  --text-normal: var(--reading-ink);
+  padding: clamp(.9rem, 2.1vw, 1.4rem) !important;
+
+  & > .callout-title .callout-title-inner {
+    font-size: 1.3rem !important;
+    &::after { opacity: .9; }
+    @container (min-width: 13rem) and (max-width: 260px) {
+      padding-right: 3rem !important;
+      &::after { display: block !important; }
+    }
+  }
+  & table { padding: 0; }
+  & thead th { font-size: .8rem !important; opacity: 1; }
+  & thead th:first-child { justify-self: center; }
+  & tbody tr { border-radius: 0; border-bottom: 0; }
+  & tbody tr::before { opacity: 1; }
+  & tbody tr:not(:has(> td:nth-child(2):empty):has(> td:nth-child(3):empty)) > td:first-child {
+    font-size: 1.12rem !important;
+  }
+  & tbody td { overflow-wrap: anywhere; }
+  & tbody td:nth-child(2) {
+    font-size: .98rem !important;
+    color: var(--reading-text) !important;
+  }
+  & tbody td:nth-child(3) a.internal {
+    font-size: .84rem !important;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+  }
+  @container (max-width: 26rem) {
+    & tbody tr:has(> td:nth-child(3)):not(:has(> td:nth-child(2):empty):has(> td:nth-child(3):empty)) {
+      grid-template-columns: 2rem minmax(0, 1fr) !important;
+      column-gap: .65rem;
+      padding-inline: 0;
+      &::after { left: 1rem; }
+    }
+  }
+}
+
+:is(body, #quartz-body) .callout:is(
+  [data-callout="seq-table"], [data-callout="contrast-table"], [data-callout="ref-table"]
+) > .callout-content {
+  min-width: 0;
+  container-type: inline-size;
+
+  &:has(> table) { overflow-x: auto; }
+  & > .table-container {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  & > table, & > .table-container > table {
+    width: 100%;
+    padding: 0;
+    font-size: .96rem !important;
+    & :is(th, td) {
+      box-sizing: border-box;
+      font-size: inherit !important;
+      line-height: 1.65;
+      padding-block: var(--reading-row-inset) !important;
+      vertical-align: top;
+      white-space: normal !important;
+      overflow-wrap: anywhere !important;
+      min-width: 0 !important;
+      color: var(--reading-text) !important;
+      border-color: var(--reading-rule) !important;
+    }
+    & th {
+      font-weight: 600;
+      color: var(--reading-ink) !important;
+      background-color: var(--reading-tint) !important;
+    }
+    & td:first-child { color: var(--reading-ink) !important; }
+    & a.internal { color: var(--reading-link) !important; }
+    & a.internal:is(:hover, :focus-visible) { color: var(--reading-caption) !important; }
+  }
+}
+
+/* Keep the number aligned to the first line even when the row wraps. */
+:is(body, #quartz-body) .callout[data-callout="seq-table"] > .callout-content {
+  & > table, & > .table-container > table {
+    --label-inset: 2.6rem;
+    & :is(th, td):first-child {
+      position: relative;
+      padding-left: var(--label-inset) !important;
+    }
+    & th:first-child::before {
+      position: absolute;
+      left: .65rem;
+      width: 1.45rem;
+      text-align: center;
+      font-size: inherit;
+      color: var(--reading-link);
+    }
+    & td:first-child::before {
+      box-sizing: border-box;
+      top: calc(var(--reading-row-inset) + .825em);
+      left: .65rem;
+      width: 1.45em;
+      height: 1.45em;
+      font-size: inherit;
+      font-weight: 600;
+      color: var(--reading-link);
+      background-color: var(--reading-tint);
+      border: 1px solid color-mix(in srgb, var(--reading-link) 42%, var(--reading-tint));
+    }
+    & td:first-child > a.internal { padding-inline: 0 !important; }
+    &:has(th:nth-child(2):last-child) {
+      table-layout: fixed !important;
+      & th:first-child { width: clamp(16em, 27cqi, 19em) !important; }
+      /* Stack each term with its explanation when there is no space for two columns. */
+      @container (max-width: 34rem) {
+        &, & tbody, & tr, & td { display: block; }
+        & thead {
+          position: absolute;
+          clip-path: inset(50%);
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+        }
+        & td:first-child {
+          padding-bottom: .2rem !important;
+          border-bottom: 0;
+        }
+        & td:last-child {
+          padding-top: 0 !important;
+          padding-left: var(--label-inset) !important;
+        }
+      }
+    }
+    &:has(th:nth-child(3)) {
+      min-width: 35em !important;
+      & th:first-child { width: 32% !important; }
+    }
+    &:has(th:nth-child(4)) { min-width: 43em !important; }
+  }
+}
+
+:is(body, #quartz-body) .callout[data-callout="contrast-table"] > .callout-content {
+  & > table, & > .table-container > table {
+    table-layout: fixed !important;
+    & th:first-child { width: clamp(4.9em, 20cqi, 7.5em) !important; }
+    & td:first-child { color: var(--reading-link) !important; }
+    &:has(th:nth-child(4)) { min-width: 35em !important; }
+    &:has(th:nth-child(5)) { min-width: 45em !important; }
+    @container (max-width: 26rem) {
+      & :is(th, td) { padding-inline: .35rem !important; }
+      &:has(th:nth-child(3):last-child) {
+        &, & thead, & tbody { display: block; }
+        & tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        & :is(td, th):first-child {
+          grid-column: 1 / -1;
+          width: auto !important;
+          padding: .5rem .35rem .15rem !important;
+          border: 0;
+        }
+        & th:first-child { position: absolute; clip-path: inset(50%); }
+        & td:nth-child(2) { border-inline-start: 0; }
+      }
+    }
+  }
+}
+
+:is(body, #quartz-body) .callout[data-callout="ref-table"] > .callout-content {
+  & > table:has(th:nth-child(3)), & > .table-container > table:has(th:nth-child(3)) {
+    min-width: 30em !important;
+    & :is(th, td):first-child { min-width: 6em !important; }
+  }
+}
