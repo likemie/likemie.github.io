@@ -105,10 +105,23 @@ html:has(> body[data-slug$="/argument_qimei_2015_educationalresearchmethods"]) {
       }
       .article-title {
         grid-row: 2;
-        font: bold clamp(2rem,5.3vw,3.55rem)/1.25 var(--book-serif);
-        letter-spacing: .05em;
-        margin: .55rem 0 .85rem;
+        font: bold clamp(1.85rem, 4.2vw, 3.2rem)/1.06 Georgia, "Times New Roman", serif;
+        letter-spacing: -.035em;
+        margin: .65rem 0 .85rem;
         color: var(--book-ink);
+        overflow-wrap: anywhere;
+        max-width: 70%;
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: .22em;
+        .book-key, .book-key + span { width: 100%; }
+        .book-key {
+          font: 500 .8rem/1.5 var(--codeFont);
+          letter-spacing: normal;
+          color: var(--book-muted);
+          margin-bottom: .45rem;
+        }
+        @media (max-width: 680px) { max-width: 100%; }
       }
       .book-imprint {
         grid-row: 3;
@@ -223,7 +236,8 @@ html:has(> body[data-slug$="/argument_qimei_2015_educationalresearchmethods"]) {
   }
   .book-home {
     color: var(--book-ink);
-    font: bold 1.15rem/1.55 var(--book-serif);
+    font: bold 1.2rem/1.2 Georgia, "Times New Roman", serif;
+    text-wrap: balance;
     padding-top: 0;
     border-bottom: 1px solid var(--book-line);
     margin-bottom: .6rem;
@@ -302,7 +316,7 @@ html:has(> body[data-slug$="/argument_qimei_2015_educationalresearchmethods"]) {
     .ed-brand-meta, .book-search span { display: none; }
     .ed-nav-inner { gap: 0; }
     .ed-brand-mark { width: 1.35rem; }
-    .bookplate { align-self: start !important; margin-top: 1.2rem; }
+    .bookplate { align-self: start !important; width: 4.3rem !important; }
     @media (max-width: 359px) {
       .ed-brand-mark, .bookplate { display: none; }
       .ed-icon-btn { padding-inline: .33rem !important; }

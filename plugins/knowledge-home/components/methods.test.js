@@ -2,8 +2,33 @@ import assert from "node:assert/strict"
 import test from "node:test"
 import { render } from "preact-render-to-string"
 import { renderMethodsPanorama } from "./methods-panorama.js"
-import { methodsTopicData } from "./index.js"
+import { KnowledgeHome, methodsTopicData } from "./index.js"
 const page = (title, slug) => ({ frontmatter: { title }, slug, links: [] })
+
+test("methods books resolve by key or filename even when titles change", () => {
+  const qimei = page("New title", "wiki/arguments/books/qimei/moved")
+  qimei.frontmatter.argument_key = "Argument_QiMei_2015_EducationalResearchMethods"
+  const cohen = page(
+    "Research Methods in Education",
+    "wiki/arguments/books/cohen/argument_cohen_manion_morrison_2011_routledge",
+  )
+  const creswell = page("Argument_Creswell_2022_SAGE", "wiki/arguments/books/creswell/entry")
+  const other = page(qimei.frontmatter.argument_key, "wiki/concepts/namesake")
+  const books = [qimei, cohen, creswell]
+  const topic = methodsTopicData([other, ...books], "2026-12-17")
+  assert.deepEqual(topic.fixed.map((item) => item.page), books)
+  assert.equal(topic.fixed[0].displayTitle, "Educational Research Methods")
+})
+
+test("both roadmap links remain when the introductory book is unavailable", () => {
+  const allFiles = [
+    page("Argument_Cohen_Manion_Morrison_2011_Routledge", "wiki/arguments/books/cohen"),
+    page("Argument_Creswell_2022_SAGE", "wiki/arguments/books/creswell"),
+  ]
+  const html = render(KnowledgeHome()({ allFiles, fileData: { slug: "explore/methods" } }))
+  const roadmap = html.split('class="knowledge-methods-roadmap-head"')[1].split("</p>")[0]
+  for (const book of allFiles) assert.ok(roadmap.includes('href="/' + book.slug + '"'))
+})
 
 test("latest methods use all categorized entries and include newly added entries", () => {
   const prefixes = [

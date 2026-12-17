@@ -452,28 +452,37 @@ export function methodsTopicData(pages, todayKey) {
   const find = (title, prefix) => pageByTitle(index, title, prefix)
   const existing = (titles, prefix) => titles.map((title) => find(title, prefix)).filter(Boolean)
 
+  // Match the book entry even when its display title changes.
+  const books = pagesIn(pages, "wiki/arguments/books/")
+  const bookFor = (key) =>
+    books.find((page) => page.frontmatter?.argument_key === key) ??
+    books.find((page) => page.slug.split("/").at(-1).toLowerCase() === key.toLowerCase()) ??
+    books.find((page) => titleFor(page) === key)
+
   const fixed = [
     {
-      title: "Argument_QiMei_2015_EducationalResearchMethods",
-      displayTitle: "教育研究方法",
+      argumentKey: "Argument_QiMei_2015_EducationalResearchMethods",
+      displayTitle: "Educational Research Methods",
       role: "中文入门",
       note: "从选题、课题论证到研究报告，建立完整的教育研究流程。",
     },
     {
-      title: "Argument_Cohen_Manion_Morrison_2011_Routledge",
+      argumentKey: "Argument_Cohen_Manion_Morrison_2011_Routledge",
       displayTitle: "Research Methods in Education",
+      roadmap: true,
       role: "综合工具书",
       note: "按范式、设计、资料收集与分析方法查找具体操作路径。",
     },
     {
-      title: "Argument_Creswell_2022_SAGE",
+      argumentKey: "Argument_Creswell_2022_SAGE",
       displayTitle: "Research Design",
       subtitle: "Qualitative, Quantitative, and Mixed Methods Approaches",
+      roadmap: true,
       role: "设计框架",
       note: "比较量化、质性与混合方法，保持问题、设计和证据一致。",
     },
   ]
-    .map((item) => ({ ...item, page: find(item.title, "wiki/arguments/books/") }))
+    .map((item) => ({ ...item, page: bookFor(item.argumentKey) }))
     .filter((item) => item.page)
 
   const branch = (title, label, note, titles) => ({
@@ -1195,7 +1204,7 @@ function renderMethodsTopicPage({ pages, topicConfig, todayKey, displayClass }) 
           null,
           "沿图查看研究设计与证据之间的关系。设计、取样与分析可随研究推进调整。",
           topic.fixed
-            .slice(1)
+            .filter((item) => item.roadmap)
             .map((item) =>
               h("a", { href: hrefFor(item.page), class: "internal" }, `${item.displayTitle} ↗`),
             ),

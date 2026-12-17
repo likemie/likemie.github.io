@@ -65,6 +65,21 @@ export function installBookNavigation() {
   function connect() {
     const rail = document.querySelector("#quartz-body .book-rail")
     if (!rail) return
+    // Keep the original key intact for search and copying. Wrap at word boundaries.
+    const title = document.querySelector("#quartz-body .page-header .article-title")
+    const words = rail.querySelector(".book-home").textContent.split(" ")
+    const labelText = words.join("")
+    if (title?.textContent.endsWith("_" + labelText) && !title.children.length) {
+      const prefix = document.createElement("span")
+      prefix.className = "book-key"
+      prefix.textContent = title.textContent.slice(0, -labelText.length)
+      const parts = words.map((word) => {
+        const span = document.createElement("span")
+        span.textContent = word
+        return span
+      })
+      title.replaceChildren(prefix, ...parts)
+    }
     const label = document.querySelector(".page-header .note-properties-title")
     if (label) label.textContent = "书目信息与关联条目"
     const compact = document.querySelector(".book-compact")

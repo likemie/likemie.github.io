@@ -97,10 +97,10 @@ export function prepareBookGuide(tree, data) {
     else if (node.tagName === "h2" && text(node).trim() === "来源" && node.properties.id)
       items.push({ id: node.properties.id, title: "来源" })
   })
-  // Display metadata from this edition's citation. Keep the vault key and URL intact.
-  data.frontmatter = { ...data.frontmatter, title: "教育研究方法", lang: "zh-CN" }
+  // The book label belongs to the chapter rail, not the note title or search index.
+  data.frontmatter = { ...data.frontmatter, lang: "zh-CN" }
   data.bookGuide = {
-    title: data.frontmatter.title,
+    title: "Educational Research Methods",
     items,
     count: starts.length,
     author: "齐梅",

@@ -41,9 +41,12 @@ function fixture() {
 
 test("builds an index from maps and explicit chapter headings without losing links or deep links", () => {
   const { tree, intro, concept } = fixture()
-  const data = { slug, frontmatter: { argument_key: "key" }, toc: [{ slug: "第二章" }] }
+  const title = "Argument_QiMei_2015_EducationalResearchMethods"
+  const data = { slug, frontmatter: { title, argument_key: title }, toc: [{ slug: "第二章" }] }
   prepareBookGuide(tree, data)
-  assert.equal(data.frontmatter.argument_key, "key")
+  assert.equal(data.frontmatter.argument_key, title)
+  assert.equal(data.frontmatter.title, title)
+  assert.equal(data.bookGuide.title, "Educational Research Methods")
   assert.equal(data.frontmatter.lang, "zh-CN")
   assert.deepEqual(
     data.bookGuide.items.map((item) => item.id),
