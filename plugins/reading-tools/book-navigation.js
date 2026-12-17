@@ -95,6 +95,24 @@ export function installBookNavigation() {
           rail.scrollTop += row.top - box.top - box.height / 2
       }
     }
+    // Quartz scrolls before the SPA swap has painted. A smooth scroll still
+    // running on the previous page can shift the new section on its first paint.
+    // Re-align only a freshly targeted section, never a restored reading position.
+    const target = sections[links.findIndex((link) => link.hash === window.location.hash)]
+    if (target) {
+      const top = parseFloat(getComputedStyle(target).scrollMarginTop)
+      const aligned = () => Math.abs(target.getBoundingClientRect().top - top) < 2
+      if (aligned()) {
+        const hash = window.location.hash
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            if (target.isConnected && window.location.hash === hash && !aligned())
+              target.scrollIntoView({ behavior: "instant" })
+          }),
+        )
+      }
+    }
+
     const controller = new AbortController()
     const opts = { signal: controller.signal, passive: true }
     panel.addEventListener(
