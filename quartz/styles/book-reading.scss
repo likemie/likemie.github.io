@@ -707,3 +707,9 @@ html:has(> body[data-slug$="/argument_qimei_2015_educationalresearchmethods"]) {
     }
   }
 }
+
+// Quartz copies the page header into link previews and rewrites its IDs.
+// Keep the title there, without duplicating the full-page chapter controls.
+.popover-inner > .popover-hint > :is(.book-rail, .book-compact, .bookplate, .book-kicker, .book-imprint) {
+  display: none !important;
+}
