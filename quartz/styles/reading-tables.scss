@@ -57,7 +57,12 @@
   & tbody tr:not(:has(> td:nth-child(2):empty):has(> td:nth-child(3):empty)) > td:first-child {
     font-size: 1.12rem !important;
   }
-  & tbody td { overflow-wrap: anywhere; }
+  & tbody td { overflow-wrap: anywhere !important; }
+  /* A full-width chapter title with inline links must wrap as a sentence. */
+  & tbody tr:has(> td:nth-child(2):empty):has(> td:nth-child(3):empty) > td:first-child:has(a) {
+    display: block !important;
+    & a { overflow-wrap: anywhere !important; }
+  }
   & tbody td:nth-child(2) {
     font-size: .98rem !important;
     color: var(--reading-text) !important;
