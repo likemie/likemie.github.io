@@ -1,3 +1,4 @@
+import { prepareBookGuide } from "./book-guide.js"
 import { visit } from "unist-util-visit"
 
 export default function ReadingToolLinks() {
@@ -6,6 +7,7 @@ export default function ReadingToolLinks() {
     htmlPlugins() {
       return [
         () => (tree, file) => {
+          prepareBookGuide(tree, file.data)
           // Capture the note body after link resolution and before rendering embeds.
           const slugs = new Set()
           visit(tree, "element", (node) => {

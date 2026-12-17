@@ -87,6 +87,15 @@ export default function EditorialNav() {
           h(
             "div",
             { class: "ed-nav-actions" },
+            fileData.bookGuide && h("button", {
+              class: "ed-icon-btn book-search", type: "button", "data-ed-action": "search",
+              "aria-label": "搜索知识库",
+            }, h("svg", { width: 16, height: 16, viewBox: "0 0 20 20", fill: "none", stroke: "currentColor", "stroke-width": 1.5, "aria-hidden": "true" },
+              h("circle", { cx: 8.5, cy: 8.5, r: 6 }), h("path", { d: "M13 13l5 5" })),
+              h("span", null, "搜索")),
+            fileData.bookGuide && h("button", {
+              class: "ed-icon-btn book-site-nav", type: "button", popovertarget: "book-site-menu",
+            }, "全站导航"),
             h(
               "a",
               { href: "/wiki/research-map", class: "ed-nav-link" },
@@ -120,14 +129,14 @@ export default function EditorialNav() {
       ),
       h(
         "div",
-        { class: "ed-toolbar" },
+        { class: "ed-toolbar", ...(fileData.bookGuide && { id: "book-site-menu", popover: "auto" }) },
         h(
           "div",
           { class: "ed-filter-deck" },
           h(
             "div",
             { class: "ed-command-bar" },
-            h(
+            !fileData.bookGuide && h(
               "button",
               {
                 type: "button",

@@ -1,5 +1,6 @@
 import { resolveRelative } from "@quartz-community/utils"
-import { h } from "preact"
+import { Fragment, h } from "preact"
+import { BookNavigation, installBookNavigation } from "./book-navigation.js"
 import { installReadingTools } from "./interactions.js"
 
 const recentLimit = 20
@@ -171,7 +172,7 @@ function ReadingTools() {
       .filter(Boolean)
       .sort(newestFirst)
 
-    return h(
+    const dock = h(
       "div",
       { class: "reading-tools", role: "group", "aria-label": "阅读工具", "data-ui": "" },
       renderLinkTools(outgoing, fileData.slug),
@@ -182,9 +183,12 @@ function ReadingTools() {
         body: recent.length ? noteList(recent, fileData.slug) : h("p", null, "暂无论证。"),
       }),
     )
+    return fileData.bookGuide
+      ? h(Fragment, null, h(BookNavigation, { guide: fileData.bookGuide }), dock)
+      : dock
   }
 
-  Component.afterDOMLoaded = `(${installReadingTools.toString()})();`
+  Component.afterDOMLoaded = `(${installReadingTools.toString()})();(${installBookNavigation.toString()})();`
 
   return Component
 }
