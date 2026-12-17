@@ -402,3 +402,9 @@
   > td:first-child {
   padding-left: 2.5rem !important;
 }
+
+/* A narrow comparison pane can sit in a wide window. These lists now use
+   auto-placement, so the old named areas must not force a second column. */
+.callout:is([data-callout="method-scope"], [data-callout="policy-design"]) > .callout-content > ul {
+  grid-template-areas: none;
+}
