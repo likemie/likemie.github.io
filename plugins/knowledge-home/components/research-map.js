@@ -340,7 +340,7 @@ const entryTypes = [
     prefix: "wiki/concepts/",
     href: "/bases/concepts",
     role: "界定领域内反复出现却常被默认理解的关键词，辨析概念边界与不同文献中的用法演变。",
-    color: "#8f371d",
+    color: "var(--rm-concepts, #8f371d)",
   },
   {
     key: "arguments",
@@ -349,7 +349,7 @@ const entryTypes = [
     prefix: "wiki/arguments/",
     href: "/bases/arguments",
     role: "把单篇论文、专著章节或政策报告拆解为研究问题、理论工具、证据链、核心发现与局限。",
-    color: "#b45335",
+    color: "var(--rm-arguments, #b45335)",
   },
   {
     key: "facts",
@@ -358,7 +358,7 @@ const entryTypes = [
     prefix: "wiki/facts/",
     href: "/bases/facts",
     role: "按国家、地区与国际组织记录具体政策、改革、机构与历史事件，让抽象概念落回真实制度现场。",
-    color: "#8c560a",
+    color: "var(--rm-facts, #8c560a)",
   },
   {
     key: "persons",
@@ -367,7 +367,7 @@ const entryTypes = [
     prefix: "wiki/persons/",
     href: "/bases/persons",
     role: "记录学者、思想家与政策行动者及其学术谱系与关系网络，看见知识背后的携带者。",
-    color: "#a86b24",
+    color: "var(--rm-persons, #a86b24)",
   },
   {
     key: "theories",
@@ -376,7 +376,7 @@ const entryTypes = [
     prefix: "wiki/theories/",
     href: "/bases/theories",
     role: "梳理分析框架、内部构件与解释机制，把孤立材料组织成可比较、可反驳的研究问题。",
-    color: "#5f7f8c",
+    color: "var(--rm-theories, #5f7f8c)",
   },
   {
     key: "methods",
@@ -385,7 +385,7 @@ const entryTypes = [
     prefix: "wiki/methods/",
     href: "/bases/methods",
     role: "汇集定量、质性与混合研究设计、因果推断、综述方法与效度检验，厘清“有效”的成立条件。",
-    color: "#3d6370",
+    color: "var(--rm-methods, #3d6370)",
   },
   {
     key: "instruments",
@@ -394,7 +394,7 @@ const entryTypes = [
     prefix: "wiki/instruments/",
     href: "/bases/instruments",
     role: "集中记录测验、量表、问卷、量规与课堂观察协议，把抽象构念落到可观测的数据采集上。",
-    color: "#6b5540",
+    color: "var(--rm-instruments, #6b5540)",
   },
 ]
 
@@ -1325,6 +1325,7 @@ bindResearchMap()
 export const researchMapCss = `
 body[data-slug="wiki/research-map"] .breadcrumb-container,
 body[data-slug="wiki/research-map"] .article-title,
+body[data-slug="wiki/research-map"] .reading-tools,
 body[data-slug="wiki/research-map"] #quartz-body .center > article,
 body[data-slug="wiki/research-map"] #quartz-body .center > hr { display: none !important; }
 body[data-slug="wiki/research-map"] #quartz-body .page-header { margin: 0 !important; }
@@ -1334,7 +1335,12 @@ body[data-slug="wiki/research-map"] .rm-page {
   --ev-body: #3a2f25;
   --ev-muted: #5c4c3e;
   --ev-accent: #8f371d;
-  --ev-gold: #8c560a;
+  --rm-control: #fffdf8;
+  --rm-control-border: #cbb79d;
+  --rm-on-accent: #fffdf8;
+  --rm-counter: #e5ecef;
+  --rm-counter-border: #92aab5;
+  --rm-ocean: #f9f5ee;
   --ev-card-bg: #f3eadc;
   --ev-border: #d4c2aa;
   --ev-hairline: #dacab5;
@@ -1343,6 +1349,53 @@ body[data-slug="wiki/research-map"] .rm-page {
   gap: 2rem !important;
   color: var(--ev-ink) !important;
   padding-bottom: 1.5rem !important;
+}
+
+/* This page lives under wiki/, outside the explore/ theme rules. */
+:root[saved-theme="dark"] body[data-slug="wiki/research-map"] .rm-page {
+  --ev-ink: var(--ed-ink);
+  --ev-body: var(--ed-body);
+  --ev-muted: var(--ed-muted);
+  --ev-accent: var(--ed-primary-active);
+  --ev-card-bg: var(--ed-surface-soft);
+  --ev-border: var(--ed-hairline-strong);
+  --ev-hairline: var(--ed-hairline-strong);
+  --rm-control: var(--ed-canvas);
+  --rm-control-border: #786754;
+  --rm-on-accent: var(--ed-on-dark);
+  --rm-inspector: var(--ed-surface);
+  --rm-badge: var(--ed-primary-soft);
+
+  --rm-concepts: var(--ed-primary);
+  --rm-arguments: #ffad87;
+  --rm-facts: var(--ed-gold);
+  --rm-persons: #efca85;
+  --rm-theories: #abd0dc;
+  --rm-methods: #699daf;
+  --rm-instruments: #bc9c7b;
+
+  --rm-lane: var(--ed-surface);
+  --rm-lane-border: var(--ed-hairline-strong);
+  --rm-node: var(--ed-surface-card);
+  --rm-node-border: var(--rm-control-border);
+  --rm-counter: #20363e;
+  --rm-counter-border: #6792a3;
+  --rm-counter-ink: #c4e2ef;
+  --rm-bridge: var(--ed-primary);
+  --rm-hub-border: var(--ed-primary);
+
+  --rm-ocean: var(--ed-canvas);
+  --rm-grid: var(--ed-hairline-strong);
+  --rm-land: #4c4237;
+  --rm-coast: #87735e;
+  --rm-pin: var(--ed-primary-active);
+  --rm-pin-active: #ffdb9b;
+  --rm-pin-halo: var(--ed-primary-ring);
+  --rm-pin-selected: var(--ed-primary-border);
+  --rm-pin-ink: var(--ed-ink);
+  --rm-detail: var(--ed-surface);
+  --rm-entry: var(--ed-surface-soft);
+  --rm-entry-border: var(--ed-hairline-strong);
 }
 
 /* Masthead Hero + Composition Bar */
@@ -1466,44 +1519,45 @@ body[data-slug="wiki/research-map"] .ev-intl-filter {
   appearance: none !important;
   padding: 4px 11px !important;
   border-radius: 999px !important;
-  border: 1px solid #cbb79d !important;
-  background: #fffdf8 !important;
+  border: 1px solid var(--rm-control-border) !important;
+  background: var(--rm-control) !important;
   color: var(--ev-ink) !important;
   font-size: 12px !important;
   font-weight: 600 !important;
   cursor: pointer !important;
 }
 body[data-slug="wiki/research-map"] .ev-intl-filter:hover { border-color: var(--ev-accent) !important; color: var(--ev-accent) !important; }
-body[data-slug="wiki/research-map"] .ev-intl-filter[aria-pressed="true"] { background: var(--ev-accent) !important; border-color: var(--ev-accent) !important; color: #fffdf8 !important; }
+body[data-slug="wiki/research-map"] .ev-intl-filter[aria-pressed="true"] { background: var(--ev-accent) !important; border-color: var(--ev-accent) !important; color: var(--rm-on-accent) !important; }
 body[data-slug="wiki/research-map"] .ev-intl-legend { display: flex !important; gap: 10px !important; font-size: 11px !important; color: var(--ev-muted) !important; }
 body[data-slug="wiki/research-map"] .ev-intl-swatch { display: inline-flex !important; align-items: center !important; gap: 5px !important; font-weight: 600 !important; }
 body[data-slug="wiki/research-map"] .ev-intl-swatch::before { content: "" !important; width: 10px !important; height: 10px !important; border-radius: 3px !important; display: inline-block !important; }
 body[data-slug="wiki/research-map"] .ev-intl-swatch.is-hub::before { background: linear-gradient(135deg, #b45335, #7d2d15) !important; border-radius: 999px !important; }
-body[data-slug="wiki/research-map"] .ev-intl-swatch.is-counter::before { background: #e5ecef !important; border: 1px solid #92aab5 !important; }
+body[data-slug="wiki/research-map"] .ev-intl-swatch.is-counter::before { background: var(--rm-counter) !important; border: 1px solid var(--rm-counter-border) !important; }
 body[data-slug="wiki/research-map"] .ev-intl-scroll { width: 100% !important; overflow-x: auto !important; }
 body[data-slug="wiki/research-map"] .rm-map-svg { width: 100% !important; min-width: 820px !important; height: auto !important; display: block !important; }
-body[data-slug="wiki/research-map"] .ev-pipe-lane { fill: rgba(255, 253, 248, 0.52) !important; stroke: #dfd0bc !important; stroke-width: 1 !important; }
-body[data-slug="wiki/research-map"] .ev-pipe-lane-title { fill: #8f371d !important; font-family: var(--codeFont) !important; font-size: 10.5px !important; font-weight: 700 !important; }
+body[data-slug="wiki/research-map"] .ev-pipe-lane { fill: var(--rm-lane, rgba(255, 253, 248, 0.52)) !important; stroke: var(--rm-lane-border, #dfd0bc) !important; stroke-width: 1 !important; }
+body[data-slug="wiki/research-map"] .ev-pipe-lane-title { fill: var(--ev-accent) !important; font-family: var(--codeFont) !important; font-size: 10.5px !important; font-weight: 700 !important; }
 body[data-slug="wiki/research-map"] .rm-map-edges path { stroke: #b59b7d !important; stroke-width: 1.35 !important; stroke-dasharray: 4 3 !important; transition: opacity 160ms ease, stroke-width 160ms ease !important; }
-body[data-slug="wiki/research-map"] .rm-map-edges path.is-bridge { stroke: #a3472b !important; stroke-width: 1.5 !important; }
+body[data-slug="wiki/research-map"] .rm-map-edges path.is-bridge { stroke: var(--rm-bridge, #a3472b) !important; stroke-width: 1.5 !important; }
 body[data-slug="wiki/research-map"] .rm-map-edges path.is-counter { stroke: #7c97a3 !important; stroke-dasharray: 3 3 !important; }
-body[data-slug="wiki/research-map"] .ev-mm-pill { fill: #fffdf8 !important; stroke: #c4ae92 !important; stroke-width: 1.2 !important; transition: fill 140ms ease, stroke 140ms ease !important; }
-body[data-slug="wiki/research-map"] .ev-mm-label { fill: #1c1611 !important; font-size: 11px !important; font-weight: 600 !important; font-family: var(--bodyFont) !important; }
-body[data-slug="wiki/research-map"] .ev-mm-hub-pill { fill: url(#rm-map-hub) !important; stroke: #7d2d15 !important; stroke-width: 1.2 !important; }
+body[data-slug="wiki/research-map"] .ev-mm-pill { fill: var(--rm-node, #fffdf8) !important; stroke: var(--rm-node-border, #c4ae92) !important; stroke-width: 1.2 !important; transition: fill 140ms ease, stroke 140ms ease !important; }
+body[data-slug="wiki/research-map"] .ev-mm-label { fill: var(--ev-ink) !important; font-size: 11px !important; font-weight: 600 !important; font-family: var(--bodyFont) !important; }
+body[data-slug="wiki/research-map"] .ev-mm-hub-pill { fill: url(#rm-map-hub) !important; stroke: var(--rm-hub-border, #7d2d15) !important; stroke-width: 1.2 !important; }
 body[data-slug="wiki/research-map"] .ev-mm-hub-label { fill: #fffdf8 !important; font-family: var(--headerFont) !important; font-size: 13px !important; font-weight: 700 !important; }
-body[data-slug="wiki/research-map"] .ev-mm-node.is-counter .ev-mm-pill { fill: #e5ecef !important; stroke: #92aab5 !important; }
-body[data-slug="wiki/research-map"] .ev-mm-node.is-counter .ev-mm-label { fill: #1f3c47 !important; }
-body[data-slug="wiki/research-map"] .ev-mm-link:hover .ev-mm-pill { fill: #8f371d !important; stroke: #8f371d !important; }
-body[data-slug="wiki/research-map"] .ev-mm-link:hover .ev-mm-label { fill: #fffdf8 !important; }
-body[data-slug="wiki/research-map"] .ev-mm-link:hover .ev-mm-node.is-counter .ev-mm-pill { fill: #244653 !important; stroke: #244653 !important; }
+body[data-slug="wiki/research-map"] .ev-mm-node.is-counter .ev-mm-pill { fill: var(--rm-counter) !important; stroke: var(--rm-counter-border) !important; }
+body[data-slug="wiki/research-map"] .ev-mm-node.is-counter .ev-mm-label { fill: var(--rm-counter-ink, #1f3c47) !important; }
+body[data-slug="wiki/research-map"] .ev-mm-link:hover .ev-mm-pill { fill: var(--ev-accent) !important; stroke: var(--ev-accent) !important; }
+body[data-slug="wiki/research-map"] .ev-mm-link:hover .ev-mm-label { fill: var(--rm-on-accent) !important; }
+body[data-slug="wiki/research-map"] .ev-mm-link:hover .ev-mm-node.is-counter .ev-mm-pill { fill: #244653 !important; stroke: var(--rm-counter-ink, #244653) !important; }
+body[data-slug="wiki/research-map"] .ev-mm-link:hover .ev-mm-node.is-counter .ev-mm-label { fill: #fffdf8 !important; }
 body[data-slug="wiki/research-map"] .rm-map .is-dimmed { opacity: 0.18 !important; }
 body[data-slug="wiki/research-map"] .rm-map[data-hover-active="true"] [data-rm-node]:not(.is-connected) { opacity: 0.24 !important; }
 body[data-slug="wiki/research-map"] .rm-map[data-hover-active="true"] .rm-map-edges path:not(.is-connected) { opacity: 0.12 !important; }
 body[data-slug="wiki/research-map"] .rm-map[data-hover-active="true"] .rm-map-edges path.is-connected { opacity: 1 !important; stroke-width: 2.2 !important; }
 body[data-slug="wiki/research-map"] .rm-map[data-hover-active="true"] [data-rm-node].is-connected { opacity: 1 !important; }
 body[data-slug="wiki/research-map"] .rm-map [data-rm-node] { transition: opacity 160ms ease !important; }
-body[data-slug="wiki/research-map"] .ev-intl-inspector { display: flex !important; align-items: baseline !important; gap: 10px !important; padding: 8px 12px !important; border-radius: 8px !important; background: rgba(255, 253, 248, 0.78) !important; border: 1px solid var(--ev-hairline) !important; min-height: 38px !important; }
-body[data-slug="wiki/research-map"] .ev-intl-inspector-badge { flex-shrink: 0 !important; padding: 2px 8px !important; border-radius: 999px !important; background: rgba(163, 71, 43, 0.1) !important; color: var(--ev-accent) !important; font-size: 11px !important; font-weight: 700 !important; white-space: nowrap !important; }
+body[data-slug="wiki/research-map"] .ev-intl-inspector { display: flex !important; align-items: baseline !important; gap: 10px !important; padding: 8px 12px !important; border-radius: 8px !important; background: var(--rm-inspector, rgba(255, 253, 248, 0.78)) !important; border: 1px solid var(--ev-hairline) !important; min-height: 38px !important; }
+body[data-slug="wiki/research-map"] .ev-intl-inspector-badge { flex-shrink: 0 !important; padding: 2px 8px !important; border-radius: 999px !important; background: var(--rm-badge, rgba(163, 71, 43, 0.1)) !important; color: var(--ev-accent) !important; font-size: 11px !important; font-weight: 700 !important; white-space: nowrap !important; }
 body[data-slug="wiki/research-map"] .ev-intl-inspector p { margin: 0 !important; font-size: 12px !important; line-height: 1.5 !important; color: var(--ev-body) !important; }
 
 /* §02 7-Type Hub Explorer */
@@ -1534,7 +1588,7 @@ body[data-slug="wiki/research-map"] .rm-portal-btn {
   padding: 5px 12px !important;
   border-radius: 999px !important;
   background: var(--ev-accent) !important;
-  color: #fffdf8 !important;
+  color: var(--rm-on-accent) !important;
   font-size: 12px !important;
   font-weight: 700 !important;
   text-decoration: none !important;
@@ -1547,8 +1601,8 @@ body[data-slug="wiki/research-map"] .rm-hub-item {
   gap: 8px !important;
   padding: 8px 11px !important;
   border-radius: 8px !important;
-  background: #fffdf8 !important;
-  border: 1px solid #dacab5 !important;
+  background: var(--rm-control) !important;
+  border: 1px solid var(--ev-hairline) !important;
   color: var(--ev-ink) !important;
   text-decoration: none !important;
 }
@@ -1573,8 +1627,8 @@ body[data-slug="wiki/research-map"] .rm-route-chain { display: flex !important; 
 body[data-slug="wiki/research-map"] .rm-route-chip {
   padding: 2px 9px !important;
   border-radius: 999px !important;
-  background: #fffdf8 !important;
-  border: 1px solid #cbb79d !important;
+  background: var(--rm-control) !important;
+  border: 1px solid var(--rm-control-border) !important;
   color: var(--ev-ink) !important;
   font-size: 11.5px !important;
   font-weight: 600 !important;
@@ -1599,8 +1653,8 @@ body[data-slug="wiki/research-map"] .rm-world-chip {
   appearance: none !important;
   padding: 3px 10px !important;
   border-radius: 999px !important;
-  border: 1px solid #cbb79d !important;
-  background: #fffdf8 !important;
+  border: 1px solid var(--rm-control-border) !important;
+  background: var(--rm-control) !important;
   color: var(--ev-ink) !important;
   font-size: 11.5px !important;
   font-weight: 600 !important;
@@ -1615,7 +1669,7 @@ body[data-slug="wiki/research-map"] .rm-world-chip[aria-pressed="true"],
 body[data-slug="wiki/research-map"] .rm-world-chip.is-selected {
   background: var(--ev-accent) !important;
   border-color: var(--ev-accent) !important;
-  color: #fffdf8 !important;
+  color: var(--rm-on-accent) !important;
 }
 
 body[data-slug="wiki/research-map"] .rm-world-grid {
@@ -1626,7 +1680,7 @@ body[data-slug="wiki/research-map"] .rm-world-grid {
 }
 body[data-slug="wiki/research-map"] .rm-world-canvas {
   border-radius: 8px !important;
-  background: #f9f5ee !important;
+  background: var(--rm-ocean) !important;
   border: 1px solid var(--ev-hairline) !important;
   overflow: hidden !important;
   display: flex !important;
@@ -1638,42 +1692,42 @@ body[data-slug="wiki/research-map"] .rm-world-svg {
   display: block !important;
 }
 body[data-slug="wiki/research-map"] .rm-world-graticule line {
-  stroke: #e6dac8 !important;
+  stroke: var(--rm-grid, #e6dac8) !important;
   stroke-width: 0.7 !important;
   stroke-dasharray: 3 4 !important;
 }
 body[data-slug="wiki/research-map"] .rm-world-land path {
-  fill: #e8dcc8 !important;
-  stroke: #cab69a !important;
+  fill: var(--rm-land, #e8dcc8) !important;
+  stroke: var(--rm-coast, #cab69a) !important;
   stroke-width: 0.8 !important;
   stroke-linejoin: round !important;
 }
 body[data-slug="wiki/research-map"] .rm-world-pin { cursor: pointer !important; outline: none !important; }
 body[data-slug="wiki/research-map"] .rm-pin-halo {
-  fill: rgba(143, 55, 29, 0.14) !important;
+  fill: var(--rm-pin-halo, rgba(143, 55, 29, 0.14)) !important;
   transition: r 160ms ease, fill 160ms ease !important;
 }
 body[data-slug="wiki/research-map"] .rm-pin-dot {
-  fill: #b45335 !important;
-  stroke: #fffdf8 !important;
+  fill: var(--rm-pin, #b45335) !important;
+  stroke: var(--rm-control) !important;
   stroke-width: 1.4 !important;
   transition: fill 140ms ease, transform 140ms ease !important;
 }
 body[data-slug="wiki/research-map"] .rm-world-pin:hover .rm-pin-dot,
 body[data-slug="wiki/research-map"] .rm-world-pin.is-selected .rm-pin-dot {
-  fill: #7d2d15 !important;
+  fill: var(--rm-pin-active, #7d2d15) !important;
   stroke-width: 2 !important;
 }
 body[data-slug="wiki/research-map"] .rm-world-pin.is-selected .rm-pin-halo {
-  fill: rgba(143, 55, 29, 0.28) !important;
+  fill: var(--rm-pin-selected, rgba(143, 55, 29, 0.28)) !important;
 }
 body[data-slug="wiki/research-map"] .rm-pin-label {
-  fill: #2c2117 !important;
+  fill: var(--rm-pin-ink, #2c2117) !important;
   font-size: 10px !important;
   font-weight: 700 !important;
   font-family: var(--bodyFont) !important;
   paint-order: stroke !important;
-  stroke: #f9f5ee !important;
+  stroke: var(--rm-ocean) !important;
   stroke-width: 3px !important;
   stroke-linejoin: round !important;
   pointer-events: none !important;
@@ -1709,7 +1763,7 @@ body[data-slug="wiki/research-map"] .rm-world-detail {
   flex-direction: column !important;
   padding: 12px 14px !important;
   border-radius: 8px !important;
-  background: rgba(255, 253, 248, 0.85) !important;
+  background: var(--rm-detail, rgba(255, 253, 248, 0.85)) !important;
   border: 1px solid var(--ev-hairline) !important;
 }
 body[data-slug="wiki/research-map"] .rm-world-panel {
@@ -1738,8 +1792,8 @@ body[data-slug="wiki/research-map"] .rm-world-entry {
   gap: 8px !important;
   padding: 6px 9px !important;
   border-radius: 7px !important;
-  background: #f6efe3 !important;
-  border: 1px solid #e2d5c1 !important;
+  background: var(--rm-entry, #f6efe3) !important;
+  border: 1px solid var(--rm-entry-border, #e2d5c1) !important;
   color: var(--ev-ink) !important;
   text-decoration: none !important;
   font-size: 12.5px !important;
