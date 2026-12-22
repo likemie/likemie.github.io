@@ -190,32 +190,45 @@ test("international panorama integrates Steiner-Khamsi 2024 Big Five, alliances,
   assert(!html.includes("ev-institution-services"))
 })
 
-test("concept illustration exposes four native links and skips absent targets", () => {
-  const titles = [
-    "Research Synthesis",
-    "Professional Judgment",
-    "Local Knowledge in Evidence-Based Policy",
-    "Evidence-Informed Decision-Making",
-  ]
-  const html = render(
-    renderEvidenceTopicPage({
-      pages: [
-        page("Evidence-Based Education", "wiki/education"),
-        ...titles.map((title, i) => page(title, `wiki/lens/${i}`)),
-      ],
-    }),
-  )
-  assert.equal((html.match(/class="internal ev-lens-link"/g) ?? []).length, 4)
-  const drawing = html.slice(
-    html.indexOf('class="ev-evidence-drawing'),
-    html.indexOf("</svg>", html.indexOf('class="ev-evidence-drawing')),
-  )
-  for (let i = 0; i < 4; i++) assert(drawing.includes(`href="/wiki/lens/${i}"`))
-  assert(drawing.includes('role="group"'))
-  const empty = render(
-    renderEvidenceTopicPage({ pages: [page("Evidence-Based Education", "wiki/education")] }),
-  )
-  assert(!empty.includes('ev-lens-link"'))
+const ecosystemEntries = [
+  ["Research Synthesis", "研究综合"],
+  ["Professional Judgment", "专业判断"],
+  ["Local Knowledge in Evidence-Based Policy", "地方知识"],
+  ["Evidence-Informed Decision-Making", "证据知情决策"],
+  ["Educational Brokerage Agency", "教育中介机构"],
+  ["Evidence-Based Policy-Making", "循证决策 EBPM"],
+  ["Evidence-Informed Practice", "证据知情实践 EIP"],
+  ["Research Utilization", "研究利用 / RPP"],
+  ["Evidence Ecosystem", "证据生态系统"],
+  ["Policy-Based Evidence-Making", "基于政策的证据制造"],
+  ["Evidence Backlash", "证据反弹"],
+  ["Poor Research Use", "劣质研究使用"],
+]
+
+function ecosystemDrawing(entries) {
+  const pages = entries.map(([title], i) => page(title, `wiki/diagram/${i}`))
+  const html = render(renderEvidenceTopicPage({ pages }))
+  const svg = html.match(/<svg\b[^>]*\bev-ecosystem-svg\b[^>]*>[\s\S]*?<\/svg>/)?.[0]
+  assert(svg?.includes('role="group"'), "missing evidence ecosystem diagram")
+  const anchors = [...svg.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag)
+  assert.equal(anchors.length, entries.length)
+  for (const [i, [, label]] of entries.entries()) {
+    const anchor = anchors.find((tag) => tag.includes(`aria-label="${label}"`))
+    assert(anchor?.includes(`href="/wiki/diagram/${i}"`), `wrong or missing link for ${label}`)
+  }
+  return svg
+}
+
+test("the ecosystem diagram links each concept to its own entry", () => {
+  ecosystemDrawing(ecosystemEntries)
+})
+
+test("the four decision concepts work independently of missing ecosystem entries", () => {
+  ecosystemDrawing(ecosystemEntries.slice(0, 4))
+  const partial = ecosystemDrawing([ecosystemEntries[1], ecosystemEntries[3]])
+  assert(partial.includes(">地方知识</text>"))
+  assert(partial.includes(">研究综合</text>"))
+  ecosystemDrawing([])
 })
 
 test("discovery includes traced teaching programmes and safe vault summaries", () => {

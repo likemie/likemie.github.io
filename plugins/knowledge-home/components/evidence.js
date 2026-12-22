@@ -1836,9 +1836,9 @@ export function renderEvidenceTopicPage({ pages, displayClass }) {
       "svg",
       {
         class: "ev-mindmap-svg ev-ecosystem-svg",
-        viewBox: "0 0 640 284",
+        viewBox: "0 0 640 320",
         role: "group",
-        "aria-label": "从单向政策推送到证据生态系统的范式演进图，10个节点可点击阅读",
+        "aria-label": "决策与证据生态图，展示政策推送和实践整合两条路径",
       },
       h(
         "defs",
@@ -1881,7 +1881,7 @@ export function renderEvidenceTopicPage({ pages, displayClass }) {
         "g",
         { class: "ev-pipe-lanes" },
         h("rect", { x: 138, y: 58, width: 374, height: 64, rx: 10, class: "ev-pipe-lane" }),
-        h("rect", { x: 10, y: 146, width: 502, height: 66, rx: 10, class: "ev-pipe-lane" }),
+        h("rect", { x: 10, y: 146, width: 506, height: 104, rx: 10, class: "ev-pipe-lane" }),
         h("text", { x: 150, y: 73, class: "ev-pipe-lane-title" }, "自上而下 · 政策推送"),
         h("text", { x: 22, y: 161, class: "ev-pipe-lane-title" }, "双向协商 · 实践整合"),
       ),
@@ -1891,29 +1891,31 @@ export function renderEvidenceTopicPage({ pages, displayClass }) {
         { class: "ev-mm-edges", fill: "none" },
         // Research Evidence -> Brokerage
         h("path", { d: "M 106 96 L 154 96", "marker-end": "url(#ev-eco-arrow)" }),
-        // Research Evidence -> EIP (diagonal)
-        h("path", {
-          d: "M 80 110 C 110 144, 178 156, 224 176",
-          "marker-end": "url(#ev-eco-arrow)",
-        }),
         // Brokerage -> EBPM
         h("path", { d: "M 282 96 L 348 96", "marker-end": "url(#ev-eco-arrow)" }),
-        // Professional Judgment -> EIP
-        h("path", { d: "M 162 186 L 214 186", "marker-end": "url(#ev-eco-arrow)" }),
+        // Research synthesis, professional judgment and local knowledge inform decisions
+        h("path", {
+          d: "M 78 110 C 118 137, 150 126, 181 192",
+          "marker-end": "url(#ev-eco-arrow)",
+        }),
+        h("path", { d: "M 105 189 Q 120 189 135 201", "marker-end": "url(#ev-eco-arrow)" }),
+        h("path", { d: "M 105 227 Q 120 227 135 215", "marker-end": "url(#ev-eco-arrow)" }),
+        // Evidence-informed decision-making -> practice
+        h("path", { d: "M 245 208 L 271 208", "marker-end": "url(#ev-eco-arrow)" }),
         // EIP <-> Research Utilization (bidirectional)
         h("path", {
-          d: "M 356 186 L 402 186",
+          d: "M 383 208 L 411 208",
           "marker-start": "url(#ev-eco-arrow)",
           "marker-end": "url(#ev-eco-arrow)",
         }),
         // EBPM -> Ecosystem hub
         h("path", {
-          d: "M 484 96 C 516 96, 520 128, 536 132",
+          d: "M 484 96 C 516 96, 520 136, 536 142",
           "marker-end": "url(#ev-eco-arrow)",
         }),
         // RU -> Ecosystem hub
         h("path", {
-          d: "M 502 186 C 520 186, 524 156, 536 150",
+          d: "M 509 208 C 524 208, 524 165, 536 160",
           "marker-end": "url(#ev-eco-arrow)",
         }),
         // Top failure tension: PBEM -> EBPM
@@ -1924,40 +1926,43 @@ export function renderEvidenceTopicPage({ pages, displayClass }) {
         }),
         // Bottom failure tensions: Evidence Backlash -> EIP & Poor Research Use -> RU
         h("path", {
-          d: "M 284 244 L 284 202",
+          d: "M 327 278 L 327 224",
           class: "is-counter",
           "marker-end": "url(#ev-eco-counter-arrow)",
         }),
         h("path", {
-          d: "M 452 244 L 452 202",
+          d: "M 461 278 L 461 224",
           class: "is-counter",
           "marker-end": "url(#ev-eco-counter-arrow)",
         }),
       ),
       // Explicit edge labels
       edgeLabel(130, 88, "筛选转译"),
-      edgeLabel(156, 138, "与情境对话"),
+      edgeLabel(131, 123, "与情境对话"),
       edgeLabel(315, 88, "政策供给"),
-      edgeLabel(188, 178, "权衡"),
-      edgeLabel(379, 178, "反馈"),
+      edgeLabel(119, 211, "权衡"),
+      edgeLabel(259, 200, "实施"),
+      edgeLabel(397, 200, "反馈"),
       edgeLabel(516, 102, "制度"),
-      edgeLabel(518, 198, "演化"),
+      edgeLabel(526, 217, "演化"),
       edgeLabel(456, 54, "政治工具化", true),
-      edgeLabel(284, 228, "忽视自主与语境", true),
-      edgeLabel(452, 228, "机械套用", true),
+      edgeLabel(327, 268, "忽视自主与语境", true),
+      edgeLabel(461, 268, "机械套用", true),
       // Nodes
-      renderGraphNode("Research Synthesis", "研究证据", 60, 96, 92),
+      renderGraphNode("Research Synthesis", "研究综合", 60, 96, 92),
       renderGraphNode("Educational Brokerage Agency", "教育中介机构", 220, 96, 124),
       renderGraphNode("Evidence-Based Policy-Making", "循证决策 EBPM", 416, 96, 132),
-      renderGraphNode("Professional Judgment", "专业判断 + 地方知识", 90, 186, 144),
-      renderGraphNode("Evidence-Informed Practice", "证据知情实践 EIP", 284, 186, 138),
-      renderGraphNode("Research Utilization", "研究利用 / RPP", 452, 186, 100),
+      renderGraphNode("Professional Judgment", "专业判断", 62, 189, 86),
+      renderGraphNode("Local Knowledge in Evidence-Based Policy", "地方知识", 62, 227, 86),
+      renderGraphNode("Evidence-Informed Decision-Making", "证据知情决策", 191, 208, 108),
+      renderGraphNode("Evidence-Informed Practice", "证据知情实践 EIP", 327, 208, 108),
+      renderGraphNode("Research Utilization", "研究利用 / RPP", 461, 208, 96),
       // Right convergence hub
-      renderGraphNode("Evidence Ecosystem", "证据生态系统", 584, 140, 102, false, true),
+      renderGraphNode("Evidence Ecosystem", "证据生态系统", 584, 150, 102, false, true),
       // Top & bottom tension nodes
       renderGraphNode("Policy-Based Evidence-Making", "基于政策的证据制造", 416, 22, 168, true),
-      renderGraphNode("Evidence Backlash", "证据反弹", 284, 260, 108, true),
-      renderGraphNode("Poor Research Use", "劣质研究使用", 452, 260, 128, true),
+      renderGraphNode("Evidence Backlash", "证据反弹", 327, 294, 108, true),
+      renderGraphNode("Poor Research Use", "劣质研究使用", 461, 294, 128, true),
     )
 
   const methodsDrawing = pipelineMap()
@@ -2486,9 +2491,9 @@ export function renderEvidenceTopicPage({ pages, displayClass }) {
             "header",
             { class: "ev-diagram-head" },
             h("span", { class: "ev-tag" }, "思维导图 · 决策与证据生态"),
-            h("small", null, "点击任意节点打开条目"),
+            h("small", null, h("span", { class: "ev-scroll-hint" }, "左右滑动，"), "点击节点阅读"),
           ),
-          evidenceDrawing,
+          h("div", { class: "ev-ecosystem-scroll" }, evidenceDrawing),
         ),
       ),
     ),
@@ -2937,6 +2942,14 @@ body[data-slug="explore/evidence"] #quartz-body .page-header { margin: 0; }
 }
 :root[saved-theme="dark"] .ev-page { --ev-signal: #e2a35a; --ev-doubt: #e08a96; --ev-card: color-mix(in srgb, var(--light) 90%, var(--dark)); --ev-signal-soft: color-mix(in srgb, var(--ev-signal) 12%, var(--light)); --ev-doubt-soft: color-mix(in srgb, var(--ev-doubt) 10%, var(--light)); }
 .ev-page *, .ev-page *::before, .ev-page *::after { box-sizing: border-box; min-width: 0; }
+.ev-transfer .ev-diagram-aside { container-type: inline-size; }
+.ev-ecosystem-scroll { display: flex; align-items: center; flex: 1 0 auto; overflow-x: auto; }
+.ev-ecosystem-svg a:focus-visible { outline: 2px solid var(--ev-accent); outline-offset: 2px; }
+.ev-transfer .ev-scroll-hint { display: none; }
+@container (width < 480px) {
+  .ev-page .ev-ecosystem-svg { min-width: 640px; }
+  .ev-transfer .ev-scroll-hint { display: inline; }
+}
 .ev-page h1, .ev-page h2, .ev-page h3, .ev-page h4, .ev-page p, .ev-page ol, .ev-page ul, .ev-page figure { margin: 0; padding: 0; color: inherit; }
 .ev-page ol, .ev-page ul { list-style: none; }
 .ev-page li { margin: 0; }
